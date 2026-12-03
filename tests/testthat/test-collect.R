@@ -26,8 +26,33 @@ fake_github <- function(own = TRUE) {
                   workflow_runs = list(list(id = 123456789012, name = "R-CMD-check",
                                             event = "push", conclusion = "success",
                                             created_at = "2026-12-02T08:00:00Z"))),
+           "POST /graphql" = fake_graphql(list(...)),
            stop("unexpected endpoint ", endpoint))
   }
+}
+
+# the GraphQL answers: ann joined on 2 June 2024, and committed to a public repository and a
+# private one in 2024 and 2025
+fake_graphql <- function(args) {
+  if (grepl("contributionYears", args$query)) {
+    return(list(data = list(user = list(createdAt = "2024-06-02T10:00:00Z",
+                                        contributionsCollection = list(contributionYears = list(2025, 2024))))))
+  }
+  day <- function(date, count) list(date = date, contributionCount = count)
+  days <- if (startsWith(args$variables$from, "2025")) {
+    list(day("2025-12-01", 3), day("2025-12-02", 0))
+  } else {
+    list(day("2024-06-01", 4), day("2024-06-02", 2))   # the day before ann joined has none
+  }
+  by_repo <- function(name, private, language, commits) {
+    list(repository = list(name = name, owner = list(login = "ann"), isPrivate = private,
+                           isFork = FALSE, primaryLanguage = list(name = language)),
+         contributions = list(totalCount = commits))
+  }
+  list(data = list(user = list(contributionsCollection = list(
+    contributionCalendar = list(weeks = list(list(contributionDays = days))),
+    commitContributionsByRepository = list(by_repo("pkg", FALSE, "R", 5),
+                                           by_repo("secret", TRUE, "Go", 9))))))
 }
 
 test_that("collect_stats() keeps public repositories only, and a second run adds no rows", {
@@ -39,13 +64,35 @@ test_that("collect_stats() keeps public repositories only, and a second run adds
   expect_equal(stats$clones$count, 2)
   expect_equal(stats$releases$downloads, 9)
   expect_equal(stats$actions$id, "123456789012")
+  expect_equal(stats$contributions$date, c("2024-06-02", "2025-12-01", "2025-12-02"))
+  expect_equal(stats$contributions$count, c(2, 3, 0))
+  expect_equal(stats$commits$repo, c("pkg", "pkg"))
+  expect_equal(stats$commits$commits, c(5, 5))
   expect_equal(attr(stats, "user"), "ann")
+  expect_equal(attr(stats, "joined"), as.Date("2024-06-02"))
   # nothing of the private repository or the fork is written
   written <- unlist(lapply(list.files(dir, full.names = TRUE), readLines))
   expect_false(any(grepl("secret|forked", written)))
   again <- suppressMessages(collect_stats(dir = dir))
   expect_equal(vapply(again, nrow, 0), vapply(stats, nrow, 0))
   expect_equal(attr(read_stats(dir), "user"), "ann")
+  expect_equal(attr(read_stats(dir), "joined"), as.Date("2024-06-02"))
+  unlink(dir, recursive = TRUE)
+})
+
+test_that("without GraphQL, collect_stats() keeps the contributions of the run before", {
+  local_mocked_bindings(gh_api = fake_github())
+  dir <- tempfile()
+  first <- suppressMessages(collect_stats(dir = dir))
+  fake <- fake_github()
+  local_mocked_bindings(gh_api = function(endpoint, ...) {
+    if (endpoint == "POST /graphql") stop("401 Bad credentials")
+    fake(endpoint, ...)
+  })
+  messages <- capture_messages(again <- collect_stats(dir = dir))
+  expect_match(paste(messages, collapse = ""), "GraphQL", fixed = TRUE)
+  expect_equal(again$contributions, first$contributions)
+  expect_equal(attr(again, "joined"), as.Date("2024-06-02"))
   unlink(dir, recursive = TRUE)
 })
 
@@ -53,6 +100,7 @@ test_that("collect_stats() can include private repositories and forks", {
   local_mocked_bindings(gh_api = fake_github())
   stats <- suppressMessages(collect_stats(dir = NULL, include_private = TRUE, include_forks = TRUE))
   expect_setequal(stats$repos$repo, c("pkg", "secret", "forked"))
+  expect_setequal(stats$commits$repo, c("pkg", "secret"))
 })
 
 test_that("for another user, collect_stats() reads the public statistics only", {

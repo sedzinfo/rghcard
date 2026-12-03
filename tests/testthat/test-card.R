@@ -108,3 +108,43 @@ test_that("a day at either end with the traffic of few repositories is left out"
                        stats$views)
   expect_match(stats_card(stats, file = NULL, days = 60), "3 Nov – 2 Dec 2026", fixed = TRUE)
 })
+
+test_that("the contributions card shows the contributions, the streaks and the languages", {
+  svg <- contributions_card(example_stats(), file = NULL)
+  for (text in c("GitHub contributions", "14 Mar 2019 \u2013 3 Dec 2026", "since Mar 2019",
+                 "Last 12 months", "public repositories", "Current streak", "23 days",
+                 "since 10 Nov", "Longest streak", "41 days", "7 Apr \u2013 17 May 2025",
+                 "per month, Dec 2025 \u2013 Nov 2026", "Languages by commits",
+                 "Languages by repositories", "<title>Nov 2026: ")) {
+    expect_match(svg, text, fixed = TRUE)
+  }
+  expect_no_match(svg, "Clones include", fixed = TRUE)
+  # the 12 months are full ones, before the month of the collection
+  d <- card_data(example_stats(), 30)
+  expect_equal(format(d$months$date, "%Y-%m"), format(seq(as.Date("2025-12-01"), by = "month",
+                                                          length.out = 12), "%Y-%m"))
+  contrib <- example_stats()$contributions
+  expect_equal(sum(d$months$value),
+               sum(contrib$count[contrib$date >= "2025-12-01" & contrib$date < "2026-12-01"]))
+})
+
+test_that("streaks run on until the day before the collection", {
+  day <- as.Date("2026-12-01") + 0:7
+  contrib <- data.frame(date = format(day), count = c(1, 2, 1, 0, 3, 1, 1, 0))
+  s <- streaks(contrib, as.Date("2026-12-08"))       # no contribution yet on the 8th
+  expect_equal(s$current$length, 3)
+  expect_equal(s$current$start, as.Date("2026-12-05"))
+  expect_equal(s$longest$start, as.Date("2026-12-05"))   # of two equal streaks, the latest
+  expect_equal(streaks(contrib, as.Date("2026-12-09"))$current$length, 0)
+  expect_equal(streaks(contrib[0, ], as.Date("2026-12-09"))$longest$length, 0)
+})
+
+test_that("a card without contributions says so", {
+  stats <- example_stats()
+  stats$contributions <- stats$contributions[0, ]
+  stats$commits <- stats$commits[0, ]
+  svg <- contributions_card(stats, file = NULL)
+  for (text in c("none running", "none yet", "Nothing in these months", "No data yet")) {
+    expect_match(svg, text, fixed = TRUE)
+  }
+})

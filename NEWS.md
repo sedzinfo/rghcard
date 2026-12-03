@@ -11,7 +11,12 @@ First version.
   colours of GitHub's dark or light mode: a row of key figures and up to three charts, from page
   views, clones and GitHub Actions runs per day, the most viewed, cloned and starred repositories,
   and the languages.
+* `contributions_card()` draws the contributions of the user, the numbers of the contribution
+  graph of their profile, as a card: the contributions since joining GitHub and in the last 12
+  months, the commits, the current and longest streaks, the contributions per month, and the
+  languages by commits and by repositories. `collect_stats()` collects them from GitHub's GraphQL
+  API.
 * `use_rghcard_action()` writes a GitHub Actions workflow into a profile repository, which
-  collects the statistics, draws the cards and commits them every week.
+  collects the statistics, draws both cards and commits them every week.
 * `read_stats()` reads the history again, and `example_stats()` returns made-up statistics to try
   the cards without a token.

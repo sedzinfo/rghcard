@@ -38,11 +38,16 @@ history_tables <- list(
   releases = c(fetched = "character", repo = "character", release = "character",
                file = "character", downloads = "numeric"),
   actions = c(id = "character", repo = "character", workflow = "character", event = "character",
-              conclusion = "character", created = "character")
+              conclusion = "character", created = "character"),
+  contributions = c(date = "character", count = "numeric"),
+  commits = c(year = "character", owner = "character", repo = "character", private = "logical",
+              language = "character", commits = "numeric")
 )
 history_keys <- list(repos = c("date", "repo"), views = c("repo", "date"),
                      clones = c("repo", "date"), releases = c("fetched", "repo", "release", "file"),
-                     actions = "id")
+                     actions = "id", contributions = "date", commits = c("year", "owner", "repo"))
+# the tables that each collection reads whole, so it replaces them instead of adding to them
+whole_tables <- c("contributions", "commits")
 
 empty_table <- function(name) {
   types <- history_tables[[name]]
@@ -112,6 +117,9 @@ fmt_axis <- function(x) {
 
 # 3 Dec, in English whatever the locale
 fmt_day <- function(d) paste(as.integer(format(d, "%d")), month.abb[as.integer(format(d, "%m"))])
+
+# Dec 2026
+fmt_month <- function(d) paste(month.abb[as.integer(format(d, "%m"))], format(d, "%Y"))
 
 fmt_range <- function(from, to) {
   if (from == to) return(paste(fmt_day(to), format(to, "%Y")))

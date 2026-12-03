@@ -3,10 +3,10 @@ Title: GitHub Statistics Cards for Your Profile
 Version: 0.1.0
 Authors@R: person("Dimitrios", "Zacharatos", , "dzacharatos@yahoo.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-1789-8294"))
-Description: Collects statistics about the GitHub repositories of a user, page views and clones
-    included, keeps their history in CSV files beyond the 14 days of traffic that GitHub keeps, and
-    draws them as a card for a GitHub profile, in the colours of GitHub's dark or light mode. A
-    GitHub Actions workflow refreshes the card every week.
+Description: Collects statistics about the GitHub repositories and the contributions of a user,
+    page views and clones included, keeps their history in CSV files beyond the 14 days of traffic
+    that GitHub keeps, and draws them as two cards for a GitHub profile, in the colours of
+    GitHub's dark or light mode. A GitHub Actions workflow refreshes the cards every week.
 License: GPL-3
 URL: https://sedzinfo.github.io/rghcard/, https://github.com/sedzinfo/rghcard
 BugReports: https://github.com/sedzinfo/rghcard/issues

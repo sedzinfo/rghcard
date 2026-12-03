@@ -4,7 +4,9 @@
 devtools::load_all(quiet = TRUE)
 stats <- example_stats()
 for (theme in c("dark", "light")) {
-  stats_card(stats, file.path("man", "figures", paste0("example-", theme, ".png")), theme = theme)
+  stats_card(stats, file.path("man", "figures", paste0("stats-", theme, ".png")), theme = theme)
+  contributions_card(stats, file.path("man", "figures", paste0("contributions-", theme, ".png")),
+                     theme = theme)
 }
 
 # the dark card, centred on GitHub's darkest background, in the 1200x630 of a preview card

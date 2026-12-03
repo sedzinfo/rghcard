@@ -2,6 +2,7 @@
 
 S3method(print,rghcard_stats)
 export(collect_stats)
+export(contributions_card)
 export(example_stats)
 export(read_stats)
 export(stats_card)

@@ -6,7 +6,7 @@
 \usage{
 stats_card(
   stats = "rghcard-data",
-  file = "rghcard.png",
+  file = "rghcard-stats.png",
   theme = c("dark", "light"),
   days = 30,
   panels = NULL,
@@ -26,8 +26,8 @@ the history.}
 collected: the day before the collection, which GitHub was still counting.}
 
 \item{panels}{One to three charts, from `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
-`"top_cloned"`, `"top_starred"` and `"languages"`. By default
-`c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
+`"top_cloned"`, `"top_starred"`, `"languages"`, `"contributions"` and `"commit_languages"`.
+By default `c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
 "languages")` without.}
 
 \item{title}{The title, by default the user name.}
@@ -51,7 +51,8 @@ GitHub Actions runs of the last `days` days. Each chart is one of:
   the busiest day labelled.
 * `"top_viewed"`, `"top_cloned"`: the five repositories with the most page views or clones.
 * `"top_starred"`: the five repositories with the most stars.
-* `"languages"`: the number of repositories per main language, five at most.
+* `"languages"`: the number of repositories per main language, five languages at most.
+* `"contributions"`, `"commit_languages"`: the charts of [contributions_card()].
 
 Clones include automated ones (GitHub Actions runs, package builders, app deployments), and
 a card with traffic says so under the charts. Repositories that were not in the last
@@ -63,5 +64,6 @@ stats_card(example_stats(), tempfile(fileext = ".svg"), theme = "light",
            panels = c("views", "top_starred", "languages"))
 }
 \seealso{
-[use_rghcard_action()] refreshes the card on your profile every week.
+[contributions_card()] draws the contributions, and [use_rghcard_action()] refreshes
+  both cards on your profile every week.
 }

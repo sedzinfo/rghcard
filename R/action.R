@@ -1,21 +1,23 @@
-#' Refresh the card on your GitHub profile every week
+#' Refresh the cards on your GitHub profile every week
 #'
 #' Writes a GitHub Actions workflow, `.github/workflows/rghcard.yml`, into your profile
 #' repository: the repository named after your user name, whose README GitHub shows on your
 #' profile. Every week, and whenever you run it from the Actions tab, the workflow collects your
-#' statistics with [collect_stats()], draws the cards with [stats_card()] and commits them,
-#' with the history in `rghcard-data/`, to the repository.
+#' statistics with [collect_stats()], draws the cards with [stats_card()] and
+#' [contributions_card()], and commits them, with the history in `rghcard-data/`, to the
+#' repository.
 #'
 #' The workflow needs a token that can read the traffic of your repositories, as the repository
 #' secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written. Without it, the
-#' cards show the public statistics only.
+#' statistics card shows the public statistics only.
 #'
 #' The cards and the history are public in a public profile repository. Private repositories are
 #' left out of both.
 #'
 #' @param path The profile repository on your computer.
-#' @param themes The cards to draw: `"dark"`, `"light"` or both, as `rghcard-dark.png` and
-#'   `rghcard-light.png`.
+#' @param themes The themes to draw the cards in: `"dark"`, `"light"` or both, as
+#'   `rghcard-stats-dark.png`, `rghcard-contributions-dark.png`, `rghcard-stats-light.png` and
+#'   `rghcard-contributions-light.png`.
 #' @param schedule When to run, as a cron schedule in UTC: by default every Monday at 05:17.
 #'   Run it at least once a week, since GitHub keeps the traffic for 14 days.
 #' @param overwrite Replace a workflow written before?
@@ -48,18 +50,23 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
     "2. Add it to the profile repository: Settings > Secrets and variables > Actions >\n",
     "   New repository secret, named RGHCARD_TOKEN.\n",
     "3. Commit and push the workflow, then run it once: Actions > rghcard > Run workflow.\n",
-    "4. Show the card in README.md:\n\n", card_snippet(themes)
+    "4. Show the cards in README.md:\n\n", card_snippet(themes)
   )
   invisible(file)
 }
 
-# the README code that shows the card: with both themes, the one of the reader's GitHub mode
+# the README code that shows the cards: with both themes, those of the reader's GitHub mode
 card_snippet <- function(themes) {
-  if (length(themes) == 1) {
-    return(sprintf('<img alt="GitHub statistics" src="rghcard-%s.png" width="100%%"/>\n', themes))
-  }
-  paste0('<picture>\n',
-         '  <source media="(prefers-color-scheme: dark)" srcset="rghcard-dark.png"/>\n',
-         '  <img alt="GitHub statistics" src="rghcard-light.png" width="100%"/>\n',
-         '</picture>\n')
+  cards <- c(contributions = "GitHub contributions", stats = "GitHub statistics")
+  code <- vapply(names(cards), function(card) {
+    if (length(themes) == 1) {
+      return(sprintf('<img alt="%s" src="rghcard-%s-%s.png" width="100%%"/>\n', cards[[card]],
+                     card, themes))
+    }
+    paste0('<picture>\n',
+           '  <source media="(prefers-color-scheme: dark)" srcset="rghcard-', card, '-dark.png"/>\n',
+           '  <img alt="', cards[[card]], '" src="rghcard-', card, '-light.png" width="100%"/>\n',
+           '</picture>\n')
+  }, "")
+  paste(code, collapse = "")
 }

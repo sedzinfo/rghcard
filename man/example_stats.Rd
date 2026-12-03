@@ -10,8 +10,8 @@ example_stats()
 An `rghcard_stats` object, like [read_stats()] returns.
 }
 \description{
-Statistics of a made-up user, `example-user`, with 30 days of traffic: to try [stats_card()]
-without a token.
+Statistics of a made-up user, `example-user`, with 30 days of traffic and contributions since
+March 2019: to try [stats_card()] and [contributions_card()] without a token.
 }
 \examples{
 example_stats()

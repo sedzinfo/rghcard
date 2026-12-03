@@ -56,4 +56,35 @@ runs <- rbind(runs, data.frame(repo = "tidysurvey", workflow = "R-CMD-check", ev
                                conclusion = "success", created = paste0(format(today), "T03:40:00Z")))
 runs <- runs[order(runs$created), ]
 write(data.frame(id = sprintf("%.0f", 12000000000 + seq_len(nrow(runs)) * 137), runs), "actions")
-write(data.frame(user = "example-user", updated = format(today)), "meta")
+
+# contributions since joining GitHub on 14 March 2019: more each year, fewer at weekends, with a
+# longest streak of 41 days in spring 2025 and a current one of 23 days up to the day before the
+# collection, whose own morning has none yet
+joined <- as.Date("2019-03-14")
+all_days <- seq(joined, today, by = "day")
+year <- as.integer(format(all_days, "%Y"))
+weekend <- format(all_days, "%u") %in% c("6", "7")
+active <- runif(length(all_days)) < (0.06 + 0.08 * (year - 2019)) * ifelse(weekend, 0.4, 1)
+runs <- rle(active)                                  # no other streak longer than 20 days
+for (i in which(runs$values & runs$lengths > 20)) {
+  active[sum(runs$lengths[seq_len(i - 1)]) + 21] <- FALSE
+}
+longest <- all_days >= as.Date("2025-04-07") & all_days <= as.Date("2025-05-17")
+current <- all_days >= today - 23 & all_days <= today - 1
+active[longest | current] <- TRUE
+active[all_days %in% c(as.Date(c("2025-04-06", "2025-05-18")), today - 24, today)] <- FALSE
+count <- ifelse(active, 1 + rpois(length(all_days), 1 + 0.6 * (year - 2019)), 0)
+write(data.frame(date = format(all_days), count = count), "contributions")
+
+# the commits among them, per repository and year, a repository of a group among them
+owned <- data.frame(owner = "example-user", repo = repo, private = FALSE,
+                    language = c("R", "R", "R", "TeX", "R", "HTML", "Shell", "Python"),
+                    weight = c(30, 18, 10, 6, 6, 8, 3, 9))
+owned <- rbind(owned, data.frame(owner = "rstats-group", repo = "ggextra", private = FALSE,
+                                 language = "R", weight = 4))
+commits <- do.call(rbind, lapply(sort(unique(year)), function(y) {
+  n <- as.vector(stats::rmultinom(1, round(0.6 * sum(count[year == y])), owned$weight))
+  data.frame(year = y, owned[c("owner", "repo", "private", "language")], commits = n)[n > 0, ]
+}))
+write(commits, "commits")
+write(data.frame(user = "example-user", updated = format(today), joined = format(joined)), "meta")

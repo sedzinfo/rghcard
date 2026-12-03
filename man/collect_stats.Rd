@@ -22,10 +22,11 @@ workflow, the owner of the repository it runs in.}
 \item{token}{GitHub token. By default the one that gh finds: the `GITHUB_PAT` or
 `GITHUB_TOKEN` environment variable, or the git credential store.}
 
-\item{include_private}{Include private repositories? `FALSE` by default: the card and the
-history are usually public, and would show their names and numbers.}
+\item{include_private}{Include private repositories, and the commits in them? `FALSE` by
+default: the cards and the history are usually public, and would show their names and
+numbers.}
 
-\item{include_forks}{Include forks? `FALSE` by default.}
+\item{include_forks}{Include forks, and the commits in them? `FALSE` by default.}
 
 \item{actions_days}{Read the GitHub Actions runs of the last `actions_days` days.}
 }
@@ -42,9 +43,10 @@ Run it at least once a week, by hand or with the workflow of [use_rghcard_action
 Page views and clones (the traffic) are read only with a token of the user, since GitHub
 shows the traffic of a repository only to those who can push to it. Without one, or for
 another user, `collect_stats()` collects the public statistics: repositories, stars, forks,
-languages, release downloads and GitHub Actions runs.
+languages, release downloads, GitHub Actions runs and contributions. The contributions come
+from GitHub's GraphQL API, which answers any token but none without one.
 
-The history has five tables:
+The history has seven tables:
 
 * `repos`: stars, forks, open issues, size, main language and last push of each repository,
   one row per repository on each day it is collected.
@@ -52,16 +54,23 @@ The history has five tables:
   GitHub counts them), with the unique visitors and cloners of the day.
 * `releases`: downloads of each file of each release, on each day it is collected.
 * `actions`: GitHub Actions runs, one row per run.
+* `contributions`: the contributions of each day since the user joined GitHub, as the
+  contribution graph of their profile counts them, private ones included as bare numbers
+  when the profile shows them.
+* `commits`: the commits of the user per repository and year, in repositories of anyone.
 
-The sites that send visitors and the most viewed pages are not collected: the card does not
-show them, and the history is usually public.
+Each collection reads the contributions and commits whole and replaces their tables. The
+sites that send visitors and the most viewed pages are not collected: the cards do not show
+them, and the history is usually public.
 }
 \examples{
 \dontrun{
 stats <- collect_stats()
-stats_card(stats, "rghcard.png")
+stats_card(stats, "rghcard-stats.png")
+contributions_card(stats, "rghcard-contributions.png")
 }
 }
 \seealso{
-[stats_card()] draws the card, [read_stats()] reads the history again.
+[stats_card()] and [contributions_card()] draw the cards, [read_stats()] reads the
+  history again.
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/action.R
 \name{use_rghcard_action}
 \alias{use_rghcard_action}
-\title{Refresh the card on your GitHub profile every week}
+\title{Refresh the cards on your GitHub profile every week}
 \usage{
 use_rghcard_action(
   path = ".",
@@ -14,8 +14,9 @@ use_rghcard_action(
 \arguments{
 \item{path}{The profile repository on your computer.}
 
-\item{themes}{The cards to draw: `"dark"`, `"light"` or both, as `rghcard-dark.png` and
-`rghcard-light.png`.}
+\item{themes}{The themes to draw the cards in: `"dark"`, `"light"` or both, as
+`rghcard-stats-dark.png`, `rghcard-contributions-dark.png`, `rghcard-stats-light.png` and
+`rghcard-contributions-light.png`.}
 
 \item{schedule}{When to run, as a cron schedule in UTC: by default every Monday at 05:17.
 Run it at least once a week, since GitHub keeps the traffic for 14 days.}
@@ -29,13 +30,14 @@ The workflow file, invisibly.
 Writes a GitHub Actions workflow, `.github/workflows/rghcard.yml`, into your profile
 repository: the repository named after your user name, whose README GitHub shows on your
 profile. Every week, and whenever you run it from the Actions tab, the workflow collects your
-statistics with [collect_stats()], draws the cards with [stats_card()] and commits them,
-with the history in `rghcard-data/`, to the repository.
+statistics with [collect_stats()], draws the cards with [stats_card()] and
+[contributions_card()], and commits them, with the history in `rghcard-data/`, to the
+repository.
 }
 \details{
 The workflow needs a token that can read the traffic of your repositories, as the repository
 secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written. Without it, the
-cards show the public statistics only.
+statistics card shows the public statistics only.
 
 The cards and the history are public in a public profile repository. Private repositories are
 left out of both.

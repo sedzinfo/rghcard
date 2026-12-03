@@ -30,10 +30,11 @@ reference:
       - collect_stats
       - read_stats
       - example_stats
-  - title: Draw the card
+  - title: Draw the cards
     contents:
+      - contributions_card
       - stats_card
-  - title: Refresh the card on your profile
+  - title: Refresh the cards on your profile
     contents:
       - use_rghcard_action
 

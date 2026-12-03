@@ -18,7 +18,17 @@ test_that("by default the workflow is the package's own, which runs as it is", {
   unlink(path, recursive = TRUE)
 })
 
-test_that("the README code shows the card of the reader's mode", {
-  expect_match(card_snippet(c("dark", "light")), "prefers-color-scheme: dark", fixed = TRUE)
-  expect_match(card_snippet("light"), 'src="rghcard-light.png"', fixed = TRUE)
+test_that("the README code shows both cards, in the reader's mode", {
+  both <- card_snippet(c("dark", "light"))
+  expect_match(both, 'srcset="rghcard-contributions-dark.png"', fixed = TRUE)
+  expect_match(both, 'src="rghcard-stats-light.png"', fixed = TRUE)
+  expect_equal(lengths(regmatches(both, gregexpr("<picture>", both))), 2)
+  expect_match(card_snippet("light"), 'src="rghcard-stats-light.png"', fixed = TRUE)
+  expect_no_match(card_snippet("light"), "picture", fixed = TRUE)
+})
+
+test_that("the workflow draws both cards", {
+  workflow <- readLines(system.file("workflow", "rghcard.yml", package = "rghcard"))
+  expect_true(any(grepl("rghcard::stats_card(", workflow, fixed = TRUE)))
+  expect_true(any(grepl("rghcard::contributions_card(", workflow, fixed = TRUE)))
 })

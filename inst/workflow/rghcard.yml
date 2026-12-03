@@ -1,9 +1,10 @@
-# Refreshes the GitHub statistics card of this profile with rghcard
-# (https://github.com/sedzinfo/rghcard): collects the statistics of your repositories, draws the
-# card and commits it, with the history in rghcard-data/, to this repository.
+# Refreshes the GitHub statistics cards of this profile with rghcard
+# (https://github.com/sedzinfo/rghcard): collects the statistics of your repositories and your
+# contributions, draws the cards and commits them, with the history in rghcard-data/, to this
+# repository.
 # Needs the repository secret RGHCARD_TOKEN, a token of yours that can read the traffic of your
 # repositories (fine-grained, Administration: Read-only). Without it the card shows the public
-# statistics only. From the Actions tab, "Run workflow" refreshes the card without waiting.
+# statistics only. From the Actions tab, "Run workflow" refreshes the cards without waiting.
 name: rghcard
 
 on:
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write            # to commit the card and the history
+  contents: write            # to commit the cards and the history
 
 concurrency:
   group: rghcard
@@ -35,24 +36,26 @@ jobs:
         with:
           packages: github::sedzinfo/rghcard
 
-      # the font of GitHub's own pages on Linux, which the card asks for first
+      # the font of GitHub's own pages on Linux, which the cards ask for first
       - name: Install the Noto Sans font
         run: fc-list | grep -q "Noto Sans" || (sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-core)
 
-      - name: Collect the statistics and draw the card
+      - name: Collect the statistics and draw the cards
         env:
           GITHUB_PAT: ${{ secrets.RGHCARD_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           stats <- rghcard::collect_stats(dir = "rghcard-data")
           for (theme in c("dark", "light")) {
-            rghcard::stats_card(stats, paste0("rghcard-", theme, ".png"), theme = theme)
+            rghcard::stats_card(stats, paste0("rghcard-stats-", theme, ".png"), theme = theme)
+            rghcard::contributions_card(stats, paste0("rghcard-contributions-", theme, ".png"),
+                                        theme = theme)
           }
         shell: Rscript {0}
 
-      - name: Commit the card and the history
+      - name: Commit the cards and the history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add rghcard-data rghcard-*.png
-          git diff --cached --quiet || git commit -m "Update the GitHub statistics card"
+          git diff --cached --quiet || git commit -m "Update the GitHub statistics cards"
           git push
