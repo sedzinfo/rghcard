@@ -37,7 +37,11 @@ repository.
 \details{
 The workflow needs a token that can read the traffic of your repositories, as the repository
 secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written. Without it, the
-statistics card shows the public statistics only.
+statistics card shows the public statistics only. When the token expires or is revoked, the
+workflow fails with a message saying so: put a new token in the secret.
+
+The workflow installs the latest release of rghcard, so a change to the package reaches the
+cards when it is released, not while it is being made.
 
 The cards and the history are public in a public profile repository. Private repositories are
 left out of both.

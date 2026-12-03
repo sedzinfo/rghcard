@@ -4,7 +4,8 @@
 # repository.
 # Needs the repository secret RGHCARD_TOKEN, a token of yours that can read the traffic of your
 # repositories (fine-grained, Administration: Read-only). Without it the card shows the public
-# statistics only. From the Actions tab, "Run workflow" refreshes the cards without waiting.
+# statistics only. When the token expires or is revoked, the run fails and says so: put a new
+# token in the secret. From the Actions tab, "Run workflow" refreshes the cards without waiting.
 name: rghcard
 
 on:
@@ -31,10 +32,11 @@ jobs:
         with:
           use-public-rspm: true
 
-      # rghcard and the packages it needs, with their system libraries
+      # the latest release of rghcard and the packages it needs, with their system libraries: a
+      # change to rghcard reaches the cards when it is released, not while it is being made
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          packages: github::sedzinfo/rghcard
+          packages: github::sedzinfo/rghcard@*release
 
       # the font of GitHub's own pages on Linux, which the cards ask for first
       - name: Install the Noto Sans font

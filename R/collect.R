@@ -31,7 +31,9 @@
 #'   workflow, the owner of the repository it runs in.
 #' @param dir Folder of the history, created if needed. `NULL` keeps nothing on disk.
 #' @param token GitHub token. By default the one that gh finds: the `GITHUB_PAT` or
-#'   `GITHUB_TOKEN` environment variable, or the git credential store.
+#'   `GITHUB_TOKEN` environment variable, or the git credential store. A token that GitHub
+#'   refuses, because it expired or was revoked, stops `collect_stats()` with a message on how to
+#'   replace it.
 #' @param include_private Include private repositories, and the commits in them? `FALSE` by
 #'   default: the cards and the history are usually public, and would show their names and
 #'   numbers.
@@ -50,7 +52,15 @@
 #' }
 collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
                           include_private = FALSE, include_forks = FALSE, actions_days = 14) {
-  me <- tryCatch(gh_api("/user", token = token)$login, error = function(e) NULL)
+  # GitHub answers 401 both to a token it refuses (expired, revoked), which would fail every
+  # request after this one, and to no token at all, with which the public statistics are
+  # collected. The GITHUB_TOKEN of a workflow cannot read /user either, and gets a 403. The
+  # handler marks a refused token with FALSE and stops outside tryCatch(): an error raised in a
+  # handler would be caught by the `error` handler after it, which tryCatch() wraps around it
+  me <- tryCatch(gh_api("/user", token = token)$login,
+                 http_error_401 = function(e) if (token_given(token)) FALSE,
+                 error = function(e) NULL)
+  if (isFALSE(me)) stop(refused_token, call. = FALSE)
   if (is.null(user)) {
     user <- if (!is.null(me)) me else Sys.getenv("GITHUB_REPOSITORY_OWNER")
     if (!nzchar(user)) {
@@ -152,6 +162,15 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
   }
   invisible(new_stats(stats, user, today, joined))
 }
+
+# what to do when GitHub refuses the token
+refused_token <- paste(
+  "GitHub refused the token (401 Bad credentials): it has expired, or it was revoked or",
+  "mistyped. Make a new one at https://github.com/settings/personal-access-tokens and put it where",
+  "the old one was: for the workflow of use_rghcard_action(), the secret RGHCARD_TOKEN of the",
+  "profile repository (Settings > Secrets and variables > Actions); on your computer, the",
+  "GITHUB_PAT environment variable or the git credential store."
+)
 
 # the contributions of `user` on each day since they joined GitHub, and their commits per
 # repository and year, from GitHub's GraphQL API, one year per query; NULL when it does not

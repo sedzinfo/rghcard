@@ -8,6 +8,7 @@ test_that("use_rghcard_action() writes the workflow with the themes and the sche
   expect_true(any(grepl('for (theme in c("dark"))', workflow, fixed = TRUE)))
   expect_error(suppressMessages(use_rghcard_action(path)), "exists already")
   expect_message(use_rghcard_action(path, overwrite = TRUE), "RGHCARD_TOKEN")
+  expect_message(use_rghcard_action(path, overwrite = TRUE), "Expiration")
   unlink(path, recursive = TRUE)
 })
 
@@ -31,4 +32,9 @@ test_that("the workflow draws both cards", {
   workflow <- readLines(system.file("workflow", "rghcard.yml", package = "rghcard"))
   expect_true(any(grepl("rghcard::stats_card(", workflow, fixed = TRUE)))
   expect_true(any(grepl("rghcard::contributions_card(", workflow, fixed = TRUE)))
+})
+
+test_that("the workflow installs the latest release of rghcard, not its main branch", {
+  workflow <- readLines(system.file("workflow", "rghcard.yml", package = "rghcard"))
+  expect_true(any(grepl("packages: github::sedzinfo/rghcard@*release", workflow, fixed = TRUE)))
 })

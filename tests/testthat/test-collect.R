@@ -135,3 +135,29 @@ test_that("collect_stats() warns when the token cannot read the traffic", {
   expect_equal(nrow(stats$views), 0)
   expect_equal(stats$releases$downloads, 9)
 })
+
+# an error as gh raises it for an answer of GitHub with the status 401
+http_401 <- function(message) {
+  structure(class = c("github_error", "http_error_401", "error", "condition"),
+            list(message = paste("GitHub API error (401):", message), call = NULL))
+}
+
+test_that("a token that GitHub refuses stops collect_stats(), saying how to replace it", {
+  local_mocked_bindings(gh_api = function(endpoint, ..., token = NULL) stop(http_401("Bad credentials")))
+  expect_error(collect_stats(dir = NULL, token = "expired"), "refused the token")
+  expect_error(collect_stats(dir = NULL, token = "expired"), "RGHCARD_TOKEN")
+})
+
+test_that("without a token, the 401 of GitHub is no refused token: the public statistics come", {
+  github <- fake_github()
+  local_mocked_bindings(
+    gh_api = function(endpoint, ..., token = NULL) {
+      if (endpoint %in% c("/user", "POST /graphql")) stop(http_401("Requires authentication"))
+      github(endpoint, ..., token = token)
+    },
+    token_given = function(token) FALSE
+  )
+  stats <- suppressMessages(collect_stats(user = "ann", dir = NULL))
+  expect_equal(stats$repos$repo, "pkg")
+  expect_equal(nrow(stats$views), 0)
+})

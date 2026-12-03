@@ -6,6 +6,13 @@ gh_api <- function(endpoint, ..., token = NULL) {
   gh::gh(endpoint, ..., .token = token)
 }
 
+# is there a token for gh to send: `token`, or one that gh finds (the GITHUB_PAT or GITHUB_TOKEN
+# environment variable, the git credential store)?
+token_given <- function(token) {
+  if (is.null(token)) token <- tryCatch(gh::gh_token(), error = function(e) "")
+  isTRUE(nzchar(token))
+}
+
 # one page of an answer; NULL when GitHub answers with an error (no access, no such file)
 gh_get <- function(endpoint, ..., token = NULL) {
   tryCatch(gh_api(endpoint, ..., token = token), error = function(e) NULL)

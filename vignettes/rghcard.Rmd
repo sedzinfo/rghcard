@@ -161,7 +161,8 @@ use_rghcard_action("path/to/your/profile/repository")
 ```
 
 1. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new) with
-   *Repository access: All repositories* and the permission *Administration: Read-only*.
+   *Repository access: All repositories*, the permission *Administration: Read-only* and an
+   *Expiration* far ahead, or none: when the token expires, the cards stop updating.
 2. In the profile repository, *Settings > Secrets and variables > Actions > New repository
    secret*: name it `RGHCARD_TOKEN` and paste the token.
 3. Commit and push the workflow, then run it once: *Actions > rghcard > Run workflow*.
@@ -182,9 +183,10 @@ use_rghcard_action("path/to/your/profile/repository")
    </picture>
    ```
 
-Every Monday at 05:17 UTC (`schedule` changes when), the workflow collects your statistics, draws
-both cards in the dark and the light theme (`themes` chooses), and commits them with the history
-in `rghcard-data/`. In a public profile repository, all of it is public: the page views and
+Every Monday at 05:17 UTC (`schedule` changes when), the workflow installs the latest release of
+rghcard, collects your statistics, draws both cards in the dark and the light theme (`themes`
+chooses), and commits them with the history in `rghcard-data/`. When the token expires or is
+revoked, the run fails with a message saying so: put a new token in the secret. In a public profile repository, all of it is public: the page views and
 clones of each repository per day, the downloads of each release file, your GitHub Actions runs,
 your contributions per day (which your profile shows anyway) and your commits per repository and
 year.

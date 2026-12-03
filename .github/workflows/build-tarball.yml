@@ -47,6 +47,8 @@ jobs:
       # "latest", whose tag moves to the commit they were built from. The release is kept, not
       # deleted and created again: Zenodo archives every newly published release, so a new one on
       # each push would mint a DOI each time. Versioned releases (v0.1.0) are the ones for Zenodo.
+      # "latest" is a pre-release, so that GitHub's latest release, which the profile workflow of
+      # use_rghcard_action() installs, is the last versioned one rather than every push to main.
       - name: Publish tarball and manual to the "latest" release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,6 +63,6 @@ jobs:
             done
           else                                  # first build, or the release was deleted
             gh release create latest "${files[@]}" \
-              --target "$GITHUB_SHA" --title "Latest build" \
+              --target "$GITHUB_SHA" --title "Latest build" --prerelease \
               --notes "Built automatically from main: the source tarball and the PDF manual."
           fi

@@ -20,7 +20,9 @@ workflow, the owner of the repository it runs in.}
 \item{dir}{Folder of the history, created if needed. `NULL` keeps nothing on disk.}
 
 \item{token}{GitHub token. By default the one that gh finds: the `GITHUB_PAT` or
-`GITHUB_TOKEN` environment variable, or the git credential store.}
+`GITHUB_TOKEN` environment variable, or the git credential store. A token that GitHub
+refuses, because it expired or was revoked, stops `collect_stats()` with a message on how to
+replace it.}
 
 \item{include_private}{Include private repositories, and the commits in them? `FALSE` by
 default: the cards and the history are usually public, and would show their names and

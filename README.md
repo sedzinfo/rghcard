@@ -23,8 +23,8 @@ A GitHub Actions workflow refreshes the cards every week and keeps the history o
 The workflow runs on GitHub, so this needs no R on your computer.
 
 1. **Your profile repository.** GitHub shows on your profile the README of the repository named after your user name, `github.com/<you>/<you>`. If you have none, [create it](https://github.com/new), public, with a README.
-2. **The workflow.** Save [rghcard.yml](https://github.com/sedzinfo/rghcard/blob/main/inst/workflow/rghcard.yml) in that repository as `.github/workflows/rghcard.yml`. It runs every Monday at 05:17 UTC; its `cron` line changes when.
-3. **A token for the traffic.** GitHub shows the page views and clones of a repository only to those who can push to it, so the workflow needs a token of yours. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new) with *Repository access: All repositories* and one permission, *Administration: Read-only*, which reads the traffic and can change nothing.
+2. **The workflow.** Save [rghcard.yml](https://github.com/sedzinfo/rghcard/blob/main/inst/workflow/rghcard.yml) in that repository as `.github/workflows/rghcard.yml`. It installs the latest release of rghcard and runs every Monday at 05:17 UTC; its `cron` line changes when.
+3. **A token for the traffic.** GitHub shows the page views and clones of a repository only to those who can push to it, so the workflow needs a token of yours. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new) with *Repository access: All repositories* and one permission, *Administration: Read-only*, which reads the traffic and can change nothing. Set its *Expiration* far ahead, or to none: when the token expires, the cards stop updating.
 4. **The secret.** In the profile repository, *Settings > Secrets and variables > Actions > New repository secret*: name it `RGHCARD_TOKEN` and paste the token.
 5. **The first run.** *Actions > rghcard > Run workflow*. A few minutes later the repository has the cards, `rghcard-contributions-dark.png`, `rghcard-contributions-light.png`, `rghcard-stats-dark.png` and `rghcard-stats-light.png`, and their history, the folder `rghcard-data`.
 6. **The cards in your README.** Add this to `README.md`, or the half for one card:
@@ -40,7 +40,7 @@ The workflow runs on GitHub, so this needs no R on your computer.
    </picture>
    ```
 
-Without the secret, the statistics card shows your public statistics only: stars, forks, languages, release downloads and GitHub Actions runs. When the token expires, the workflow fails and GitHub tells you by email: create a new token and replace the secret.
+Without the secret, the statistics card shows your public statistics only: stars, forks, languages, release downloads and GitHub Actions runs. When the token expires or is revoked, the workflow fails with a message saying so, and GitHub tells you of the failed run by email: create a new token, or regenerate the old one, and paste it into the secret.
 
 ### What becomes public
 
@@ -85,7 +85,7 @@ pak::pak("sedzinfo/rghcard")
 
 #### From the release tarball
 
-The [latest release](https://github.com/sedzinfo/rghcard/releases/tag/latest) has the source tarball and the PDF manual, rebuilt from `main` on every change:
+The [Latest build](https://github.com/sedzinfo/rghcard/releases/tag/latest) pre-release has the source tarball and the PDF manual, rebuilt from `main` on every change:
 
 ```r
 install.packages("pak")   # once
