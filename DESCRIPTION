@@ -8,6 +8,8 @@ Description: Collects statistics about the GitHub repositories and the contribut
     that GitHub keeps, and draws them as two cards for a GitHub profile, in the colours of
     GitHub's dark or light mode. A GitHub Actions workflow refreshes the cards every week.
 License: GPL-3
+Copyright: The colours of the languages come from GitHub Linguist, Copyright (c) 2017 GitHub,
+    Inc., under the MIT licence: see the file COPYRIGHTS.
 URL: https://sedzinfo.github.io/rghcard/, https://github.com/sedzinfo/rghcard
 BugReports: https://github.com/sedzinfo/rghcard/issues
 Imports: gh (>= 1.4.0), rsvg, utils
