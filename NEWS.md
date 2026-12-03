@@ -1,4 +1,4 @@
-# rghcard (development version)
+# rghcard 0.3.0
 
 * The languages, by commits (`"commit_languages"`) and by repositories (`"languages"`), are rings:
   each language in the colour that GitHub gives it, as in the language bar of a repository, with
