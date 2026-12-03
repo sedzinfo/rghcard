@@ -6,7 +6,7 @@
 
 Draws two cards for your GitHub profile. The contributions card has your contributions since you joined GitHub and in the last 12 months, your commits, your current and longest streaks of days with contributions, and your languages by commits and by repositories. The statistics card has your repositories and their stars, how many times they were viewed and cloned, the downloads of your releases and your GitHub Actions runs, with charts of the last 30 days.
 
-A GitHub Actions workflow refreshes the cards every week and keeps the history of your page views and clones, which GitHub itself keeps for 14 days only. The cards come in the colours of GitHub's dark and light modes, and your profile shows each reader those of their mode.
+rghcard is also a GitHub Action: a workflow in your profile repository refreshes the cards every week and keeps the history of your page views and clones, which GitHub itself keeps for 14 days only. The cards come in the colours of GitHub's dark and light modes, and your profile shows each reader those of their mode.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/contributions-dark.png">
@@ -20,10 +20,33 @@ A GitHub Actions workflow refreshes the cards every week and keeps the history o
 
 ## The cards on your GitHub profile
 
-The workflow runs on GitHub, so this needs no R on your computer.
+The workflow runs the rghcard action on GitHub, so this needs no R on your computer.
 
 1. **Your profile repository.** GitHub shows on your profile the README of the repository named after your user name, `github.com/<you>/<you>`. If you have none, [create it](https://github.com/new), public, with a README.
-2. **The workflow.** Save [rghcard.yml](https://github.com/sedzinfo/rghcard/blob/main/inst/workflow/rghcard.yml) in that repository as `.github/workflows/rghcard.yml`. It installs the latest release of rghcard and runs every Monday at 05:17 UTC; its `cron` line changes when.
+2. **The workflow.** Save this in that repository as `.github/workflows/rghcard.yml`:
+
+   ```yaml
+   name: rghcard
+
+   on:
+     schedule:
+       - cron: "17 5 * * 1"   # every Monday at 05:17 UTC
+     workflow_dispatch:       # and when you run it from the Actions tab
+
+   permissions:
+     contents: write          # to commit the cards and their history
+
+   jobs:
+     cards:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v7
+         - uses: sedzinfo/rghcard@v0
+           with:
+             token: ${{ secrets.RGHCARD_TOKEN }}
+   ```
+
+   The action installs R and rghcard on GitHub's machine, collects your statistics, draws the cards and commits them, with their history. `@v0` is the latest release of rghcard 0.x. Keep the `cron` line at least weekly, since GitHub keeps the traffic for 14 days. In R, `use_rghcard_action()` writes this workflow for you.
 3. **A token for the traffic.** GitHub shows the page views and clones of a repository only to those who can push to it, so the workflow needs a token of yours. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new) with *Repository access: All repositories* and one permission, *Administration: Read-only*, which reads the traffic and can change nothing. Set its *Expiration* far ahead, or to none: when the token expires, the cards stop updating.
 4. **The secret.** In the profile repository, *Settings > Secrets and variables > Actions > New repository secret*: name it `RGHCARD_TOKEN` and paste the token.
 5. **The first run.** *Actions > rghcard > Run workflow*. A few minutes later the repository has the cards, `rghcard-contributions-dark.png`, `rghcard-contributions-light.png`, `rghcard-stats-dark.png` and `rghcard-stats-light.png`, and their history, the folder `rghcard-data`.
@@ -42,9 +65,40 @@ The workflow runs on GitHub, so this needs no R on your computer.
 
 Without the secret, the statistics card shows your public statistics only: stars, forks, languages, release downloads and GitHub Actions runs. When the token expires or is revoked, the workflow fails with a message saying so, and GitHub tells you of the failed run by email: create a new token, or regenerate the old one, and paste it into the secret.
 
+### Options
+
+The inputs of the action, under `with:`, change the cards:
+
+| Input | Default | What it does |
+|-----|-----|---------------|
+| `token` | the workflow's own token | A token of yours that can read the traffic of your repositories, from a secret. The workflow's own token cannot, so without yours the cards show your public statistics only. |
+| `themes` | `dark light` | The themes of the cards: `dark`, `light` or both. |
+| `days` | `30` | The days of the statistics card, whose page views, clones and runs are those of the last 30 days. |
+| `stats-panels` | | The charts of the statistics card, one to three, such as `views clones top_starred`. [The statistics card](https://sedzinfo.github.io/rghcard/articles/stats-card.html#the-charts) lists them all. Empty for the default charts. |
+| `contributions-panels` | | The charts of the contributions card, chosen in the same way. Empty for the default charts. |
+| `include-private` | `false` | Include private repositories, and the commits in them? In a public repository, their names and numbers then become public. |
+| `include-forks` | `false` | Include forks, and the commits in them? |
+| `cards-dir` | `.` | The folder of the cards. |
+| `data-dir` | `rghcard-data` | The folder of the history. |
+| `commit` | `true` | Commit and push the cards and the history? With `false`, they are only drawn, for a later step. |
+| `commit-message` | `Update the GitHub statistics cards` | The message of the commit. |
+
+For example, dark cards only, of the last 14 days, with other charts:
+
+```yaml
+      - uses: sedzinfo/rghcard@v0
+        with:
+          token: ${{ secrets.RGHCARD_TOKEN }}
+          themes: dark
+          days: 14
+          stats-panels: views clones top_starred
+```
+
+With one theme, show each card with an `<img>` alone, such as `<img alt="GitHub statistics" src="rghcard-stats-dark.png" width="100%"/>`: there is no card of the other mode for `<picture>` to choose.
+
 ### What becomes public
 
-In a public profile repository, the cards and `rghcard-data/` are public: the page views and clones of each repository per day, the downloads of each release file, your GitHub Actions runs, your contributions per day (which your profile shows anyway) and your commits per repository and year. Private repositories and forks are left out, and so are the commits in them. The sites that send you visitors and your most viewed pages are not collected.
+In a public profile repository, the cards and `rghcard-data/` are public: the page views and clones of each repository per day, the downloads of each release file, your GitHub Actions runs, your contributions per day (which your profile shows anyway) and your commits per repository and year. Private repositories and forks are left out, and so are the commits in them, unless `include-private` or `include-forks` brings them in. The sites that send you visitors and your most viewed pages are not collected.
 
 ## Installation
 

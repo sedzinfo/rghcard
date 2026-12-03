@@ -1,0 +1,179 @@
+# rghcard as a GitHub Action, for a workflow in your profile repository: it collects the
+# statistics of your repositories and your contributions, draws the contributions card and the
+# statistics card, and commits them, with their history, to the repository. It installs R and the
+# rghcard package of the action's own version on GitHub's machine, so it needs no R of yours.
+# The README of https://github.com/sedzinfo/rghcard shows the workflow and explains the inputs.
+name: rghcard
+description: Cards of your GitHub contributions, streaks, stars, page views and clones for your profile README
+branding:
+  icon: bar-chart-2
+  color: green
+
+inputs:
+  token:
+    description: >-
+      A token of yours that can read the traffic of your repositories, from a secret: a
+      fine-grained personal access token with the permission Administration, Read-only. Without
+      it, the cards show your public statistics only.
+    required: false
+    default: ${{ github.token }}
+  themes:
+    description: The themes of the cards, dark, light or both, separated by spaces.
+    required: false
+    default: dark light
+  days:
+    description: The days of the statistics card, whose page views, clones and runs are those of the last days.
+    required: false
+    default: "30"
+  stats-panels:
+    description: >-
+      The charts of the statistics card, one to three, separated by spaces: views, clones,
+      actions, top_viewed, top_cloned, top_starred, languages, contributions or
+      commit_languages. Empty for the default charts.
+    required: false
+    default: ""
+  contributions-panels:
+    description: The charts of the contributions card, chosen as for stats-panels. Empty for the default charts.
+    required: false
+    default: ""
+  include-private:
+    description: >-
+      Include private repositories, and the commits in them? In a public repository, their
+      names and numbers then become public.
+    required: false
+    default: "false"
+  include-forks:
+    description: Include forks, and the commits in them?
+    required: false
+    default: "false"
+  cards-dir:
+    description: The folder of the cards, rghcard-contributions-<theme>.png and rghcard-stats-<theme>.png.
+    required: false
+    default: "."
+  data-dir:
+    description: The folder of the history, which keeps the page views and clones beyond the 14 days that GitHub keeps.
+    required: false
+    default: rghcard-data
+  commit:
+    description: Commit and push the cards and the history? With false, they are only drawn, for a later step.
+    required: false
+    default: "true"
+  commit-message:
+    description: The message of the commit.
+    required: false
+    default: Update the GitHub statistics cards
+
+runs:
+  using: composite
+  steps:
+    - name: Check the runner and the repository
+      id: action
+      shell: bash
+      env:
+        COMMIT: ${{ inputs.commit }}
+      run: |
+        if [ "$RUNNER_OS" != "Linux" ]; then
+          echo "::error title=rghcard::rghcard runs on Linux: use runs-on: ubuntu-latest."
+          exit 1
+        fi
+        case "${COMMIT,,}" in
+          true) if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+                  echo "::error title=rghcard::Check out the repository first, with actions/checkout: the cards are committed to it, and the history is kept in it."
+                  exit 1
+                fi ;;
+          false) ;;
+          *) echo "::error title=rghcard::The input commit must be true or false."
+             exit 1 ;;
+        esac
+        # the folder of the action, for the step that installs rghcard from it
+        echo "path=$GITHUB_ACTION_PATH" >> "$GITHUB_OUTPUT"
+
+    - uses: r-lib/actions/setup-r@v2
+      with:
+        use-public-rspm: true
+
+    # rghcard from the folder of the action, so of the action's version, with the packages it
+    # needs and their system libraries. No cache: a weekly run takes a minute longer, and a
+    # cached rghcard could be older than the action
+    - uses: r-lib/actions/setup-r-dependencies@v2
+      with:
+        working-directory: ${{ steps.action.outputs.path }}
+        packages: local::.
+        dependencies: '"hard"'
+        cache: false
+        install-pandoc: false
+        install-quarto: false
+
+    # the font of GitHub's own pages on Linux, which the cards ask for first
+    - name: Install the Noto Sans font
+      shell: bash
+      run: fc-list | grep -q "Noto Sans" || (sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-core)
+
+    - name: Collect the statistics and draw the cards
+      shell: Rscript {0}
+      env:
+        GITHUB_PAT: ${{ inputs.token || github.token }}
+        RGHCARD_THEMES: ${{ inputs.themes }}
+        RGHCARD_DAYS: ${{ inputs.days }}
+        RGHCARD_STATS_PANELS: ${{ inputs.stats-panels }}
+        RGHCARD_CONTRIBUTIONS_PANELS: ${{ inputs.contributions-panels }}
+        RGHCARD_INCLUDE_PRIVATE: ${{ inputs.include-private }}
+        RGHCARD_INCLUDE_FORKS: ${{ inputs.include-forks }}
+        RGHCARD_CARDS_DIR: ${{ inputs.cards-dir }}
+        RGHCARD_DATA_DIR: ${{ inputs.data-dir }}
+      run: |
+        # the inputs come in environment variables: written into this code, a value could change it
+        input <- function(name) {
+          trimws(Sys.getenv(paste0("RGHCARD_", toupper(gsub("-", "_", name)))))
+        }
+        words <- function(name) strsplit(input(name), "[[:space:],]+")[[1]]
+        yes_no <- function(name) {
+          value <- tolower(input(name))
+          if (!value %in% c("true", "false")) {
+            stop("The input ", name, " must be true or false.", call. = FALSE)
+          }
+          value == "true"
+        }
+        # the charts given, or NULL for those that each card chooses
+        panels <- function(name) if (length(words(name))) words(name)
+
+        themes <- unique(words("themes"))
+        if (!length(themes) || !all(themes %in% c("dark", "light"))) {
+          stop("The input themes must be dark, light or both.", call. = FALSE)
+        }
+        days <- suppressWarnings(as.numeric(input("days")))
+        if (is.na(days) || days < 1) stop("The input days must be a number of days.", call. = FALSE)
+        include_private <- yes_no("include-private")
+        include_forks <- yes_no("include-forks")
+        cards_dir <- input("cards-dir")
+        dir.create(cards_dir, recursive = TRUE, showWarnings = FALSE)
+
+        stats <- rghcard::collect_stats(dir = input("data-dir"), include_private = include_private,
+                                        include_forks = include_forks)
+        for (theme in themes) {
+          png <- function(card) file.path(cards_dir, paste0("rghcard-", card, "-", theme, ".png"))
+          rghcard::stats_card(stats, png("stats"), theme = theme, days = days,
+                              panels = panels("stats-panels"))
+          rghcard::contributions_card(stats, png("contributions"), theme = theme,
+                                      panels = panels("contributions-panels"))
+        }
+
+    - name: Commit the cards and the history
+      if: inputs.commit == 'true'
+      shell: bash
+      env:
+        CARDS_DIR: ${{ inputs.cards-dir }}
+        DATA_DIR: ${{ inputs.data-dir }}
+        MESSAGE: ${{ inputs.commit-message }}
+      run: |
+        # as the GitHub Actions bot, unless the workflow has said who commits
+        git config user.name > /dev/null || git config user.name "github-actions[bot]"
+        git config user.email > /dev/null || git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add -- "$DATA_DIR" "$CARDS_DIR"/rghcard-*.png
+        if git diff --cached --quiet; then
+          echo "The cards and the history have not changed."
+        else
+          git commit -m "$MESSAGE"
+          # a commit pushed while the cards were drawn, such as an edit of the README, comes first
+          git push || (git pull --rebase && git push)
+        fi

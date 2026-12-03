@@ -2,18 +2,21 @@
 #'
 #' Writes a GitHub Actions workflow, `.github/workflows/rghcard.yml`, into your profile
 #' repository: the repository named after your user name, whose README GitHub shows on your
-#' profile. Every week, and whenever you run it from the Actions tab, the workflow collects your
-#' statistics with [collect_stats()], draws the cards with [stats_card()] and
-#' [contributions_card()], and commits them, with the history in `rghcard-data/`, to the
-#' repository.
+#' profile. Every week, and whenever you run it from the Actions tab, the workflow runs the
+#' rghcard GitHub Action, `sedzinfo/rghcard@v0`, which collects your statistics with
+#' [collect_stats()], draws the cards with [stats_card()] and [contributions_card()], and commits
+#' them, with the history in `rghcard-data/`, to the repository.
 #'
 #' The workflow needs a token that can read the traffic of your repositories, as the repository
 #' secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written. Without it, the
 #' statistics card shows the public statistics only. When the token expires or is revoked, the
 #' workflow fails with a message saying so: put a new token in the secret.
 #'
-#' The workflow installs the latest release of rghcard, so a change to the package reaches the
-#' cards when it is released, not while it is being made.
+#' The action installs R and rghcard on GitHub's machine, so the workflow needs no R of yours.
+#' `@v0` is the latest release of rghcard 0.x, so a change to the package reaches the cards when
+#' it is released, not while it is being made. The README of the package lists the inputs of the
+#' action, which the `with` of the workflow can set: the charts and the days of the cards, for
+#' example.
 #'
 #' The cards and the history are public in a public profile repository. Private repositories are
 #' left out of both.
@@ -42,9 +45,8 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
   workflow <- readLines(system.file("workflow", "rghcard.yml", package = "rghcard", mustWork = TRUE),
                         encoding = "UTF-8")
   workflow <- sub('cron: "[^"]*"', sprintf('cron: "%s"', schedule), workflow)
-  workflow <- sub("for (theme in c(\"dark\", \"light\"))",
-                  sprintf("for (theme in c(%s))", paste0('"', themes, '"', collapse = ", ")),
-                  workflow, fixed = TRUE)
+  workflow <- sub("themes: dark light", paste("themes:", paste(themes, collapse = " ")), workflow,
+                  fixed = TRUE)
   dir.create(dirname(file), recursive = TRUE, showWarnings = FALSE)
   writeLines(workflow, file, useBytes = TRUE)
   message(

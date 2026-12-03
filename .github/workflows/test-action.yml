@@ -1,0 +1,55 @@
+# Runs the GitHub Action of this repository, action.yml, as a profile repository would, but
+# without committing: it draws the cards of the public statistics of the repository owner, with
+# the GITHUB_TOKEN of the run, which cannot read the traffic. The cards are kept with the run, as
+# the artifact "cards".
+name: Test the action
+
+on:
+  push:
+    branches: [main]
+    paths:                                        # only when the action or the package changes
+      - "action.yml"
+      - "R/**"
+      - "inst/**"
+      - "DESCRIPTION"
+      - "NAMESPACE"
+      - ".github/workflows/test-action.yml"
+  pull_request:
+    paths:
+      - "action.yml"
+      - "R/**"
+      - "inst/**"
+      - "DESCRIPTION"
+      - "NAMESPACE"
+      - ".github/workflows/test-action.yml"
+  workflow_dispatch:                              # also allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+  actions: read                                   # the GitHub Actions runs on the card
+
+jobs:
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./
+        with:
+          cards-dir: cards
+          data-dir: cards/rghcard-data
+          commit: false
+
+      - name: Check the cards
+        run: |
+          for card in stats contributions; do
+            for theme in dark light; do
+              test -s "cards/rghcard-$card-$theme.png" || { echo "::error::No $card card in the $theme theme"; exit 1; }
+            done
+          done
+          ls -l cards cards/rghcard-data
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cards
+          path: cards/

@@ -152,9 +152,10 @@ stats_card(octocat, "octocat-stats.png")
 ## On your GitHub profile
 
 GitHub shows on your profile the README of the repository named after your user name. A GitHub
-Actions workflow in that repository can refresh the cards every week, with no R on your computer.
-`use_rghcard_action()` writes it into a copy of the repository on your computer, and lists the
-next steps:
+Actions workflow in that repository can refresh the cards every week: it runs rghcard's GitHub
+Action, which installs R and rghcard on GitHub's machine, so it needs no R on your computer.
+`use_rghcard_action()` writes the workflow into a copy of the repository on your computer, and
+lists the next steps:
 
 ```{r action, eval = FALSE}
 use_rghcard_action("path/to/your/profile/repository")
@@ -183,10 +184,14 @@ use_rghcard_action("path/to/your/profile/repository")
    </picture>
    ```
 
-Every Monday at 05:17 UTC (`schedule` changes when), the workflow installs the latest release of
-rghcard, collects your statistics, draws both cards in the dark and the light theme (`themes`
-chooses), and commits them with the history in `rghcard-data/`. When the token expires or is
-revoked, the run fails with a message saying so: put a new token in the secret. In a public profile repository, all of it is public: the page views and
-clones of each repository per day, the downloads of each release file, your GitHub Actions runs,
-your contributions per day (which your profile shows anyway) and your commits per repository and
-year.
+Every Monday at 05:17 UTC (`schedule` changes when), the workflow runs the action of the latest
+release of rghcard 0.x, `sedzinfo/rghcard@v0`: it collects your statistics, draws both cards in
+the dark and the light theme (`themes` chooses), and commits them with the history in
+`rghcard-data/`. The inputs of the action, under `with:` in the workflow, change the cards: their
+charts and days, for example. The [README](https://github.com/sedzinfo/rghcard#options) lists
+them.
+
+When the token expires or is revoked, the run fails with a message saying so: put a new token in
+the secret. In a public profile repository, all of it is public: the page views and clones of
+each repository per day, the downloads of each release file, your GitHub Actions runs, your
+contributions per day (which your profile shows anyway) and your commits per repository and year.

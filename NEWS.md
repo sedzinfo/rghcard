@@ -1,3 +1,12 @@
+# rghcard (development version)
+
+* rghcard is also a GitHub Action, for those who do not use R: `uses: sedzinfo/rghcard@v0` in a
+  workflow of the profile repository installs R and rghcard on GitHub's machine, collects the
+  statistics, draws both cards and commits them, with their history. Its inputs choose the themes,
+  the days and the charts of the cards, private repositories and forks, the folders, and whether
+  to commit. The README shows the workflow and the inputs.
+* `use_rghcard_action()` writes a workflow that runs the action.
+
 # rghcard 0.1.0
 
 First version.

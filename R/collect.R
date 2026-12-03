@@ -167,7 +167,7 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
 refused_token <- paste(
   "GitHub refused the token (401 Bad credentials): it has expired, or it was revoked or",
   "mistyped. Make a new one at https://github.com/settings/personal-access-tokens and put it where",
-  "the old one was: for the workflow of use_rghcard_action(), the secret RGHCARD_TOKEN of the",
+  "the old one was: for the rghcard workflow of your profile, the secret RGHCARD_TOKEN of the",
   "profile repository (Settings > Secrets and variables > Actions); on your computer, the",
   "GITHUB_PAT environment variable or the git credential store."
 )

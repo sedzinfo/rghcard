@@ -12,3 +12,4 @@
 ^LICENSE$
 ^CITATION\.cff$
 ^data-raw$
+^action\.yml$
