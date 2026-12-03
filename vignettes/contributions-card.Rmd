@@ -1,0 +1,167 @@
+---
+title: "The contributions card"
+description: "What each number and chart of the contributions card shows: the contributions, commits, streaks and languages of a GitHub user, as the contribution graph of their profile counts them."
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{The contributions card}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%")
+# a card in the page, as an SVG that scales with it: what contributions_card() draws as a PNG
+show_card <- function(...) knitr::raw_html(rghcard::contributions_card(..., file = NULL))
+```
+
+```{css, echo = FALSE}
+svg[role="img"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em 0;
+}
+```
+
+The contributions card shows how much a GitHub user has done: their contributions since they
+joined GitHub and in the last 12 months, their commits, their streaks of days with contributions
+and the languages they work in. Its numbers are those of the contribution graph on the user's
+profile, the calendar of green squares. This article explains each of them, and the options that
+change the card. [Get started](rghcard.html) shows how to collect your own statistics and put the
+cards on your profile, and [The statistics card](stats-card.html) explains the other card.
+
+```{r library}
+library(rghcard)
+stats <- example_stats()
+```
+
+`example_stats()` returns the made-up statistics of a user named `example-user`, who joined
+GitHub on 14 March 2019 and whose statistics were collected on 3 December 2026, so that this
+article runs without a token. `contributions_card()` draws their card, as a PNG or an SVG file:
+
+```{r card, eval = FALSE}
+contributions_card(stats, "rghcard-contributions.png")
+```
+
+```{r card-show, echo = FALSE}
+show_card(stats)
+```
+
+In an SVG shown in a web page, as here, each column and bar tells its month or name and its value
+when you point at it. A PNG, as on a GitHub profile, shows the same card without that.
+
+## What counts as a contribution
+
+GitHub counts each of these as a contribution, on the day it happened in UTC time:
+
+* a commit to the default branch of a repository, or to its `gh-pages` branch, made with an email
+  address of the user's account;
+* an issue or a pull request that the user opened;
+* a review of a pull request;
+* a discussion that the user opened or answered;
+* a repository that the user created or forked.
+
+Commits, issues, pull requests and discussions in forks do not count. [GitHub's
+rules](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference)
+have the details. Contributions to private repositories count only when the user has chosen to
+include their private contributions on their profile, and then only as numbers, without the
+names of the repositories.
+
+## The key figures
+
+The row under the title has the key figures, each with its name above the number and what it
+covers under it:
+
+| Figure | What it counts |
+|-----|---------------|
+| Contributions | All the contributions since the user joined GitHub, up to the day of the collection. |
+| Last 12 months | The contributions of the 12 full months before the month of the collection. |
+| Commits | The commits that count as contributions, in public repositories, since the user joined GitHub. |
+| Current streak | The days in a row with at least one contribution, up to the day of the collection. |
+| Longest streak | The most days in a row with at least one contribution, since the user joined GitHub. |
+
+Numbers from 1,000 on are rounded: 4.1K is about 4,100.
+
+**Last 12 months.** For statistics collected on 3 December 2026, the 12 months are December 2025
+to November 2026, the months of the chart under it. The number differs from the contributions
+"in the last year" over the contribution graph of the profile, which counts the year up to the
+present day and changes every day.
+
+**Commits.** The commits in public repositories count, the user's own and those of others, but
+not those in forks. `collect_stats(include_private = TRUE)` adds the commits in private
+repositories, and the line under the number then says "public and private"; the history, which
+is public on a profile, then names those repositories too.
+
+**Current streak.** A streak is a run of days in a row with at least one contribution. The
+current streak is the one that reaches the day of the collection. That day is not over, so a day
+without contributions yet does not end it: `example-user` contributed every day from 10 November
+to 2 December, and not yet on 3 December, the day of the collection, so their current streak is
+23 days, since 10 November. When the user contributed neither on the day of the collection nor
+the day before, no streak is running, and the card says "none running".
+
+**Longest streak.** The longest run of days with contributions since the user joined GitHub,
+with its first and last day; of two equally long, the more recent. The longest streak of
+`example-user` lasted 41 days, from 7 April to 17 May 2025. When the current streak is the
+longest, both show the same days.
+
+## The charts
+
+The card has up to three charts, side by side. By default:
+
+* `"contributions"`: the contributions of each of the 12 full months before the month of the
+  collection, as columns. The busiest month has its number over its column, and the first and the
+  last month are under the axis.
+* `"commit_languages"`: the commits per language, five languages at most, as bars. The commits in
+  a repository count for its main language, the language that GitHub detects for most of its code:
+  a commit to an R package counts for R, even when it changed only the README.
+* `"languages"`: how many repositories of the user have each main language, as on the statistics
+  card.
+
+`panels` chooses one to three charts, from these and those of [the statistics
+card](stats-card.html#the-charts). The fewer, the wider:
+
+```{r panels, eval = FALSE}
+contributions_card(stats, "rghcard-contributions.png",
+                   panels = c("contributions", "top_starred"))
+```
+
+```{r panels-show, echo = FALSE}
+show_card(stats, panels = c("contributions", "top_starred"))
+```
+
+## Theme, title and size
+
+`theme`, `title`, `width` and `file` work as on [the statistics
+card](stats-card.html#theme-title-and-size):
+
+```{r light, eval = FALSE}
+contributions_card(stats, "rghcard-contributions-light.png",
+                   theme = "light")
+```
+
+```{r light-show, echo = FALSE}
+show_card(stats, theme = "light")
+```
+
+## Where the numbers come from
+
+`collect_stats()` reads the contributions and the commits from GitHub's GraphQL API, the source of
+the contribution graph of the profile, so the two show the same numbers. The API answers any
+token but none without one: without a token, `collect_stats()` keeps the contributions and the
+commits of the last collection that had one.
+
+Each collection reads them whole, since the user joined GitHub, and replaces two tables of the
+history: `contributions`, one row per day,
+
+```{r contributions}
+tail(stats$contributions)
+```
+
+and `commits`, one row per repository and year:
+
+```{r commits}
+head(stats$commits)
+```
+
+When GitHub changes its count, for example because a repository was deleted, the next card
+follows.

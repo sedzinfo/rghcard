@@ -1,6 +1,6 @@
 ---
 title: "Get started"
-description: "Draw cards of your GitHub contributions and statistics, choose their charts, period and theme, and refresh them on your GitHub profile every week."
+description: "Draw cards of your GitHub contributions and statistics, and refresh them on your GitHub profile every week."
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Get started}
@@ -8,10 +8,10 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
-# a card in the page, as an SVG that scales with it: what stats_card() draws as a PNG
-show_card <- function(...) knitr::raw_html(stats_card(..., file = NULL))
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%")
+# a card in the page, as an SVG that scales with it: what the card functions draw as a PNG
+show_card <- function(card, ...) knitr::raw_html(card(..., file = NULL))
 ```
 
 ```{css, echo = FALSE}
@@ -23,112 +23,95 @@ svg[role="img"] {
 }
 ```
 
-rghcard draws two cards for a GitHub profile: the statistics of a user's repositories, and their
-contributions. This article starts from made-up statistics, so that everything in it runs without
-a token, and ends with the cards on your own profile.
+rghcard draws two cards for a GitHub profile: the contributions card, with the contributions,
+commits and streaks of a user, and the statistics card, with the stars, page views, clones,
+release downloads and GitHub Actions runs of their repositories. This article starts from made-up
+statistics, so that everything in it runs without a token, and ends with the cards on your own
+profile. [The contributions card](contributions-card.html) and [The statistics
+card](stats-card.html) explain each number and chart of each card, and the options that change
+them.
 
-```{r setup}
+## Install and load the package
+
+```{r install, eval = FALSE}
+install.packages("rghcard", repos = c(
+  "https://sedzinfo.r-universe.dev",
+  "https://cloud.r-project.org"
+))
+```
+
+```{r library}
 library(rghcard)
 ```
 
-## A first card
+## Two cards
 
 `example_stats()` returns the statistics of a made-up user, `example-user`, with eight
 repositories, 30 days of traffic and contributions since March 2019:
 
-```{r}
+```{r example}
 stats <- example_stats()
 stats
 ```
 
-`stats_card()` draws them as a PNG or an SVG file:
+`contributions_card()` draws their contributions, as a PNG or an SVG file:
 
-```{r, eval = FALSE}
-stats_card(stats, "card.png")
+```{r contributions, eval = FALSE}
+contributions_card(stats, "contributions.png")
 ```
 
-```{r, echo = FALSE}
-show_card(stats)
+```{r contributions-show, echo = FALSE}
+show_card(contributions_card, stats)
 ```
 
-The first row has the key figures: the repositories and their stars, the page views and clones of
-the last 30 days, the downloads of release files and the GitHub Actions runs. Under them, the page
-views and clones per day, with the busiest day labelled, and the most viewed repositories. In an
-SVG shown in a web page, as here, each bar tells its value when you point at it.
+Its key figures are the contributions since joining GitHub and in the last 12 months, the
+commits, and the current and the longest streak of days with contributions. Under them are the
+contributions per month and the languages by commits and by repositories. [The contributions
+card](contributions-card.html) explains each of them.
 
-The days end the day before the statistics were collected, the last day that GitHub had finished
-counting. Clones include automated ones: every GitHub Actions run that checks out a repository,
-package builders such as R-universe, and app deployments clone it, so the card says so under the
-charts.
+`stats_card()` draws the statistics of their repositories:
+
+```{r stats, eval = FALSE}
+stats_card(stats, "stats.png")
+```
+
+```{r stats-show, echo = FALSE}
+show_card(stats_card, stats)
+```
+
+Its key figures are the repositories and their stars, the page views and clones of the last 30
+days, the downloads of release files and the GitHub Actions runs. Under them are the page views
+and clones per day, with the busiest day labelled, and the most viewed repositories. [The
+statistics card](stats-card.html) explains each of them, and how to choose other charts and
+another period.
+
+In an SVG shown in a web page, as here, each column and bar tells its value when you point at
+it.
 
 ## Dark or light
 
-`theme = "light"` draws the card in the colours of GitHub's light mode:
+`theme = "light"` draws a card in the colours of GitHub's light mode:
 
-```{r, eval = FALSE}
-stats_card(stats, "card-light.png", theme = "light")
+```{r light, eval = FALSE}
+contributions_card(stats, "contributions-light.png", theme = "light")
 ```
 
-```{r, echo = FALSE}
-show_card(stats, theme = "light")
+```{r light-show, echo = FALSE}
+show_card(contributions_card, stats, theme = "light")
 ```
 
 On a GitHub profile, a `<picture>` element shows each reader the card of their mode (see
 [On your GitHub profile](#on-your-github-profile)).
-
-## Other charts and periods
-
-`panels` chooses one to three charts:
-
-* `"views"`, `"clones"` and `"actions"`: page views, clones or GitHub Actions runs per day.
-* `"top_viewed"`, `"top_cloned"` and `"top_starred"`: the five repositories with the most page
-  views, clones or stars.
-* `"languages"`: the number of repositories per main language.
-
-`days` sets the period of the key figures and the charts:
-
-```{r, eval = FALSE}
-stats_card(stats, "card.png", days = 14, panels = c("top_cloned", "top_starred", "languages"))
-```
-
-```{r, echo = FALSE}
-show_card(stats, days = 14, panels = c("top_cloned", "top_starred", "languages"))
-```
-
-## The contributions card
-
-`contributions_card()` draws the contributions, the numbers of the contribution graph of a GitHub
-profile:
-
-```{r, eval = FALSE}
-contributions_card(stats, "contributions.png")
-```
-
-```{r, echo = FALSE}
-knitr::raw_html(contributions_card(stats, file = NULL))
-```
-
-Its key figures are the contributions since joining GitHub and in the last 12 months, the commits,
-and the current and the longest streak of days with contributions. A streak still runs on the day
-of the collection when that day has no contribution yet, since the day is not over. Its charts are
-the contributions per month in the 12 full months before the collection (`"contributions"`), and
-the languages by commits (`"commit_languages"`) and by repositories (`"languages"`). `panels`
-takes the charts of both cards, so that each card can show any of them.
-
-Contributions are what the contribution graph counts, in UTC days: commits, issues, pull
-requests, reviews, discussions, and new and forked repositories, with the private ones as bare
-numbers when the profile shows them. The commits and their languages are those in public
-repositories.
 
 ## Your own statistics
 
 `collect_stats()` reads the statistics of the repositories you own and your contributions, and
 adds them to a history of CSV files, in `rghcard-data/` by default:
 
-```{r, eval = FALSE}
+```{r collect, eval = FALSE}
 stats <- collect_stats()
-stats_card(stats, "rghcard-stats.png")
 contributions_card(stats, "rghcard-contributions.png")
+stats_card(stats, "rghcard-stats.png")
 ```
 
 GitHub shows the page views and clones of a repository only to those who can push to it, so
@@ -140,7 +123,7 @@ GitHub keeps the traffic for 14 days, so run `collect_stats()` at least once a w
 the new days to the history, and the card can then cover more than 14 days. `read_stats()` reads
 the history again, without asking GitHub:
 
-```{r, eval = FALSE}
+```{r read, eval = FALSE}
 stats <- read_stats("rghcard-data")
 ```
 
@@ -151,26 +134,19 @@ and day), `releases` (downloads of each release file), `actions` (one row per ru
 collection reads the contributions and the commits whole, from GitHub's GraphQL API, which
 answers any token but none without one.
 
-Private repositories and forks are left out, since the card and its history are usually public;
-`include_private = TRUE` and `include_forks = TRUE` bring them in.
+Private repositories and forks are left out, since the cards and their history are usually
+public; `include_private = TRUE` and `include_forks = TRUE` bring them in.
 
 For another user, `collect_stats()` collects the public statistics only: repositories, stars,
-forks, languages, release downloads, GitHub Actions runs and contributions.
+forks, languages, release downloads, GitHub Actions runs and contributions. Their statistics card
+then shows other figures and charts, which [The statistics card](stats-card.html#without-traffic)
+shows.
 
-```{r, eval = FALSE}
-octocat <- collect_stats(user = "octocat", dir = NULL)   # dir = NULL keeps nothing on disk
-stats_card(octocat, "octocat-stats.png")
+```{r octocat, eval = FALSE}
+# dir = NULL keeps nothing on disk
+octocat <- collect_stats(user = "octocat", dir = NULL)
 contributions_card(octocat, "octocat-contributions.png")
-```
-
-Without traffic, the statistics card shows the forks instead of the page views and clones, and
-the GitHub Actions runs, the most starred repositories and the languages as its charts:
-
-```{r, echo = FALSE}
-public <- stats
-public$views <- public$views[0, ]
-public$clones <- public$clones[0, ]
-show_card(public)
+stats_card(octocat, "octocat-stats.png")
 ```
 
 ## On your GitHub profile
@@ -180,7 +156,7 @@ Actions workflow in that repository can refresh the cards every week, with no R 
 `use_rghcard_action()` writes it into a copy of the repository on your computer, and lists the
 next steps:
 
-```{r, eval = FALSE}
+```{r action, eval = FALSE}
 use_rghcard_action("path/to/your/profile/repository")
 ```
 
@@ -193,12 +169,16 @@ use_rghcard_action("path/to/your/profile/repository")
 
    ```html
    <picture>
-     <source media="(prefers-color-scheme: dark)" srcset="rghcard-contributions-dark.png"/>
-     <img alt="GitHub contributions" src="rghcard-contributions-light.png" width="100%"/>
+     <source media="(prefers-color-scheme: dark)"
+             srcset="rghcard-contributions-dark.png"/>
+     <img alt="GitHub contributions" src="rghcard-contributions-light.png"
+          width="100%"/>
    </picture>
    <picture>
-     <source media="(prefers-color-scheme: dark)" srcset="rghcard-stats-dark.png"/>
-     <img alt="GitHub statistics" src="rghcard-stats-light.png" width="100%"/>
+     <source media="(prefers-color-scheme: dark)"
+             srcset="rghcard-stats-dark.png"/>
+     <img alt="GitHub statistics" src="rghcard-stats-light.png"
+          width="100%"/>
    </picture>
    ```
 

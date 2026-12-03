@@ -131,7 +131,7 @@ contributions_card(octocat, "octocat.png")
 use_rghcard_action("path/to/your/profile/repository")
 ```
 
-The [Get started](https://sedzinfo.github.io/rghcard/articles/rghcard.html) article shows both cards with their charts and themes, and the [help pages](https://sedzinfo.github.io/rghcard/reference/) every option.
+The [Get started](https://sedzinfo.github.io/rghcard/articles/rghcard.html) article shows both cards and how to put them on your profile. [The contributions card](https://sedzinfo.github.io/rghcard/articles/contributions-card.html) and [The statistics card](https://sedzinfo.github.io/rghcard/articles/stats-card.html) explain each number and chart, and the [help pages](https://sedzinfo.github.io/rghcard/reference/) every option.
 
 ---
 

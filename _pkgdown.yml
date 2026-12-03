@@ -38,9 +38,17 @@ reference:
     contents:
       - use_rghcard_action
 
+articles:
+  - title: The cards
+    navbar: ~
+    contents:
+      - rghcard
+      - contributions-card
+      - stats-card
+
 navbar:
   structure:
-    left: [intro, reference, news]
+    left: [intro, reference, articles, news]
     right: [sedzinfo, github]
   components:
     sedzinfo:
