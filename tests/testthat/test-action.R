@@ -55,11 +55,12 @@ action_code <- function(lines) {
 }
 
 # runs that code with these inputs, in the environment variables where the action puts them,
-# and returns what it gave collect_stats(), which it calls with example statistics instead
+# and returns what it gave collect_stats(), which it calls with example statistics instead.
+# "workflow-token" is no input: the token of the workflow, which the action passes beside them
 run_action_code <- function(code, ...) {
   inputs <- c(themes = "dark light", days = "30", "stats-panels" = "", "contributions-panels" = "",
               "include-private" = "false", "include-forks" = "false", "cards-dir" = ".",
-              "data-dir" = "rghcard-data")
+              "data-dir" = "rghcard-data", "workflow-token" = "")
   given <- c(...)
   inputs[names(given)] <- given
   names(inputs) <- paste0("RGHCARD_", toupper(gsub("-", "_", names(inputs))))
@@ -107,7 +108,8 @@ test_that("the action draws both cards in each theme, with the inputs given", {
   expect_setequal(list.files(dir), c("rghcard-stats-dark.png", "rghcard-stats-light.png",
                                      "rghcard-contributions-dark.png",
                                      "rghcard-contributions-light.png"))
-  expect_equal(collected, list(dir = "history", include_private = FALSE, include_forks = TRUE))
+  expect_equal(collected, list(dir = "history", include_private = FALSE, include_forks = TRUE,
+                               contributions_token = NULL))
   unlink(dir, recursive = TRUE)
 
   run_action_code(code, "cards-dir" = dir, themes = "light", "stats-panels" = "actions languages")
@@ -119,5 +121,19 @@ test_that("the action draws both cards in each theme, with the inputs given", {
   expect_error(run_action_code(code, "cards-dir" = dir, "include-private" = "yes"),
                "include-private must be true or false")
   expect_error(run_action_code(code, "cards-dir" = dir, "stats-panels" = "stars"), "panels")
+  unlink(dir, recursive = TRUE)
+})
+
+test_that("the action reads the contributions with the token of the workflow", {
+  lines <- action_lines()
+  expect_true(any(grepl("RGHCARD_WORKFLOW_TOKEN: ${{ github.token }}", lines, fixed = TRUE)))
+  code <- action_code(lines)
+  dir <- tempfile()
+  collected <- run_action_code(code, "cards-dir" = dir, "workflow-token" = "token-of-the-workflow")
+  expect_equal(collected$contributions_token, "token-of-the-workflow")
+  # private repositories need the token of the user, which can see them
+  collected <- run_action_code(code, "cards-dir" = dir, "workflow-token" = "token-of-the-workflow",
+                               "include-private" = "true")
+  expect_null(collected$contributions_token)
   unlink(dir, recursive = TRUE)
 })

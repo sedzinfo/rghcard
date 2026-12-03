@@ -10,7 +10,8 @@ collect_stats(
   token = NULL,
   include_private = FALSE,
   include_forks = FALSE,
-  actions_days = 14
+  actions_days = 14,
+  contributions_token = token
 )
 }
 \arguments{
@@ -31,6 +32,12 @@ numbers.}
 \item{include_forks}{Include forks, and the commits in them? `FALSE` by default.}
 
 \item{actions_days}{Read the GitHub Actions runs of the last `actions_days` days.}
+
+\item{contributions_token}{GitHub token for the contributions and the commits, by default
+`token`. A token of someone else than the user, such as the `GITHUB_TOKEN` of a GitHub
+Actions workflow, reads them as the profile shows them to others: the private contributions
+as bare numbers, when the profile shows them. Private repositories, with
+`include_private`, need a token of the user that can read them.}
 }
 \value{
 The whole history, invisibly: an `rghcard_stats` object, the same as [read_stats()]
@@ -46,7 +53,11 @@ Page views and clones (the traffic) are read only with a token of the user, sinc
 shows the traffic of a repository only to those who can push to it. Without one, or for
 another user, `collect_stats()` collects the public statistics: repositories, stars, forks,
 languages, release downloads, GitHub Actions runs and contributions. The contributions come
-from GitHub's GraphQL API, which answers any token but none without one.
+from GitHub's GraphQL API, which answers any token but none without one, and as the token sees
+them: a fine-grained token of the user that reads only the traffic leaves the private
+contributions out, which a profile can show as bare numbers. `contributions_token` reads them
+with another token; the rghcard action reads them with the token of its workflow, which sees
+the profile as others see it.
 
 The history has seven tables:
 

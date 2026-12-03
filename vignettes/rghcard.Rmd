@@ -117,7 +117,10 @@ stats_card(stats, "rghcard-stats.png")
 GitHub shows the page views and clones of a repository only to those who can push to it, so
 `collect_stats()` reads them with a token of yours, which the gh package finds in the `GITHUB_PAT`
 environment variable or in the git credential store. A fine-grained token needs the permission
-*Administration: Read-only*, a classic one the `repo` scope.
+*Administration: Read-only*, a classic one the `repo` scope. A fine-grained token, though, leaves
+your private contributions out of the contributions, which your profile may show as bare numbers:
+`contributions_token` reads them with another token, such as a classic one. The rghcard action
+reads them with the token of its workflow, which sees your profile as others see it.
 
 GitHub keeps the traffic for 14 days, so run `collect_stats()` at least once a week: each run adds
 the new days to the history, and the card can then cover more than 14 days. `read_stats()` reads

@@ -161,3 +161,22 @@ test_that("without a token, the 401 of GitHub is no refused token: the public st
   expect_equal(stats$repos$repo, "pkg")
   expect_equal(nrow(stats$views), 0)
 })
+
+test_that("the contributions can be read with another token than the traffic", {
+  github <- fake_github()
+  used <- character()
+  local_mocked_bindings(gh_api = function(endpoint, ..., token = NULL) {
+    used[endpoint] <<- if (is.null(token)) "" else token
+    github(endpoint, ..., token = token)
+  })
+  stats <- suppressMessages(collect_stats(dir = NULL, token = "of-the-user",
+                                          contributions_token = "of-the-workflow"))
+  expect_equal(unname(used["POST /graphql"]), "of-the-workflow")
+  expect_true(all(used[names(used) != "POST /graphql"] == "of-the-user"))
+  expect_gt(nrow(stats$contributions), 0)
+  expect_gt(nrow(stats$views), 0)
+  # by default, the same token for both
+  used <- character()
+  suppressMessages(collect_stats(dir = NULL, token = "of-the-user"))
+  expect_true(all(used == "of-the-user"))
+})

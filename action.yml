@@ -121,6 +121,7 @@ runs:
         RGHCARD_INCLUDE_FORKS: ${{ inputs.include-forks }}
         RGHCARD_CARDS_DIR: ${{ inputs.cards-dir }}
         RGHCARD_DATA_DIR: ${{ inputs.data-dir }}
+        RGHCARD_WORKFLOW_TOKEN: ${{ github.token }}
       run: |
         # the inputs come in environment variables: written into this code, a value could change it
         input <- function(name) {
@@ -148,8 +149,14 @@ runs:
         cards_dir <- input("cards-dir")
         dir.create(cards_dir, recursive = TRUE, showWarnings = FALSE)
 
+        # the contributions as the profile shows them to others, with the token of the workflow: a
+        # fine-grained token of the user that reads only the traffic would leave the private ones
+        # out. Private repositories need the token of the user, which can see them
+        workflow_token <- Sys.getenv("RGHCARD_WORKFLOW_TOKEN")
+        contributions_token <- if (!include_private && nzchar(workflow_token)) workflow_token
         stats <- rghcard::collect_stats(dir = input("data-dir"), include_private = include_private,
-                                        include_forks = include_forks)
+                                        include_forks = include_forks,
+                                        contributions_token = contributions_token)
         for (theme in themes) {
           png <- function(card) file.path(cards_dir, paste0("rghcard-", card, "-", theme, ".png"))
           rghcard::stats_card(stats, png("stats"), theme = theme, days = days,

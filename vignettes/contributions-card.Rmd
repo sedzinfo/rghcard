@@ -155,6 +155,12 @@ the contribution graph of the profile, so the two show the same numbers. The API
 token but none without one: without a token, `collect_stats()` keeps the contributions and the
 commits of the last collection that had one.
 
+The API gives the contributions as the token sees them. The token of a GitHub Actions workflow,
+with which the rghcard action reads them, sees the profile as others see it: the private
+contributions as bare numbers, when the profile shows them. A fine-grained token of the user
+that reads only the traffic leaves the private contributions out, and `contributions_token` of
+`collect_stats()` chooses another token.
+
 Each collection reads them whole, since the user joined GitHub, and replaces two tables of the
 history: `contributions`, one row per day,
 

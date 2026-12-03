@@ -5,6 +5,11 @@
   a legend of the colour, the name and the share of each, and the total in the middle. A ring has
   five languages at most, and the rest together as "Other". The colours come from GitHub
   Linguist, MIT licence (`inst/COPYRIGHTS`); `data-raw/language-colors.R` updates them.
+* The rghcard action reads the contributions with the token of its workflow, which sees the
+  profile as others see it. With the token of the user, a fine-grained one that reads only the
+  traffic, GitHub left the private contributions out: on a profile that shows them, the card had
+  half of them and shorter streaks. `collect_stats()` has a new argument, `contributions_token`,
+  for the token of the contributions.
 * `use_rghcard_action()` prints a link that fills in GitHub's form for the token: its name, the
   one permission it needs and no expiration, which GitHub would otherwise set to 30 days. The
   README and the Get started article give the same link, and the README says how to create the
