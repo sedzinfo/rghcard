@@ -1,4 +1,4 @@
-# rghcard (development version)
+# rghcard 0.2.0
 
 * rghcard is also a GitHub Action, for those who do not use R: `uses: sedzinfo/rghcard@v0` in a
   workflow of the profile repository installs R and rghcard on GitHub's machine, collects the

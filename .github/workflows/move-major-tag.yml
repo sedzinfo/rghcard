@@ -1,0 +1,41 @@
+# Moves the tag of the major version, v0, to each versioned release (v0.2.0, v0.3.1 and so on), so
+# that `uses: sedzinfo/rghcard@v0` in a profile workflow runs the latest release of rghcard 0.x.
+# Pre-releases, such as "latest", leave it where it is. GitHub starts this workflow for a release
+# that a person publishes, on the website or with gh, not for one that a workflow publishes with
+# its own token.
+name: Move the major version tag
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:                              # also from the Actions tab, for the release given there
+    inputs:
+      tag:
+        description: The tag of the release, such as v0.2.0
+        required: true
+
+permissions:
+  contents: write                                 # to move the tag
+
+jobs:
+  move:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Move the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          if [[ ! "$TAG" =~ ^(v[0-9]+)\.[0-9]+\.[0-9]+$ ]]; then
+            echo "$TAG is not a version such as v0.2.0: no tag to move."
+            exit 0
+          fi
+          major="${BASH_REMATCH[1]}"
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$major" > /dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$major" -f sha="$sha" -F force=true > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$major" -f sha="$sha" > /dev/null
+          fi
+          echo "$major now points to $TAG ($sha)."
