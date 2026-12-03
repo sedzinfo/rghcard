@@ -148,3 +148,41 @@ test_that("a card without contributions says so", {
     expect_match(svg, text, fixed = TRUE)
   }
 })
+
+test_that("the languages are rings in GitHub's colours, with a legend of their shares", {
+  svg <- contributions_card(example_stats(), file = NULL)
+  expect_match(svg, 'fill="#198CE7"', fixed = TRUE)                 # R, in GitHub's blue
+  expect_match(svg, "<title>R: 4 repositories (50%)</title>", fixed = TRUE)
+  expect_match(svg, "<title>Shell: 71 commits (2.9%)</title>", fixed = TRUE)
+  expect_match(svg, ">12.5%</text>", fixed = TRUE)                  # a share in the legend
+  expect_match(svg, ">repositories</text>", fixed = TRUE)           # under the total, in the middle
+})
+
+test_that("a ring keeps five languages, and the rest as Other, last", {
+  expect_equal(group_top(letters[1:6], 6:1, other = TRUE)$label, letters[1:6])   # six: all of them
+  top <- group_top(letters[1:7], 7:1, other = TRUE)
+  expect_equal(top$label, c(letters[1:5], "Other"))
+  expect_equal(top$value, c(7:3, 3))
+  expect_equal(group_top(letters[1:7], 7:1)$label, letters[1:5])                 # bars: five
+  dark <- card_colors("dark")
+  svg <- ring_svg(top, 24, 262, dark, c("commit", "commits"))
+  expect_match(svg, "<title>Other: 3 commits (10.7%)</title>", fixed = TRUE)
+  expect_match(svg, ">28</text>", fixed = TRUE)                                  # the total
+  expect_equal(lengths(regmatches(svg, gregexpr("<path ", svg))), 6)
+  expect_match(ring_svg(top[1, ], 24, 262, dark, c("commit", "commits")), "<circle", fixed = TRUE)
+  expect_match(ring_svg(top[0, ], 24, 262, dark, c("commit", "commits")), "No data yet",
+               fixed = TRUE)
+})
+
+test_that("a colour that would fade into the card is made to stand out, and no more", {
+  dark <- card_colors("dark")
+  light <- card_colors("light")
+  expect_equal(language_colors("R", dark), "#198CE7")                  # as GitHub has it
+  expect_equal(language_colors(c("Other", "No such language"), dark), rep(dark$muted, 2))
+  powershell <- language_colors("PowerShell", dark)                    # #012456, nearly black
+  expect_gte(contrast_ratio(powershell, dark$surface), 2)
+  expect_lt(contrast_ratio(powershell, dark$surface), 2.3)
+  javascript <- language_colors("JavaScript", light)                   # #F1E05A, on white
+  expect_gte(contrast_ratio(javascript, light$surface), 2)
+  expect_equal(contrast_ratio("#000000", "#ffffff"), 21)
+})

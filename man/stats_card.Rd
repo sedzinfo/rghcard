@@ -51,7 +51,9 @@ GitHub Actions runs of the last `days` days. Each chart is one of:
   the busiest day labelled.
 * `"top_viewed"`, `"top_cloned"`: the five repositories with the most page views or clones.
 * `"top_starred"`: the five repositories with the most stars.
-* `"languages"`: the number of repositories per main language, five languages at most.
+* `"languages"`: the number of repositories per main language, as a ring with a legend: five
+  languages at most, and the rest together as "Other", each in the colour that GitHub gives
+  the language.
 * `"contributions"`, `"commit_languages"`: the charts of [contributions_card()].
 
 Clones include automated ones (GitHub Actions runs, package builders, app deployments), and

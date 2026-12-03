@@ -13,12 +13,12 @@ panel_data(kind, d)
 \item{d}{The numbers of the card, from [card_data()].}
 }
 \value{
-A list: `type` (`"columns"` or `"bars"`), `title`, `subtitle`, `data` (a data frame)
-  and `unit`, and `by = "month"` for the contributions per month.
+A list: `type` (`"columns"`, `"bars"` or `"ring"`), `title`, `subtitle`, `data` (a data
+  frame) and `unit`, and `by = "month"` for the contributions per month.
 }
 \description{
-Each chart of the cards: its form, columns or bars, its title and subtitle, its
-data, and the unit of its values, for one and for several, for the tooltips.
+Each chart of the cards: its form, columns, bars or a ring, its title and subtitle,
+its data, and the unit of its values, for one and for several, for the tooltips.
 }
 \examples{
 str(rghcard:::panel_data("top_starred", rghcard:::card_data(example_stats(), 30)))

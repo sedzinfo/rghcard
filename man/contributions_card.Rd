@@ -46,9 +46,10 @@ contribution yet. By default the charts are:
 
 * `"contributions"`: the contributions per month in the 12 full months before the
   collection, with the busiest month labelled.
-* `"commit_languages"`: the commits per main language of their repositories, five languages
-  at most.
-* `"languages"`: the repositories per main language, five languages at most.
+* `"commit_languages"`: the commits per main language of their repositories, as a ring with a
+  legend: five languages at most, and the rest together as "Other", each in the colour that
+  GitHub gives the language.
+* `"languages"`: the repositories per main language, as the same kind of ring.
 
 Contributions are what the contribution graph of a GitHub profile counts, in UTC days:
 commits, issues, pull requests, reviews, discussions, and new and forked repositories, with

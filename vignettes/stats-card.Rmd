@@ -104,8 +104,10 @@ The card has up to three charts, side by side. `panels` chooses them, from:
   the days of the card, as bars, the largest first, with the number at the end of each bar.
 * `"top_starred"`: the five repositories with the most stars.
 * `"languages"`: how many repositories have each main language, the language that GitHub detects
-  for most of the code of a repository, five languages at most. Repositories without code in a
-  language that GitHub knows are left out.
+  for most of the code of a repository, as a ring with a legend of the shares: five languages at
+  most, and the rest together as "Other", each in the colour that GitHub gives the language.
+  Repositories without code in a language that GitHub knows are left out. [The contributions
+  card](contributions-card.html#the-charts) has the same kind of ring for the commits.
 * `"contributions"` and `"commit_languages"`: the charts of [the contributions
   card](contributions-card.html).
 

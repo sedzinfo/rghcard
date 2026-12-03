@@ -10,7 +10,7 @@ rghcard is also a GitHub Action: a workflow in your profile repository refreshes
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/contributions-dark.png">
-  <img src="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/contributions-light.png" width="100%" alt="A GitHub contributions card of a made-up user: 4.1K contributions since March 2019, 1.2K in the last 12 months, 2.5K commits, a current streak of 23 days and a longest one of 41 days, with the contributions per month as columns and the languages by commits and by repositories as bars">
+  <img src="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/contributions-light.png" width="100%" alt="A GitHub contributions card of a made-up user: 4.1K contributions since March 2019, 1.2K in the last 12 months, 2.5K commits, a current streak of 23 days and a longest one of 41 days, with the contributions per month as columns, and the languages by commits and by repositories as two rings in GitHub's colours of the languages, each with a legend of their shares">
 </picture>
 
 <picture>

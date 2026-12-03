@@ -1,5 +1,10 @@
 # rghcard (development version)
 
+* The languages, by commits (`"commit_languages"`) and by repositories (`"languages"`), are rings:
+  each language in the colour that GitHub gives it, as in the language bar of a repository, with
+  a legend of the colour, the name and the share of each, and the total in the middle. A ring has
+  five languages at most, and the rest together as "Other". The colours come from GitHub
+  Linguist, MIT licence (`inst/COPYRIGHTS`); `data-raw/language-colors.R` updates them.
 * `use_rghcard_action()` prints a link that fills in GitHub's form for the token: its name, the
   one permission it needs and no expiration, which GitHub would otherwise set to 30 days. The
   README and the Get started article give the same link, and the README says how to create the

@@ -13,9 +13,9 @@ card_colors(theme)
 A list of colours: `surface`, `border`, `grid`, `axis`, `text`, `muted` and `series`.
 }
 \description{
-GitHub's surfaces, borders and inks, in its dark or light mode. The bars take slot
-1, the blue, of a palette checked for contrast and colour vision deficiency against each
-surface.
+GitHub's surfaces, borders and inks, in its dark or light mode. The columns and bars
+take slot 1, the blue, of a palette checked for contrast and colour vision deficiency against
+each surface; the rings take the colours of the languages, from [language_colors()].
 }
 \examples{
 rghcard:::card_colors("dark")

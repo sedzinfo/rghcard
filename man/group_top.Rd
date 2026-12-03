@@ -4,7 +4,7 @@
 \alias{group_top}
 \title{The largest totals per group}
 \usage{
-group_top(group, value, n = 5)
+group_top(group, value, n = 5, other = FALSE)
 }
 \arguments{
 \item{group}{The group of each value, such as its repository or its language.}
@@ -12,15 +12,19 @@ group_top(group, value, n = 5)
 \item{value}{The values.}
 
 \item{n}{The number of groups to keep.}
+
+\item{other}{Keep the rest as `"Other"`? One group more than `n` is kept as it is.}
 }
 \value{
 A data frame of `label` and `value`.
 }
 \description{
 Totals `value` per group and keeps the `n` largest, largest first, and of equal ones
-the first by name. Groups that are `NA`, or whose total is 0 or less, are left out.
+the first by name. Groups that are `NA`, or whose total is 0 or less, are left out. With
+`other`, the rest are kept too, as one group, `"Other"`, last: a ring shows the whole.
 }
 \examples{
 rghcard:::group_top(c("R", "Python", "R", NA, "Shell"), c(1, 1, 1, 1, 1), n = 2)
+rghcard:::group_top(c("R", "Python", "R", "Shell", "TeX"), c(1, 1, 1, 1, 1), n = 2, other = TRUE)
 }
 \keyword{internal}

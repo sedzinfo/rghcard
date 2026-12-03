@@ -12,7 +12,9 @@
 #'   the busiest day labelled.
 #' * `"top_viewed"`, `"top_cloned"`: the five repositories with the most page views or clones.
 #' * `"top_starred"`: the five repositories with the most stars.
-#' * `"languages"`: the number of repositories per main language, five languages at most.
+#' * `"languages"`: the number of repositories per main language, as a ring with a legend: five
+#'   languages at most, and the rest together as "Other", each in the colour that GitHub gives
+#'   the language.
 #' * `"contributions"`, `"commit_languages"`: the charts of [contributions_card()].
 #'
 #' Clones include automated ones (GitHub Actions runs, package builders, app deployments), and
@@ -58,9 +60,10 @@ stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
 #'
 #' * `"contributions"`: the contributions per month in the 12 full months before the
 #'   collection, with the busiest month labelled.
-#' * `"commit_languages"`: the commits per main language of their repositories, five languages
-#'   at most.
-#' * `"languages"`: the repositories per main language, five languages at most.
+#' * `"commit_languages"`: the commits per main language of their repositories, as a ring with a
+#'   legend: five languages at most, and the rest together as "Other", each in the colour that
+#'   GitHub gives the language.
+#' * `"languages"`: the repositories per main language, as the same kind of ring.
 #'
 #' Contributions are what the contribution graph of a GitHub profile counts, in UTC days:
 #' commits, issues, pull requests, reviews, discussions, and new and forked repositories, with
@@ -142,9 +145,9 @@ card_font <- "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvet
 # CARD COLORS
 ##########################################################################################
 #' @title The colours of a card
-#' @description GitHub's surfaces, borders and inks, in its dark or light mode. The bars take slot
-#' 1, the blue, of a palette checked for contrast and colour vision deficiency against each
-#' surface.
+#' @description GitHub's surfaces, borders and inks, in its dark or light mode. The columns and bars
+#' take slot 1, the blue, of a palette checked for contrast and colour vision deficiency against
+#' each surface; the rings take the colours of the languages, from [language_colors()].
 #' @param theme `"dark"` or `"light"`.
 #' @return A list of colours: `surface`, `border`, `grid`, `axis`, `text`, `muted` and `series`.
 #' @keywords internal
@@ -156,6 +159,99 @@ card_colors <- function(theme) {
                      text = "#e6edf3", muted = "#9198a1", series = "#338ced"),
          light = list(surface = "#ffffff", border = "#d1d9e0", grid = "#eff2f5", axis = "#d1d9e0",
                       text = "#1f2328", muted = "#59636e", series = "#257de0"))
+}
+##########################################################################################
+# LANGUAGE COLORS
+##########################################################################################
+#' @title The colours of languages
+#' @description GitHub's colour of each language: the one that GitHub Linguist gives it and that
+#' GitHub shows in the language bar of a repository, so that a language has the same colour in
+#' every ring and on both cards. `"Other"`, and a language without a colour, are grey.
+#' [visible_color()] makes a colour that would fade into the surface of the card stand out.
+#' @param languages The names of the languages, as GitHub gives them.
+#' @inheritParams columns_svg
+#' @return A colour for each language, as `"#RRGGBB"`.
+#' @keywords internal
+#' @examples
+#' rghcard:::language_colors(c("R", "Python", "PowerShell", "Other"), rghcard:::card_colors("dark"))
+#' rghcard:::language_colors(c("JavaScript", "Shell"), rghcard:::card_colors("light"))
+language_colors <- function(languages, col) {
+  known <- utils::read.csv(system.file("extdata", "language-colors.csv", package = "rghcard"))
+  color <- known$color[match(languages, known$language)]
+  vapply(color, function(hex) if (is.na(hex)) col$muted else visible_color(hex, col$surface), "",
+         USE.NAMES = FALSE)
+}
+##########################################################################################
+# VISIBLE COLOR
+##########################################################################################
+#' @title A colour that stands out from the surface
+#' @description Makes a colour lighter on a dark surface, or darker on a light one, until its
+#' contrast with the surface, as [contrast_ratio()] measures it, reaches `ratio`: by default 2:1,
+#' enough to see a part of a ring whose name and share the legend gives in words. It steps the
+#' lightness of the colour in OKLab, a colour space whose lightness follows the eye, and keeps its
+#' hue.
+#' @param hex The colour, as `"#RRGGBB"`.
+#' @param surface The colour of the surface.
+#' @param ratio The contrast to reach.
+#' @return The colour, as `"#RRGGBB"`: `hex` itself when it stands out enough already.
+#' @keywords internal
+#' @examples
+#' rghcard:::visible_color("#012456", "#0d1117")   # PowerShell on GitHub's dark mode: lighter
+#' rghcard:::visible_color("#F1E05A", "#ffffff")   # JavaScript on its light mode: darker
+#' rghcard:::visible_color("#198CE7", "#0d1117")   # R: as it is
+visible_color <- function(hex, surface, ratio = 2) {
+  if (contrast_ratio(hex, surface) >= ratio) return(hex)
+  # linear RGB to OKLab, and back (Ottosson, 2020)
+  m1 <- matrix(c(0.4122214708, 0.5363325363, 0.0514459929,
+                 0.2119034982, 0.6806995451, 0.1073969566,
+                 0.0883024619, 0.2817188376, 0.6299787005), 3, byrow = TRUE)
+  m2 <- matrix(c(0.2104542553, 0.7936177850, -0.0040720468,
+                 1.9779984951, -2.4285922050, 0.4505937099,
+                 0.0259040371, 0.7827717662, -0.8086757660), 3, byrow = TRUE)
+  lab <- m2 %*% (m1 %*% linear_rgb(hex))^(1 / 3)
+  to_hex <- function(lab) {
+    rgb <- pmin(pmax(solve(m1, solve(m2, lab)^3), 0), 1)
+    rgb <- ifelse(rgb <= 0.0031308, 12.92 * rgb, 1.055 * rgb^(1 / 2.4) - 0.055)
+    sprintf("#%02X%02X%02X", round(255 * rgb[1]), round(255 * rgb[2]), round(255 * rgb[3]))
+  }
+  # lighter on a dark surface, darker on a light one
+  step <- if (contrast_ratio(surface, "#000000") < contrast_ratio(surface, "#ffffff")) 0.01 else -0.01
+  for (i in seq_len(100)) {
+    lab[1] <- lab[1] + step
+    out <- to_hex(lab)
+    if (contrast_ratio(out, surface) >= ratio) break
+  }
+  out
+}
+##########################################################################################
+# CONTRAST RATIO
+##########################################################################################
+#' @title The contrast of two colours
+#' @description The contrast ratio of two colours, as WCAG 2 measures it: from 1:1, for the same
+#' colour, to 21:1, for black on white.
+#' @param a,b The colours, as `"#RRGGBB"`.
+#' @return The ratio, a number from 1 to 21.
+#' @keywords internal
+#' @examples
+#' rghcard:::contrast_ratio("#198CE7", "#0d1117")   # R on GitHub's dark mode
+contrast_ratio <- function(a, b) {
+  y <- vapply(c(a, b), function(hex) sum(c(0.2126, 0.7152, 0.0722) * linear_rgb(hex)), 0)
+  (max(y) + 0.05) / (min(y) + 0.05)
+}
+##########################################################################################
+# LINEAR RGB
+##########################################################################################
+#' @title The linear RGB of a colour
+#' @description The red, green and blue of a colour, from 0 to 1, without the gamma of sRGB: in
+#' proportion to the light that each gives, which [contrast_ratio()] and [visible_color()] need.
+#' @param hex A colour, as `"#RRGGBB"`.
+#' @return Three numbers from 0 to 1.
+#' @keywords internal
+#' @examples
+#' rghcard:::linear_rgb("#198CE7")
+linear_rgb <- function(hex) {
+  rgb <- strtoi(substring(hex, c(2, 4, 6), c(3, 5, 7)), 16L) / 255
+  ifelse(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055)^2.4)
 }
 ##########################################################################################
 # CARD DATA
@@ -406,32 +502,37 @@ daily <- function(df, start, end, value = NULL) {
 ##########################################################################################
 #' @title The largest totals per group
 #' @description Totals `value` per group and keeps the `n` largest, largest first, and of equal ones
-#' the first by name. Groups that are `NA`, or whose total is 0 or less, are left out.
+#' the first by name. Groups that are `NA`, or whose total is 0 or less, are left out. With
+#' `other`, the rest are kept too, as one group, `"Other"`, last: a ring shows the whole.
 #' @param group The group of each value, such as its repository or its language.
 #' @param value The values.
 #' @param n The number of groups to keep.
+#' @param other Keep the rest as `"Other"`? One group more than `n` is kept as it is.
 #' @return A data frame of `label` and `value`.
 #' @keywords internal
 #' @examples
 #' rghcard:::group_top(c("R", "Python", "R", NA, "Shell"), c(1, 1, 1, 1, 1), n = 2)
-group_top <- function(group, value, n = 5) {
+#' rghcard:::group_top(c("R", "Python", "R", "Shell", "TeX"), c(1, 1, 1, 1, 1), n = 2, other = TRUE)
+group_top <- function(group, value, n = 5, other = FALSE) {
   if (!length(group)) return(data.frame(label = character(), value = numeric()))
   total <- tapply(value, group, sum)
   total <- total[!is.na(total) & total > 0]
   total <- total[order(-total, names(total))]
-  utils::head(data.frame(label = names(total), value = as.numeric(total)), n)
+  top <- data.frame(label = names(total), value = as.numeric(total))
+  if (!other || nrow(top) <= n + 1) return(utils::head(top, if (other) n + 1 else n))
+  rbind(top[seq_len(n), ], data.frame(label = "Other", value = sum(top$value[-seq_len(n)])))
 }
 ##########################################################################################
 # PANEL DATA
 ##########################################################################################
 #' @title A chart of a card
-#' @description Each chart of the cards: its form, columns or bars, its title and subtitle, its
-#' data, and the unit of its values, for one and for several, for the tooltips.
+#' @description Each chart of the cards: its form, columns, bars or a ring, its title and subtitle,
+#' its data, and the unit of its values, for one and for several, for the tooltips.
 #' @param kind The chart: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`, `"top_cloned"`,
 #'   `"top_starred"`, `"languages"`, `"contributions"` or `"commit_languages"`.
 #' @inheritParams card_tiles
-#' @return A list: `type` (`"columns"` or `"bars"`), `title`, `subtitle`, `data` (a data frame)
-#'   and `unit`, and `by = "month"` for the contributions per month.
+#' @return A list: `type` (`"columns"`, `"bars"` or `"ring"`), `title`, `subtitle`, `data` (a data
+#'   frame) and `unit`, and `by = "month"` for the contributions per month.
 #' @keywords internal
 #' @examples
 #' str(rghcard:::panel_data("top_starred", rghcard:::card_data(example_stats(), 30)))
@@ -457,17 +558,17 @@ panel_data <- function(kind, d) {
          top_starred = list(type = "bars", title = "Most starred repositories", subtitle = "stars",
                             data = group_top(d$latest$repo, d$latest$stars),
                             unit = c("star", "stars")),
-         languages = list(type = "bars", title = "Languages by repositories",
+         languages = list(type = "ring", title = "Languages by repositories",
                           subtitle = "repositories per main language",
-                          data = group_top(d$latest$language, rep(1, nrow(d$latest))),
+                          data = group_top(d$latest$language, rep(1, nrow(d$latest)), other = TRUE),
                           unit = c("repository", "repositories")),
          contributions = list(type = "columns", by = "month", title = "Contributions",
                               subtitle = paste0("per month, ", fmt_month(d$months$date[1]),
                                                 " \u2013 ", fmt_month(d$months$date[12])),
                               data = d$months, unit = c("contribution", "contributions")),
-         commit_languages = list(type = "bars", title = "Languages by commits",
+         commit_languages = list(type = "ring", title = "Languages by commits",
                                  subtitle = "commits per repository language",
-                                 data = group_top(d$commits$language, d$commits$commits),
+                                 data = group_top(d$commits$language, d$commits$commits, other = TRUE),
                                  unit = c("commit", "commits")))
 }
 ##########################################################################################
@@ -576,11 +677,11 @@ card_svg <- function(kind, stats, theme, days, panels, title, width) {
     p <- panel_data(panels[i], d)
     svg <- c(svg, text_el(x, 190, p$title, 13, col$text, 600),
              text_el(x, 207, p$subtitle, 11, col$muted),
-             if (p$type == "columns") {
-               columns_svg(p$data, x, panel_w, col, p$unit, if (is.null(p$by)) "day" else p$by)
-             } else {
-               bars_svg(p$data, x, panel_w, col, p$unit)
-             })
+             switch(p$type,
+                    columns = columns_svg(p$data, x, panel_w, col, p$unit,
+                                          if (is.null(p$by)) "day" else p$by),
+                    bars = bars_svg(p$data, x, panel_w, col, p$unit),
+                    ring = ring_svg(p$data, x, panel_w, col, p$unit)))
   }
   if (!is.null(note)) svg <- c(svg, text_el(pad, H - 18, note, 11, col$muted))
   svg <- c(svg, text_el(W - pad, H - 18, paste("rghcard \u00b7 updated", fmt_day(d$updated),
@@ -733,4 +834,88 @@ bar_path <- function(x, y, len, h, fill, tip) {
   sprintf('<path d="M%.2f,%.2f H%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f V%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f H%.2f Z" fill="%s"><title>%s</title></path>',
           x, y, x + len - r, r, r, x + len, y + r, y + h - r, r, r, x + len - r, y + h, x, fill,
           esc(tip))
+}
+##########################################################################################
+# RING
+##########################################################################################
+#' @title A ring of shares as SVG code
+#' @description Draws a ring split into the share of each part, the largest first, clockwise from
+#' the top and 2 pixels apart, each in the colour of its language, from [language_colors()], with
+#' the total in the middle; and beside it a legend of the colour, the name and the share of each
+#' part, in the same order. Each part has its name, value and share as a tooltip, where the SVG
+#' itself is shown, not a PNG of it.
+#' @param data A data frame of `label` and `value`, the largest first and `"Other"` last.
+#' @inheritParams columns_svg
+#' @return SVG code, a character string.
+#' @keywords internal
+#' @examples
+#' data <- data.frame(label = c("R", "Python", "TeX", "Other"), value = c(1781, 267, 155, 276))
+#' svg <- rghcard:::ring_svg(data, 24, 260, rghcard:::card_colors("dark"), c("commit", "commits"))
+#' cat(substr(svg, 1, 300))
+ring_svg <- function(data, x, w, col, unit) {
+  if (!nrow(data)) return(text_el(x + w / 2, 330, "No data yet", 12, col$muted, anchor = "middle"))
+  r_out <- 54
+  r_in <- 37
+  legend_w <- min(w - 2 * r_out - 16, 150)   # in a wide chart, the shares stay near the names
+  cx <- x + legend_w + 16 + r_out
+  cy <- 318
+  total <- sum(data$value)
+  share <- data$value / total
+  # shares as GitHub gives them in the language bar of a repository, without a trailing .0
+  pct <- ifelse(share < 0.0005, "<0.1%", paste0(sub("\\.0$", "", sprintf("%.1f", 100 * share)), "%"))
+  fill <- language_colors(data$label, col)
+  tips <- paste0(vapply(seq_len(nrow(data)), function(i) tip_text(data$label[i], data$value[i], unit),
+                        ""), " (", pct, ")")
+  out <- if (nrow(data) == 1) {
+    sprintf(paste0('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="none" stroke="%s" stroke-width="%.2f">',
+                   '<title>%s</title></circle>'), cx, cy, (r_out + r_in) / 2, fill, r_out - r_in, esc(tips))
+  } else {
+    ends <- cumsum(share) * 2 * pi
+    vapply(seq_len(nrow(data)), function(i) {
+      ring_path(cx, cy, r_out, r_in, c(0, ends)[i], ends[i], fill[i], tips[i])
+    }, "")
+  }
+  # the total in the middle
+  out <- c(out, text_el(cx, cy + 1, fmt_compact(total), 18, col$text, 600, "middle"),
+           text_el(cx, cy + 15, if (total == 1) unit[1] else unit[2], 10, col$muted,
+                   anchor = "middle"))
+  # the legend, in the order of the ring, its rows 22 pixels apart around the middle of the ring
+  pct_w <- max(text_width(pct, 11))
+  for (i in seq_len(nrow(data))) {
+    y <- cy + 4 + (i - (nrow(data) + 1) / 2) * 22
+    out <- c(out,
+             sprintf('<rect x="%.1f" y="%.1f" width="10" height="10" rx="2" fill="%s"/>', x, y - 9, fill[i]),
+             text_el(x + 16, y, fit_text(data$label[i], 12, legend_w - 16 - pct_w - 6), 12, col$text),
+             text_el(x + legend_w, y, pct[i], 11, col$muted, anchor = "end"))
+  }
+  paste(out[nzchar(out)], collapse = "\n")
+}
+##########################################################################################
+# RING PATH
+##########################################################################################
+#' @title A part of a ring as an SVG path
+#' @description The part of a ring between two angles, clockwise from the top, with its tooltip. It
+#' stops 1 pixel short of each end, so that two parts side by side are 2 pixels apart, as far at
+#' the inner edge as at the outer. A part too small for its gaps draws nothing.
+#' @param cx,cy The centre of the ring, in pixels.
+#' @param r_out,r_in The outer and the inner radius, in pixels.
+#' @param from,to Where the part starts and ends: angles in radians, clockwise from the top.
+#' @param fill The colour.
+#' @param tip The text of the tooltip.
+#' @return A `<path>` element, as a character string, or `""`.
+#' @keywords internal
+#' @examples
+#' rghcard:::ring_path(200, 318, 54, 37, 0, pi / 2, "#198CE7", "R: 1,781 commits (25%)")
+ring_path <- function(cx, cy, r_out, r_in, from, to, fill, tip) {
+  # 1 pixel at radius r is an angle of asin(1 / r): more at the inner edge than at the outer
+  a0 <- from + asin(1 / c(r_out, r_in))
+  a1 <- to - asin(1 / c(r_out, r_in))
+  if (any(a1 <= a0)) return("")
+  x <- function(r, a) cx + r * sin(a)
+  y <- function(r, a) cy - r * cos(a)
+  sprintf(paste0('<path d="M%.2f,%.2f A%.2f,%.2f 0 %d 1 %.2f,%.2f L%.2f,%.2f A%.2f,%.2f 0 %d 0 %.2f,%.2f Z" ',
+                 'fill="%s"><title>%s</title></path>'),
+          x(r_out, a0[1]), y(r_out, a0[1]), r_out, r_out, as.integer(a1[1] - a0[1] > pi),
+          x(r_out, a1[1]), y(r_out, a1[1]), x(r_in, a1[2]), y(r_in, a1[2]), r_in, r_in,
+          as.integer(a1[2] - a0[2] > pi), x(r_in, a0[2]), y(r_in, a0[2]), fill, esc(tip))
 }

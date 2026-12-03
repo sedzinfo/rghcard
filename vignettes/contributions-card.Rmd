@@ -111,11 +111,16 @@ The card has up to three charts, side by side. By default:
 * `"contributions"`: the contributions of each of the 12 full months before the month of the
   collection, as columns. The busiest month has its number over its column, and the first and the
   last month are under the axis.
-* `"commit_languages"`: the commits per language, five languages at most, as bars. The commits in
-  a repository count for its main language, the language that GitHub detects for most of its code:
-  a commit to an R package counts for R, even when it changed only the README.
-* `"languages"`: how many repositories of the user have each main language, as on the statistics
-  card.
+* `"commit_languages"`: the commits per language, as a ring. The commits in a repository count for
+  its main language, the language that GitHub detects for most of its code: a commit to an R
+  package counts for R, even when it changed only the README. The ring has five languages at
+  most, the largest first, clockwise from the top, and the rest together as "Other", in grey.
+  Each language has the colour that GitHub gives it, as in the language bar of a repository, a
+  little lighter or darker where it would fade into the card. Beside the ring, a legend gives
+  the colour, the name and the share of each language, in the order of the ring, and the middle
+  of the ring the total.
+* `"languages"`: how many repositories of the user have each main language, in the same kind of
+  ring, as on the statistics card.
 
 `panels` chooses one to three charts, from these and those of [the statistics
 card](stats-card.html#the-charts). The fewer, the wider:
