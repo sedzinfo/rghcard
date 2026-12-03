@@ -161,9 +161,12 @@ lists the next steps:
 use_rghcard_action("path/to/your/profile/repository")
 ```
 
-1. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new) with
-   *Repository access: All repositories*, the permission *Administration: Read-only* and an
-   *Expiration* far ahead, or none: when the token expires, the cards stop updating.
+1. [Create a fine-grained token with this
+   link](https://github.com/settings/personal-access-tokens/new?name=rghcard&description=Reads+the+traffic+of+my+repositories+for+the+rghcard+cards&expires_in=none&administration=read),
+   which fills in GitHub's form: the name `rghcard`, the permission *Administration: Read-only*
+   and *Expiration: none*, since the cards stop updating when the token expires. GitHub adds
+   *Metadata: Read-only* by itself. Choose *Repository access: All repositories*, click
+   *Generate token* and copy the token: GitHub shows it only once.
 2. In the profile repository, *Settings > Secrets and variables > Actions > New repository
    secret*: name it `RGHCARD_TOKEN` and paste the token.
 3. Commit and push the workflow, then run it once: *Actions > rghcard > Run workflow*.

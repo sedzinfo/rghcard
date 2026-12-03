@@ -49,11 +49,20 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
                   fixed = TRUE)
   dir.create(dirname(file), recursive = TRUE, showWarnings = FALSE)
   writeLines(workflow, file, useBytes = TRUE)
+  # GitHub's form for a fine-grained token, filled in by the link: the name, the one permission
+  # the token needs and no expiration, which would otherwise be 30 days. The repositories are
+  # chosen on the form, which the link cannot fill in
+  token_url <- paste0("https://github.com/settings/personal-access-tokens/new?name=rghcard",
+                      "&description=Reads+the+traffic+of+my+repositories+for+the+rghcard+cards",
+                      "&expires_in=none&administration=read")
   message(
     "Wrote ", file, ". Next:\n",
-    "1. Create a token at https://github.com/settings/personal-access-tokens/new\n",
-    "   Repository access: All repositories. Permissions: Administration, Read-only (the traffic).\n",
-    "   Expiration: none, or far ahead: when the token expires, the cards stop updating.\n",
+    "1. Create a token with this link, which fills in GitHub's form: the name rghcard, the\n",
+    "   permission Administration: Read-only (the traffic) and Expiration: none (when the token\n",
+    "   expires, the cards stop updating). GitHub adds Metadata: Read-only by itself.\n",
+    "   ", token_url, "\n",
+    "   Choose Repository access: All repositories, click Generate token and copy the token:\n",
+    "   GitHub shows it only once.\n",
     "2. Add it to the profile repository: Settings > Secrets and variables > Actions >\n",
     "   New repository secret, named RGHCARD_TOKEN.\n",
     "3. Commit and push the workflow, then run it once: Actions > rghcard > Run workflow.\n",

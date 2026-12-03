@@ -23,7 +23,7 @@ rghcard is also a GitHub Action: a workflow in your profile repository refreshes
 The workflow runs the rghcard action on GitHub, so this needs no R on your computer.
 
 1. **Your profile repository.** GitHub shows on your profile the README of the repository named after your user name, `github.com/<you>/<you>`. If you have none, [create it](https://github.com/new), public, with a README.
-2. **The workflow.** Save this in that repository as `.github/workflows/rghcard.yml`:
+2. **The workflow.** In that repository, click *Add file > Create new file*, name the file `.github/workflows/rghcard.yml` (typing the slashes makes the folders), paste this, and click *Commit changes*:
 
    ```yaml
    name: rghcard
@@ -47,7 +47,7 @@ The workflow runs the rghcard action on GitHub, so this needs no R on your compu
    ```
 
    The action installs R and rghcard on GitHub's machine, collects your statistics, draws the cards and commits them, with their history. `@v0` is the latest release of rghcard 0.x. Keep the `cron` line at least weekly, since GitHub keeps the traffic for 14 days. In R, `use_rghcard_action()` writes this workflow for you.
-3. **A token for the traffic.** GitHub shows the page views and clones of a repository only to those who can push to it, so the workflow needs a token of yours. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new) with *Repository access: All repositories* and one permission, *Administration: Read-only*, which reads the traffic and can change nothing. Set its *Expiration* far ahead, or to none: when the token expires, the cards stop updating.
+3. **A token for the traffic.** GitHub shows the page views and clones of a repository only to those who can push to it, so the workflow needs a token of yours. [This link](https://github.com/settings/personal-access-tokens/new?name=rghcard&description=Reads+the+traffic+of+my+repositories+for+the+rghcard+cards&expires_in=none&administration=read) opens GitHub's form for a fine-grained token, filled in: the name `rghcard`, one permission, *Administration: Read-only*, which reads the traffic and can change nothing, and *Expiration: none*, since the cards stop updating when the token expires. GitHub adds *Metadata: Read-only*, which every token has, by itself. Choose *Repository access: All repositories*, click *Generate token* and copy the token: GitHub shows it only once.
 4. **The secret.** In the profile repository, *Settings > Secrets and variables > Actions > New repository secret*: name it `RGHCARD_TOKEN` and paste the token.
 5. **The first run.** *Actions > rghcard > Run workflow*. A few minutes later the repository has the cards, `rghcard-contributions-dark.png`, `rghcard-contributions-light.png`, `rghcard-stats-dark.png` and `rghcard-stats-light.png`, and their history, the folder `rghcard-data`.
 6. **The cards in your README.** Add this to `README.md`, or the half for one card:

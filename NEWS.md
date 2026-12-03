@@ -1,3 +1,10 @@
+# rghcard (development version)
+
+* `use_rghcard_action()` prints a link that fills in GitHub's form for the token: its name, the
+  one permission it needs and no expiration, which GitHub would otherwise set to 30 days. The
+  README and the Get started article give the same link, and the README says how to create the
+  workflow on GitHub's website.
+
 # rghcard 0.2.0
 
 * rghcard is also a GitHub Action, for those who do not use R: `uses: sedzinfo/rghcard@v0` in a

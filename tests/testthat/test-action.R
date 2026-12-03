@@ -9,6 +9,9 @@ test_that("use_rghcard_action() writes the workflow with the themes and the sche
   expect_error(suppressMessages(use_rghcard_action(path)), "exists already")
   expect_message(use_rghcard_action(path, overwrite = TRUE), "RGHCARD_TOKEN")
   expect_message(use_rghcard_action(path, overwrite = TRUE), "Expiration")
+  # the link fills in the permission and no expiration
+  expect_message(use_rghcard_action(path, overwrite = TRUE), "expires_in=none&administration=read",
+                 fixed = TRUE)
   unlink(path, recursive = TRUE)
 })
 
