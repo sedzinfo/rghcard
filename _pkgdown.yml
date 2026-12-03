@@ -30,6 +30,7 @@ reference:
       - collect_stats
       - read_stats
       - example_stats
+      - print.rghcard_stats
   - title: Draw the cards
     contents:
       - contributions_card

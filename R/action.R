@@ -1,13 +1,14 @@
-#' Refresh the cards on your GitHub profile every week
-#'
-#' Writes a GitHub Actions workflow, `.github/workflows/rghcard.yml`, into your profile
+##########################################################################################
+# USE THE RGHCARD ACTION
+##########################################################################################
+#' @title Refresh the cards on your GitHub profile every week
+#' @description Writes a GitHub Actions workflow, `.github/workflows/rghcard.yml`, into your profile
 #' repository: the repository named after your user name, whose README GitHub shows on your
 #' profile. Every week, and whenever you run it from the Actions tab, the workflow runs the
 #' rghcard GitHub Action, `sedzinfo/rghcard@v0`, which collects your statistics with
 #' [collect_stats()], draws the cards with [stats_card()] and [contributions_card()], and commits
 #' them, with the history in `rghcard-data/`, to the repository.
-#'
-#' The workflow needs a token that can read the traffic of your repositories, as the repository
+#' @details The workflow needs a token that can read the traffic of your repositories, as the repository
 #' secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written. Without it, the
 #' statistics card shows the public statistics only. When the token expires or is revoked, the
 #' workflow fails with a message saying so: put a new token in the secret.
@@ -20,7 +21,6 @@
 #'
 #' The cards and the history are public in a public profile repository. Private repositories are
 #' left out of both.
-#'
 #' @param path The profile repository on your computer.
 #' @param themes The themes to draw the cards in: `"dark"`, `"light"` or both, as
 #'   `rghcard-stats-dark.png`, `rghcard-contributions-dark.png`, `rghcard-stats-light.png` and
@@ -61,8 +61,19 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
   )
   invisible(file)
 }
-
-# the README code that shows the cards: with both themes, those of the reader's GitHub mode
+##########################################################################################
+# CARD SNIPPET
+##########################################################################################
+#' @title The README code that shows the cards
+#' @description The HTML that shows both cards in a README. With both themes, a `<picture>`
+#' element shows each reader the cards of their GitHub mode; with one theme, an `<img>` element
+#' shows its cards.
+#' @param themes `"dark"`, `"light"` or both.
+#' @return A character string of HTML.
+#' @keywords internal
+#' @examples
+#' cat(rghcard:::card_snippet(c("dark", "light")))
+#' cat(rghcard:::card_snippet("dark"))
 card_snippet <- function(themes) {
   cards <- c(contributions = "GitHub contributions", stats = "GitHub statistics")
   code <- vapply(names(cards), function(card) {

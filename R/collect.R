@@ -1,10 +1,11 @@
-#' Collect GitHub statistics
-#'
-#' Reads the statistics of the repositories a GitHub user owns and adds them to the history in
+##########################################################################################
+# COLLECT STATISTICS
+##########################################################################################
+#' @title Collect GitHub statistics
+#' @description Reads the statistics of the repositories a GitHub user owns and adds them to the history in
 #' `dir`, one CSV file per table, so that it grows beyond the 14 days of traffic GitHub keeps.
 #' Run it at least once a week, by hand or with the workflow of [use_rghcard_action()].
-#'
-#' Page views and clones (the traffic) are read only with a token of the user, since GitHub
+#' @details Page views and clones (the traffic) are read only with a token of the user, since GitHub
 #' shows the traffic of a repository only to those who can push to it. Without one, or for
 #' another user, `collect_stats()` collects the public statistics: repositories, stars, forks,
 #' languages, release downloads, GitHub Actions runs and contributions. The contributions come
@@ -26,7 +27,6 @@
 #' Each collection reads the contributions and commits whole and replaces their tables. The
 #' sites that send visitors and the most viewed pages are not collected: the cards do not show
 #' them, and the history is usually public.
-#'
 #' @param user GitHub user name. By default the owner of the token or, in a GitHub Actions
 #'   workflow, the owner of the repository it runs in.
 #' @param dir Folder of the history, created if needed. `NULL` keeps nothing on disk.
@@ -162,8 +162,14 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
   }
   invisible(new_stats(stats, user, today, joined))
 }
-
-# what to do when GitHub refuses the token
+##########################################################################################
+# REFUSED TOKEN
+##########################################################################################
+#' @title What to do when GitHub refuses the token
+#' @description The message with which [collect_stats()] stops when GitHub answers 401 to a token
+#' given to it: the token has expired, or it was revoked or mistyped. It says where to make a new
+#' one and where to put it.
+#' @noRd
 refused_token <- paste(
   "GitHub refused the token (401 Bad credentials): it has expired, or it was revoked or",
   "mistyped. Make a new one at https://github.com/settings/personal-access-tokens and put it where",
@@ -171,10 +177,27 @@ refused_token <- paste(
   "profile repository (Settings > Secrets and variables > Actions); on your computer, the",
   "GITHUB_PAT environment variable or the git credential store."
 )
-
-# the contributions of `user` on each day since they joined GitHub, and their commits per
-# repository and year, from GitHub's GraphQL API, one year per query; NULL when it does not
-# answer (it needs a token)
+##########################################################################################
+# COLLECT CONTRIBUTIONS
+##########################################################################################
+#' @title Collect the contributions of a user
+#' @description Reads from GitHub's GraphQL API the contributions of `user` on each day since they
+#' joined GitHub, and their commits per repository and year, one year per query. The API answers
+#' any token but none without one.
+#' @param user GitHub user name.
+#' @param token GitHub token, or `NULL` for the one that gh finds.
+#' @param include_private,include_forks Keep the commits in private repositories, and in forks?
+#' @param today The day of the collection, the last day kept.
+#' @return A list with `contributions` (a data frame of `date` and `count`, one row per day),
+#'   `commits` (a data frame of `year`, `owner`, `repo`, `private`, `language` and `commits`, one
+#'   row per repository and year) and `joined` (the day the user joined GitHub). `NULL` when the
+#'   API does not answer a query, as without a token: a part of the contributions would be wrong.
+#' @keywords internal
+#' @examples
+#' \dontrun{
+#' contrib <- rghcard:::collect_contributions("octocat", NULL, FALSE, FALSE, Sys.Date())
+#' tail(contrib$contributions)
+#' }
 collect_contributions <- function(user, token, include_private, include_forks, today) {
   info <- tryCatch(gh_api("POST /graphql", token = token, variables = list(login = user),
                           query = paste("query($login: String!) { user(login: $login) {",
@@ -226,11 +249,11 @@ collect_contributions <- function(user, token, include_private, include_forks, t
        commits = if (is.null(bind(commits))) empty_table("commits") else bind(commits),
        joined = joined)
 }
-
-#' Read the collected statistics
-#'
-#' Reads the history that [collect_stats()] keeps in a folder.
-#'
+##########################################################################################
+# READ STATISTICS
+##########################################################################################
+#' @title Read the collected statistics
+#' @description Reads the history that [collect_stats()] keeps in a folder.
 #' @param dir Folder of the history.
 #' @return An `rghcard_stats` object: a list of seven data frames (`repos`, `views`, `clones`,
 #'   `releases`, `actions`, `contributions`, `commits`; [collect_stats()] describes them), with
@@ -252,20 +275,29 @@ read_stats <- function(dir = "rghcard-data") {
   if (is.na(updated) && nrow(stats$repos)) updated <- max(as.Date(stats$repos$date))
   new_stats(stats, meta$user, updated, meta$joined)
 }
-
-# the user, the day of the last collection and the day the user joined GitHub, NA where unknown
+##########################################################################################
+# READ META
+##########################################################################################
+#' @title Read the facts of the history
+#' @description Reads `meta.csv` of the history: the user, the day of the last collection and the
+#' day the user joined GitHub.
+#' @param dir The folder of the history.
+#' @return A list with `user`, `updated` and `joined`, each `NA` where unknown.
+#' @keywords internal
+#' @examples
+#' rghcard:::read_meta(system.file("extdata", "example", package = "rghcard"))
 read_meta <- function(dir) {
   file <- file.path(dir, "meta.csv")
   meta <- if (file.exists(file)) utils::read.csv(file, colClasses = "character") else list()
   field <- function(name) if (length(meta[[name]])) meta[[name]][1] else NA_character_
   list(user = field("user"), updated = as.Date(field("updated")), joined = as.Date(field("joined")))
 }
-
-#' Example statistics
-#'
-#' Statistics of a made-up user, `example-user`, with 30 days of traffic and contributions since
+##########################################################################################
+# EXAMPLE STATISTICS
+##########################################################################################
+#' @title Example statistics
+#' @description Statistics of a made-up user, `example-user`, with 30 days of traffic and contributions since
 #' March 2019: to try [stats_card()] and [contributions_card()] without a token.
-#'
 #' @return An `rghcard_stats` object, like [read_stats()] returns.
 #' @export
 #' @examples
@@ -273,8 +305,19 @@ read_meta <- function(dir) {
 example_stats <- function() {
   read_stats(system.file("extdata", "example", package = "rghcard", mustWork = TRUE))
 }
-
+##########################################################################################
+# PRINT STATISTICS
+##########################################################################################
+#' @title Print GitHub statistics
+#' @description Prints a summary of the statistics: the user and the day of the last collection,
+#' the repositories and their stars, the days of the traffic, the contributions, and the number
+#' of rows of each table.
+#' @param x Statistics, from [collect_stats()], [read_stats()] or [example_stats()].
+#' @param ... Not used.
+#' @return `x`, invisibly.
 #' @export
+#' @examples
+#' print(example_stats())
 print.rghcard_stats <- function(x, ...) {
   repos <- x$repos[x$repos$date == suppressWarnings(max(x$repos$date)), ]
   cat("GitHub statistics of ", attr(x, "user"), ", collected until ", format(attr(x, "updated")),
@@ -290,12 +333,43 @@ print.rghcard_stats <- function(x, ...) {
   cat("\nTables:", paste0(names(x), " (", vapply(x, nrow, 0), " rows)", collapse = ", "), "\n")
   invisible(x)
 }
-
+##########################################################################################
+# NEW STATISTICS OBJECT
+##########################################################################################
+#' @title Make an rghcard_stats object
+#' @description Gives the tables of the history the class `rghcard_stats` and the attributes that
+#' the cards read.
+#' @param stats A list of the seven tables of the history.
+#' @param user The GitHub user name.
+#' @param updated The day of the last collection.
+#' @param joined The day the user joined GitHub, `NA` when unknown.
+#' @return An `rghcard_stats` object.
+#' @keywords internal
+#' @examples
+#' tables <- lapply(c("repos", "views", "clones", "releases", "actions", "contributions",
+#'                    "commits"), rghcard:::empty_table)
+#' names(tables) <- c("repos", "views", "clones", "releases", "actions", "contributions",
+#'                    "commits")
+#' rghcard:::new_stats(tables, "example-user", as.Date("2026-12-03"))
 new_stats <- function(stats, user, updated, joined = as.Date(NA)) {
   structure(stats, class = c("rghcard_stats", "list"), user = user, updated = updated,
             joined = joined)
 }
-
+##########################################################################################
+# TRAFFIC DAYS
+##########################################################################################
+#' @title The traffic of a repository per day
+#' @description Turns the days of an answer of GitHub's traffic API, of page views or clones, into
+#' rows of the history.
+#' @param days The days of the answer: a list of records with `timestamp`, `count` and `uniques`.
+#' @param repo The name of the repository.
+#' @return A data frame of `repo`, `date`, `count` and `uniques`, one row per day, or `NULL` when
+#'   there are no days.
+#' @keywords internal
+#' @examples
+#' days <- list(list(timestamp = "2026-12-01T00:00:00Z", count = 45, uniques = 9),
+#'              list(timestamp = "2026-12-02T00:00:00Z", count = 10, uniques = 3))
+#' rghcard:::traffic_days(days, "rwf")
 traffic_days <- function(days, repo) {
   if (!length(days)) return(NULL)
   data.frame(repo = repo, date = substr(chr(days, "timestamp"), 1, 10), count = num(days, "count"),

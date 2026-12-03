@@ -1,9 +1,10 @@
-#' Draw a GitHub statistics card
-#'
-#' Draws the statistics that [collect_stats()] collects as a card for a GitHub profile: a row of
+##########################################################################################
+# STATISTICS CARD
+##########################################################################################
+#' @title Draw a GitHub statistics card
+#' @description Draws the statistics that [collect_stats()] collects as a card for a GitHub profile: a row of
 #' key figures and up to three charts, as a PNG or an SVG file, in a dark or a light mode.
-#'
-#' The key figures are the repositories and their stars; the page views and clones of the last
+#' @details The key figures are the repositories and their stars; the page views and clones of the last
 #' `days` days, or the forks when there is no traffic; the downloads of release files; and the
 #' GitHub Actions runs of the last `days` days. Each chart is one of:
 #'
@@ -17,7 +18,6 @@
 #' Clones include automated ones (GitHub Actions runs, package builders, app deployments), and
 #' a card with traffic says so under the charts. Repositories that were not in the last
 #' collection (deleted, made private) are left out.
-#'
 #' @param stats The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
 #'   the history.
 #' @param file The card: a `.png` or an `.svg` file. `NULL` returns the SVG code instead.
@@ -44,14 +44,14 @@ stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
                        width = 900) {
   draw_card("stats", stats, file, match.arg(theme), days, panels, title, width)
 }
-
-#' Draw a GitHub contributions card
-#'
-#' Draws the contributions that [collect_stats()] collects, the numbers of the contribution graph
+##########################################################################################
+# CONTRIBUTIONS CARD
+##########################################################################################
+#' @title Draw a GitHub contributions card
+#' @description Draws the contributions that [collect_stats()] collects, the numbers of the contribution graph
 #' of a GitHub profile, as a card: a row of key figures and up to three charts, as a PNG or an
 #' SVG file, in a dark or a light mode.
-#'
-#' The key figures are the contributions since the user joined GitHub and in the 12 full months
+#' @details The key figures are the contributions since the user joined GitHub and in the 12 full months
 #' before the collection, the commits, and the current and the longest streak of days with
 #' contributions. A streak still runs on the day of the collection when that day has no
 #' contribution yet. By default the charts are:
@@ -66,7 +66,6 @@ stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
 #' commits, issues, pull requests, reviews, discussions, and new and forked repositories, with
 #' the private ones as bare numbers when the profile shows them. The commits and their languages
 #' are those in public repositories, unless [collect_stats()] was asked for the private ones.
-#'
 #' @inheritParams stats_card
 #' @param panels One to three charts: `"contributions"`, `"commit_languages"` and `"languages"`,
 #'   or those of [stats_card()]. By default `c("contributions", "commit_languages",
@@ -83,8 +82,20 @@ contributions_card <- function(stats = "rghcard-data", file = "rghcard-contribut
                                width = 900) {
   draw_card("contributions", stats, file, match.arg(theme), 30, panels, title, width)
 }
-
-# checks the arguments of a card, draws it and writes it to `file`
+##########################################################################################
+# DRAW A CARD
+##########################################################################################
+#' @title Check the arguments of a card, draw it and write it
+#' @description The work of [stats_card()] and [contributions_card()]: checks their arguments, draws
+#' the card with [card_svg()] and writes it to `file`, as a PNG through rsvg or as the SVG code
+#' itself.
+#' @param kind `"stats"` or `"contributions"`.
+#' @inheritParams stats_card
+#' @return The file, invisibly, or the SVG code when `file` is `NULL`.
+#' @keywords internal
+#' @examples
+#' rghcard:::draw_card("stats", example_stats(), tempfile(fileext = ".svg"), "dark", 30, NULL,
+#'                     NULL, 900)
 draw_card <- function(kind, stats, file, theme, days, panels, title, width) {
   if (is.character(stats)) stats <- read_stats(stats)
   if (!inherits(stats, "rghcard_stats")) {
@@ -110,14 +121,35 @@ draw_card <- function(kind, stats, file, theme, days, panels, title, width) {
   }
   invisible(file)
 }
-
+##########################################################################################
+# PANEL KINDS
+##########################################################################################
+#' @title The charts that a card can show
+#' @description The values of `panels` in [stats_card()] and [contributions_card()]; [panel_data()]
+#' makes each chart.
+#' @noRd
 panel_kinds <- c("views", "clones", "actions", "top_viewed", "top_cloned", "top_starred",
                  "languages", "contributions", "commit_languages")
-
+##########################################################################################
+# CARD FONT
+##########################################################################################
+#' @title The fonts of the cards
+#' @description The fonts of GitHub's own pages, the first that the machine has: on Linux, as on
+#' the machines of GitHub Actions, Noto Sans.
+#' @noRd
 card_font <- "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-
-# GitHub's surfaces, borders and inks; the bars take slot 1 (blue) of a palette checked for
-# contrast and colour vision deficiency against each surface
+##########################################################################################
+# CARD COLORS
+##########################################################################################
+#' @title The colours of a card
+#' @description GitHub's surfaces, borders and inks, in its dark or light mode. The bars take slot
+#' 1, the blue, of a palette checked for contrast and colour vision deficiency against each
+#' surface.
+#' @param theme `"dark"` or `"light"`.
+#' @return A list of colours: `surface`, `border`, `grid`, `axis`, `text`, `muted` and `series`.
+#' @keywords internal
+#' @examples
+#' rghcard:::card_colors("dark")
 card_colors <- function(theme) {
   switch(theme,
          dark = list(surface = "#0d1117", border = "#3d444d", grid = "#21262d", axis = "#3d444d",
@@ -125,9 +157,25 @@ card_colors <- function(theme) {
          light = list(surface = "#ffffff", border = "#d1d9e0", grid = "#eff2f5", axis = "#d1d9e0",
                       text = "#1f2328", muted = "#59636e", series = "#257de0"))
 }
-
-# the numbers on the cards: the repositories of the last collection, the traffic and runs of the
-# last `days` days up to the last full day collected, and the contributions
+##########################################################################################
+# CARD DATA
+##########################################################################################
+#' @title The numbers of the cards
+#' @description Picks the numbers that the cards show from the statistics: the repositories of
+#' the last collection, the traffic and the runs of the last `days` days up to the last full day
+#' collected, the downloads of the last collection, and, from [contribution_data()], the
+#' contributions.
+#' @param stats Statistics, an `rghcard_stats` object.
+#' @param days The days of the traffic and the runs.
+#' @return A list: `latest` (the repositories of the last collection), `views`, `clones` and
+#'   `actions` (their rows in the days of the card), `has_actions`, `releases`, `traffic` (whether
+#'   there is any), `start`, `end` and `ndays` (the days of the card), `updated` (the day of the
+#'   collection), and the elements that [contribution_data()] returns.
+#' @keywords internal
+#' @examples
+#' d <- rghcard:::card_data(example_stats(), 30)
+#' c(d$start, d$end)
+#' head(d$views)
 card_data <- function(stats, days) {
   repos <- stats$repos
   latest <- repos[repos$date == suppressWarnings(max(repos$date)), , drop = FALSE]
@@ -162,9 +210,19 @@ card_data <- function(stats, days) {
          updated = updated),
     contribution_data(stats, updated))
 }
-
-# the contributions up to the collection, per month in the 12 full months before it, their
-# streaks, and the commits
+##########################################################################################
+# CONTRIBUTION DATA
+##########################################################################################
+#' @title The numbers of the contributions card
+#' @description The contributions up to the day of the collection, their totals in each of the 12
+#' full months before it, their streaks, and the commits.
+#' @inheritParams card_data
+#' @param updated The day of the collection.
+#' @return A list: `contributions`, `months` (a data frame of `date`, the first day of each month,
+#'   and `value`), `streaks` (from [streaks()]), `joined` and `commits`.
+#' @keywords internal
+#' @examples
+#' rghcard:::contribution_data(example_stats(), as.Date("2026-12-03"))$months
 contribution_data <- function(stats, updated) {
   contrib <- stats$contributions
   contrib <- contrib[which(as.Date(contrib$date) <= updated), , drop = FALSE]
@@ -180,9 +238,23 @@ contribution_data <- function(stats, updated) {
   list(contributions = contrib, months = data.frame(date = months, value = per_month),
        streaks = streaks(contrib, updated), joined = joined, commits = stats$commits)
 }
-
-# the current and the longest streak of days with contributions: first day, last day and
-# length. The current one still runs when the day of the collection has none yet
+##########################################################################################
+# STREAKS
+##########################################################################################
+#' @title The current and the longest streak
+#' @description A streak is a run of days in a row with at least one contribution. The current
+#' streak is the one that reaches the day of the collection; it still runs when that day has no
+#' contribution yet, since the day is not over. Of two equally long streaks, the longest is the
+#' more recent.
+#' @param contrib The contributions, a data frame of `date` and `count`.
+#' @param today The day of the collection.
+#' @return A list of two streaks, `current` and `longest`, each a list of its first day `start`,
+#'   its last day `end` and its `length` in days: `NA`, `NA` and 0 when there is none.
+#' @keywords internal
+#' @examples
+#' contrib <- data.frame(date = c("2026-11-28", "2026-11-29", "2026-12-01", "2026-12-02"),
+#'                       count = c(3, 1, 2, 5))
+#' str(rghcard:::streaks(contrib, as.Date("2026-12-03")))
 streaks <- function(contrib, today) {
   none <- list(start = as.Date(NA), end = as.Date(NA), length = 0)
   active <- sort(unique(as.Date(contrib$date[which(contrib$count > 0)])))
@@ -197,12 +269,24 @@ streaks <- function(contrib, today) {
   list(current = if (current$end >= today - 1) as.list(current) else none,
        longest = as.list(longest))
 }
-
-# the first and last day of the traffic that most repositories cover. GitHub gives the 14 days
-# up to the last day it has counted for each repository, which for some is a day earlier than for
-# the rest: the first day of the first collection then has the traffic of those few only, and the
-# last day of a collection can lack theirs. A day at either end with the traffic of at most half
-# as many repositories as the day next to it is left out, rather than drawn as a quiet day.
+##########################################################################################
+# TRAFFIC RANGE
+##########################################################################################
+#' @title The days of traffic that most repositories cover
+#' @description GitHub gives the 14 days up to the last day it has counted for each repository,
+#' which for some is a day earlier than for the rest: the first day of the first collection then
+#' has the traffic of those few only, and the last day of a collection can lack theirs. A day at
+#' either end with the traffic of at most half as many repositories as the day next to it is left
+#' out, rather than drawn as a quiet day.
+#' @param rows The rows of the traffic, a data frame with `repo` and `date`.
+#' @return The first and the last day, dates.
+#' @keywords internal
+#' @examples
+#' rows <- data.frame(repo = c("rwf", "snp", "rwf", "snp", "snp"),
+#'                    date = c("2026-12-01", "2026-12-01", "2026-12-02", "2026-12-02",
+#'                             "2026-12-03"))
+#' # 3 December has the traffic of one repository of two, and is left out
+#' rghcard:::traffic_range(rows)
 traffic_range <- function(rows) {
   days <- sort(unique(rows$date))
   coverage <- vapply(days, function(d) length(unique(rows$repo[rows$date == d])), 0)
@@ -212,9 +296,31 @@ traffic_range <- function(rows) {
   while (last > first && coverage[last] <= coverage[last - 1] / 2) last <- last - 1
   as.Date(days[c(first, last)])
 }
-
+##########################################################################################
+# PERIOD TEXT
+##########################################################################################
+#' @title The days of a card in words
+#' @description The words under the key figures and over the charts that cover the days of the
+#' card.
+#' @param n The number of days.
+#' @return `"last day"`, or `"last n days"` with the number.
+#' @keywords internal
+#' @examples
+#' rghcard:::period_text(1)
+#' rghcard:::period_text(30)
 period_text <- function(n) if (n == 1) "last day" else paste("last", n, "days")
-
+##########################################################################################
+# STATISTICS TILES
+##########################################################################################
+#' @title The key figures of the statistics card
+#' @description The repositories and their stars; the page views and clones of the days of the
+#' card, or the forks when there is no traffic; the downloads of release files, when there are
+#' releases; and the GitHub Actions runs, when there are runs.
+#' @param d The numbers of the card, from [card_data()].
+#' @return A list of key figures, each a list of its name, its value and what it covers.
+#' @keywords internal
+#' @examples
+#' str(rghcard:::card_tiles(rghcard:::card_data(example_stats(), 30)))
 card_tiles <- function(d) {
   period <- period_text(d$ndays)
   tiles <- list(
@@ -237,8 +343,17 @@ card_tiles <- function(d) {
   }
   tiles
 }
-
-# the key figures of the contributions card
+##########################################################################################
+# CONTRIBUTION TILES
+##########################################################################################
+#' @title The key figures of the contributions card
+#' @description The contributions since the user joined GitHub and in the 12 full months before
+#' the collection, the commits, and the current and the longest streak, with their days.
+#' @inheritParams card_tiles
+#' @return A list of key figures, each a list of its name, its value and what it covers.
+#' @keywords internal
+#' @examples
+#' str(rghcard:::contribution_tiles(rghcard:::card_data(example_stats(), 30)))
 contribution_tiles <- function(d) {
   s <- d$streaks
   year <- format(d$updated, "%Y")
@@ -265,8 +380,20 @@ contribution_tiles <- function(d) {
     list("Longest streak", days_text(s$longest$length), longest)
   )
 }
-
-# one value per day from `start` to `end`, 0 on days without rows
+##########################################################################################
+# DAILY VALUES
+##########################################################################################
+#' @title One value per day
+#' @description Totals the rows of each day from `start` to `end`, with 0 on the days without rows.
+#' @param df Rows with a `date`, as text.
+#' @param start,end The first and the last day, dates.
+#' @param value The column to total, or `NULL` to count the rows.
+#' @return A data frame of `date` and `value`, one row per day.
+#' @keywords internal
+#' @examples
+#' views <- data.frame(date = c("2026-12-01", "2026-12-03", "2026-12-03"), count = c(5, 2, 4))
+#' rghcard:::daily(views, as.Date("2026-12-01"), as.Date("2026-12-04"), "count")
+#' rghcard:::daily(views, as.Date("2026-12-01"), as.Date("2026-12-04"))
 daily <- function(df, start, end, value = NULL) {
   days <- seq(start, end, by = "day")
   v <- if (is.null(value)) rep(1, nrow(df)) else df[[value]]
@@ -274,8 +401,19 @@ daily <- function(df, start, end, value = NULL) {
   total[is.na(total)] <- 0
   data.frame(date = days, value = total)
 }
-
-# the `n` largest totals per group, largest first
+##########################################################################################
+# LARGEST GROUPS
+##########################################################################################
+#' @title The largest totals per group
+#' @description Totals `value` per group and keeps the `n` largest, largest first, and of equal ones
+#' the first by name. Groups that are `NA`, or whose total is 0 or less, are left out.
+#' @param group The group of each value, such as its repository or its language.
+#' @param value The values.
+#' @param n The number of groups to keep.
+#' @return A data frame of `label` and `value`.
+#' @keywords internal
+#' @examples
+#' rghcard:::group_top(c("R", "Python", "R", NA, "Shell"), c(1, 1, 1, 1, 1), n = 2)
 group_top <- function(group, value, n = 5) {
   if (!length(group)) return(data.frame(label = character(), value = numeric()))
   total <- tapply(value, group, sum)
@@ -283,9 +421,20 @@ group_top <- function(group, value, n = 5) {
   total <- total[order(-total, names(total))]
   utils::head(data.frame(label = names(total), value = as.numeric(total)), n)
 }
-
-# each chart: its form, title, subtitle, data, and the unit of its values (one, several) for
-# the tooltips
+##########################################################################################
+# PANEL DATA
+##########################################################################################
+#' @title A chart of a card
+#' @description Each chart of the cards: its form, columns or bars, its title and subtitle, its
+#' data, and the unit of its values, for one and for several, for the tooltips.
+#' @param kind The chart: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`, `"top_cloned"`,
+#'   `"top_starred"`, `"languages"`, `"contributions"` or `"commit_languages"`.
+#' @inheritParams card_tiles
+#' @return A list: `type` (`"columns"` or `"bars"`), `title`, `subtitle`, `data` (a data frame)
+#'   and `unit`, and `by = "month"` for the contributions per month.
+#' @keywords internal
+#' @examples
+#' str(rghcard:::panel_data("top_starred", rghcard:::card_data(example_stats(), 30)))
 panel_data <- function(kind, d) {
   period <- period_text(d$ndays)
   switch(kind,
@@ -321,14 +470,35 @@ panel_data <- function(kind, d) {
                                  data = group_top(d$commits$language, d$commits$commits),
                                  unit = c("commit", "commits")))
 }
-
-# the text of a tooltip: "3 Dec 2026: 45 page views"
+##########################################################################################
+# TOOLTIP TEXT
+##########################################################################################
+#' @title The text of a tooltip
+#' @description The label, and the value with its unit, such as "3 Dec 2026: 45 page views".
+#' @param label The day, month or name of a column or bar.
+#' @param value Its value.
+#' @param unit The unit, for one and for several, such as `c("page view", "page views")`.
+#' @return A character string.
+#' @keywords internal
+#' @examples
+#' rghcard:::tip_text("3 Dec 2026", 45, c("page view", "page views"))
+#' rghcard:::tip_text("rwf", 1, c("star", "stars"))
 tip_text <- function(label, value, unit) {
   paste0(label, ": ", formatC(value, format = "d", big.mark = ","), " ",
          if (value == 1) unit[1] else unit[2])
 }
-
-# the card of `kind`, "stats" or "contributions", as SVG code
+##########################################################################################
+# CARD SVG
+##########################################################################################
+#' @title A card as SVG code
+#' @description Draws the card of `kind`: the title and the days its numbers cover, a row of key
+#' figures, up to three charts, and a note under them.
+#' @inheritParams draw_card
+#' @return The SVG code, a character string.
+#' @keywords internal
+#' @examples
+#' svg <- rghcard:::card_svg("contributions", example_stats(), "dark", 30, NULL, NULL, 900)
+#' cat(substr(svg, 1, 400))
 card_svg <- function(kind, stats, theme, days, panels, title, width) {
   col <- card_colors(theme)
   d <- card_data(stats, days)
@@ -419,15 +589,45 @@ card_svg <- function(kind, stats, theme, days, panels, title, width) {
            "</svg>")
   paste(svg, collapse = "\n")
 }
-
+##########################################################################################
+# TEXT ELEMENT
+##########################################################################################
+#' @title A text of SVG code
+#' @description A `<text>` element at `x` and `y`, with its text escaped by [esc()].
+#' @param x,y Where the text is anchored, in pixels.
+#' @param label The text.
+#' @param size The font size, in pixels.
+#' @param fill The colour.
+#' @param weight The font weight: 400, or 600 for bold.
+#' @param anchor `"start"`, `"middle"` or `"end"`: the part of the text that is at `x`.
+#' @return A `<text>` element, as a character string.
+#' @keywords internal
+#' @examples
+#' rghcard:::text_el(24, 46, "R & Python", 20, "#e6edf3", 600)
 text_el <- function(x, y, label, size, fill, weight = 400, anchor = "start") {
   sprintf('<text x="%.1f" y="%.1f" font-size="%s" font-weight="%d" fill="%s" text-anchor="%s">%s</text>',
           x, y, size, weight, fill, anchor, esc(label))
 }
-
-# columns per day or month: hairline grid, rounded tops, square at the baseline, the busiest day
-# or month labelled; each column has its day or month and value as a tooltip, where the SVG is
-# shown itself (not as a PNG)
+##########################################################################################
+# COLUMNS
+##########################################################################################
+#' @title Columns per day or month as SVG code
+#' @description Draws a column chart: a hairline grid, columns with rounded tops and square feet,
+#' 2 pixels apart, the busiest day or month labelled, and the first and the last under the axis.
+#' Each column has its day or month and its value as a tooltip, where the SVG itself is shown, not
+#' a PNG of it.
+#' @param data A data frame of `date` and `value`.
+#' @param x,w Where the chart starts, and its width, in pixels.
+#' @param col The colours of the card, from [card_colors()].
+#' @param unit The unit of the values, for one and for several, for the tooltips.
+#' @param by `"day"` or `"month"`: what each column is.
+#' @return SVG code, a character string.
+#' @keywords internal
+#' @examples
+#' data <- data.frame(date = as.Date("2026-12-01") + 0:6, value = c(3, 0, 5, 2, 8, 1, 4))
+#' svg <- rghcard:::columns_svg(data, 24, 260, rghcard:::card_colors("dark"),
+#'                              c("page view", "page views"))
+#' cat(substr(svg, 1, 300))
 columns_svg <- function(data, x, w, col, unit, by = "day") {
   top_y <- 232
   base_y <- 420
@@ -467,8 +667,20 @@ columns_svg <- function(data, x, w, col, unit, by = "day") {
            text_el(x1, base_y + 16, axis_label(data$date[n]), 10, col$muted, anchor = "end"))
   paste(out, collapse = "\n")
 }
-
-# ranked bars: the name over the bar, the value at its tip
+##########################################################################################
+# BARS
+##########################################################################################
+#' @title Ranked bars as SVG code
+#' @description Draws a bar chart, the largest bar first: the name over each bar, cut short when it
+#' is too long, and the value at its tip.
+#' @param data A data frame of `label` and `value`, the largest first.
+#' @inheritParams columns_svg
+#' @return SVG code, a character string.
+#' @keywords internal
+#' @examples
+#' data <- data.frame(label = c("rwf", "snp", "rghcard"), value = c(120, 45, 9))
+#' svg <- rghcard:::bars_svg(data, 24, 260, rghcard:::card_colors("light"), c("star", "stars"))
+#' cat(substr(svg, 1, 300))
 bars_svg <- function(data, x, w, col, unit) {
   if (!nrow(data)) return(text_el(x + w / 2, 330, "No data yet", 12, col$muted, anchor = "middle"))
   values <- fmt_compact(data$value)
@@ -483,15 +695,39 @@ bars_svg <- function(data, x, w, col, unit) {
   }
   paste(out, collapse = "\n")
 }
-
-# a column with a 4 px rounded top and a square foot
+##########################################################################################
+# COLUMN PATH
+##########################################################################################
+#' @title A column as an SVG path
+#' @description A column with a rounded top of 4 pixels, or less in a thin or short column, and a
+#' square foot, with its tooltip.
+#' @param x,y The top left corner, in pixels.
+#' @param w,h The width and the height, in pixels.
+#' @param fill The colour.
+#' @param tip The text of the tooltip.
+#' @return A `<path>` element, as a character string.
+#' @keywords internal
+#' @examples
+#' rghcard:::column_path(40, 300, 12, 120, "#338ced", "3 Dec 2026: 45 page views")
 column_path <- function(x, y, w, h, fill, tip) {
   r <- min(4, w / 2, h)
   sprintf('<path d="M%.2f,%.2f V%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f H%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f V%.2f Z" fill="%s"><title>%s</title></path>',
           x, y + h, y + r, r, r, x + r, y, x + w - r, r, r, x + w, y + r, y + h, fill, esc(tip))
 }
-
-# a bar with a 4 px rounded end and a square start
+##########################################################################################
+# BAR PATH
+##########################################################################################
+#' @title A bar as an SVG path
+#' @description A bar with a rounded end of 4 pixels, or less in a thin or short bar, and a square
+#' start, with its tooltip.
+#' @param x,y The top left corner, in pixels.
+#' @param len,h The length and the height, in pixels.
+#' @param fill The colour.
+#' @param tip The text of the tooltip.
+#' @return A `<path>` element, as a character string.
+#' @keywords internal
+#' @examples
+#' rghcard:::bar_path(24, 245, 180, 10, "#338ced", "rwf: 120 stars")
 bar_path <- function(x, y, len, h, fill, tip) {
   r <- min(4, h / 2, len)
   sprintf('<path d="M%.2f,%.2f H%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f V%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f H%.2f Z" fill="%s"><title>%s</title></path>',
