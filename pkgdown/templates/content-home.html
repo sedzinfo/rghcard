@@ -1,0 +1,35 @@
+<div class="row">
+  <main id="main" class="col-md-9">
+{{{index}}}
+  </main>
+
+  <aside class="col-md-3">
+{{#sidebar}}
+{{{.}}}
+{{/sidebar}}
+  </aside>
+</div>
+<!-- Above: pkgdown's own content-home.html. Below: structured data (JSON-LD) for search engines, on the
+     home page only. Check it at https://search.google.com/test/rich-results -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "rghcard",
+  "alternateName": "GitHub Statistics Cards for Your Profile",
+  "description": "Collects statistics about the GitHub repositories of a user, page views and clones included, keeps their history in CSV files beyond the 14 days of traffic that GitHub keeps, and draws them as a card for a GitHub profile, in the colours of GitHub's dark or light mode. A GitHub Actions workflow refreshes the card every week.",
+  "url": "https://sedzinfo.github.io/rghcard/",
+  "codeRepository": "https://github.com/sedzinfo/rghcard",
+  "programmingLanguage": "R",
+  "runtimePlatform": "R",
+  "image": "https://sedzinfo.github.io/rghcard/card.png",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sedzinfo.github.io/#person",
+    "name": "Dimitrios Zacharatos",
+    "url": "https://sedzinfo.github.io/",
+    "sameAs": ["https://github.com/sedzinfo", "https://orcid.org/0000-0003-1789-8294"]
+  }
+}
+</script>

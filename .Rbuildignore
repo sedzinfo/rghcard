@@ -1,0 +1,14 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^.*\.code-workspace$
+^generate_package.*\.R$
+^[^/]*\.tar\.gz$
+^[^/]*\.pdf$
+^[^/]*\.Rcheck$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.github$
+^LICENSE$
+^CITATION\.cff$
+^data-raw$

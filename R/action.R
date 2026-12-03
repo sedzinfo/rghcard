@@ -1,0 +1,65 @@
+#' Refresh the card on your GitHub profile every week
+#'
+#' Writes a GitHub Actions workflow, `.github/workflows/rghcard.yml`, into your profile
+#' repository: the repository named after your user name, whose README GitHub shows on your
+#' profile. Every week, and whenever you run it from the Actions tab, the workflow collects your
+#' statistics with [collect_stats()], draws the cards with [stats_card()] and commits them,
+#' with the history in `rghcard-data/`, to the repository.
+#'
+#' The workflow needs a token that can read the traffic of your repositories, as the repository
+#' secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written. Without it, the
+#' cards show the public statistics only.
+#'
+#' The cards and the history are public in a public profile repository. Private repositories are
+#' left out of both.
+#'
+#' @param path The profile repository on your computer.
+#' @param themes The cards to draw: `"dark"`, `"light"` or both, as `rghcard-dark.png` and
+#'   `rghcard-light.png`.
+#' @param schedule When to run, as a cron schedule in UTC: by default every Monday at 05:17.
+#'   Run it at least once a week, since GitHub keeps the traffic for 14 days.
+#' @param overwrite Replace a workflow written before?
+#' @return The workflow file, invisibly.
+#' @export
+#' @examples
+#' profile <- tempfile()
+#' use_rghcard_action(profile, themes = "dark")
+use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
+                               schedule = "17 5 * * 1", overwrite = FALSE) {
+  themes <- match.arg(themes, several.ok = TRUE)
+  file <- file.path(path, ".github", "workflows", "rghcard.yml")
+  if (file.exists(file) && !overwrite) {
+    stop(file, " exists already: use overwrite = TRUE to replace it.", call. = FALSE)
+  }
+  # the workflow of the package runs as it is, every Monday for both themes: the schedule and
+  # the themes replace those
+  workflow <- readLines(system.file("workflow", "rghcard.yml", package = "rghcard", mustWork = TRUE),
+                        encoding = "UTF-8")
+  workflow <- sub('cron: "[^"]*"', sprintf('cron: "%s"', schedule), workflow)
+  workflow <- sub("for (theme in c(\"dark\", \"light\"))",
+                  sprintf("for (theme in c(%s))", paste0('"', themes, '"', collapse = ", ")),
+                  workflow, fixed = TRUE)
+  dir.create(dirname(file), recursive = TRUE, showWarnings = FALSE)
+  writeLines(workflow, file, useBytes = TRUE)
+  message(
+    "Wrote ", file, ". Next:\n",
+    "1. Create a token at https://github.com/settings/personal-access-tokens/new\n",
+    "   Repository access: All repositories. Permissions: Administration, Read-only (the traffic).\n",
+    "2. Add it to the profile repository: Settings > Secrets and variables > Actions >\n",
+    "   New repository secret, named RGHCARD_TOKEN.\n",
+    "3. Commit and push the workflow, then run it once: Actions > rghcard > Run workflow.\n",
+    "4. Show the card in README.md:\n\n", card_snippet(themes)
+  )
+  invisible(file)
+}
+
+# the README code that shows the card: with both themes, the one of the reader's GitHub mode
+card_snippet <- function(themes) {
+  if (length(themes) == 1) {
+    return(sprintf('<img alt="GitHub statistics" src="rghcard-%s.png" width="100%%"/>\n', themes))
+  }
+  paste0('<picture>\n',
+         '  <source media="(prefers-color-scheme: dark)" srcset="rghcard-dark.png"/>\n',
+         '  <img alt="GitHub statistics" src="rghcard-light.png" width="100%"/>\n',
+         '</picture>\n')
+}

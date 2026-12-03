@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+
+# the package tarball and the PDF manual: the Build package tarball workflow publishes them
+# on the "latest" release, so they are not committed
+/*.tar.gz
+/rghcard.pdf
+
+# the output of R CMD check
+/*.Rcheck/
+
+# the pkgdown site: the pkgdown workflow builds and publishes it, so a local build is only a preview
+/docs/

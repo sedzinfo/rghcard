@@ -1,0 +1,61 @@
+url: https://sedzinfo.github.io/rghcard/
+
+template:
+  bootstrap: 5
+  bootswatch: flatly
+  includes:
+    # cookie banner and Google Analytics, shared by every site under sedzinfo.github.io (consent.js in that repository)
+    after_body: '<script src="/consent.js" defer></script>'
+  # end of the meta description of the pages pkgdown leaves without one (reference, article and
+  # news indexes, authors, licence, 404): "<page title> – <package>: <tagline>", written by
+  # pkgdown/templates/in-header.html; the other pages keep their own description
+  params:
+    tagline: "GitHub statistics cards for your profile"
+  # the preview card that LinkedIn, Bluesky, Mastodon, Slack and others show when a page is shared:
+  # pkgdown/assets/card.png (1200x630, drawn by data-raw/figures.R), which pkgdown copies to the
+  # root of the site
+  opengraph:
+    image:
+      src: card.png
+      alt: "rghcard: a GitHub statistics card in GitHub's dark mode, with the repositories, stars, page views, clones, release downloads and GitHub Actions runs of a user, charts of the page views and clones per day, and the most viewed repositories"
+
+code:
+  width: 200
+
+destination: docs
+
+reference:
+  - title: Collect the statistics
+    contents:
+      - collect_stats
+      - read_stats
+      - example_stats
+  - title: Draw the card
+    contents:
+      - stats_card
+  - title: Refresh the card on your profile
+    contents:
+      - use_rghcard_action
+
+navbar:
+  structure:
+    left: [intro, reference, news]
+    right: [sedzinfo, github]
+  components:
+    sedzinfo:
+      icon: fas fa-house
+      text: home
+      href: https://sedzinfo.github.io/
+      aria-label: sedzinfo home page
+    github:
+      icon: fab fa-github
+      href: https://github.com/sedzinfo/rghcard
+      aria-label: GitHub
+
+footer:
+  structure:
+    left: sedzinfo
+    right: sedzinfo_home
+  components:
+    sedzinfo: '[github.com/sedzinfo](https://github.com/sedzinfo) · [Cookie settings](#cookie-settings)'
+    sedzinfo_home: '[home](https://sedzinfo.github.io/)'

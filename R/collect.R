@@ -1,0 +1,198 @@
+#' Collect GitHub statistics
+#'
+#' Reads the statistics of the repositories a GitHub user owns and adds them to the history in
+#' `dir`, one CSV file per table, so that it grows beyond the 14 days of traffic GitHub keeps.
+#' Run it at least once a week, by hand or with the workflow of [use_rghcard_action()].
+#'
+#' Page views and clones (the traffic) are read only with a token of the user, since GitHub
+#' shows the traffic of a repository only to those who can push to it. Without one, or for
+#' another user, `collect_stats()` collects the public statistics: repositories, stars, forks,
+#' languages, release downloads and GitHub Actions runs.
+#'
+#' The history has five tables:
+#'
+#' * `repos`: stars, forks, open issues, size, main language and last push of each repository,
+#'   one row per repository on each day it is collected.
+#' * `views` and `clones`: page views and clones of each repository per day (UTC days, as
+#'   GitHub counts them), with the unique visitors and cloners of the day.
+#' * `releases`: downloads of each file of each release, on each day it is collected.
+#' * `actions`: GitHub Actions runs, one row per run.
+#'
+#' The sites that send visitors and the most viewed pages are not collected: the card does not
+#' show them, and the history is usually public.
+#'
+#' @param user GitHub user name. By default the owner of the token or, in a GitHub Actions
+#'   workflow, the owner of the repository it runs in.
+#' @param dir Folder of the history, created if needed. `NULL` keeps nothing on disk.
+#' @param token GitHub token. By default the one that gh finds: the `GITHUB_PAT` or
+#'   `GITHUB_TOKEN` environment variable, or the git credential store.
+#' @param include_private Include private repositories? `FALSE` by default: the card and the
+#'   history are usually public, and would show their names and numbers.
+#' @param include_forks Include forks? `FALSE` by default.
+#' @param actions_days Read the GitHub Actions runs of the last `actions_days` days.
+#' @return The whole history, invisibly: an `rghcard_stats` object, the same as [read_stats()]
+#'   returns.
+#' @seealso [stats_card()] draws the card, [read_stats()] reads the history again.
+#' @export
+#' @examples
+#' \dontrun{
+#' stats <- collect_stats()
+#' stats_card(stats, "rghcard.png")
+#' }
+collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
+                          include_private = FALSE, include_forks = FALSE, actions_days = 14) {
+  me <- tryCatch(gh_api("/user", token = token)$login, error = function(e) NULL)
+  if (is.null(user)) {
+    user <- if (!is.null(me)) me else Sys.getenv("GITHUB_REPOSITORY_OWNER")
+    if (!nzchar(user)) {
+      stop("Give `user`, or a GitHub token of the user in the GITHUB_PAT environment variable.",
+           call. = FALSE)
+    }
+  }
+  own <- !is.null(me) && tolower(me) == tolower(user)
+
+  repos <- if (own) {
+    gh_api("/user/repos", affiliation = "owner", per_page = 100, .limit = Inf,
+           .progress = FALSE, token = token)
+  } else {
+    gh_api("/users/{user}/repos", user = user, type = "owner", per_page = 100, .limit = Inf,
+           .progress = FALSE, token = token)
+  }
+  repos <- repos[(include_private | !lgl(repos, "private")) & (include_forks | !lgl(repos, "fork"))]
+  repo_names <- chr(repos, "name")
+
+  today <- as.Date(Sys.time(), tz = "UTC")   # GitHub counts days in UTC
+  since <- today - actions_days
+  rows <- list()
+  message("Reading ", length(repo_names), " repositories of ", user,
+          if (own) "" else " (public statistics: the traffic needs a token of the user)")
+  traffic_read <- 0
+  for (repo in repo_names) {
+    if (own) {
+      views <- gh_get("/repos/{owner}/{repo}/traffic/views", owner = user, repo = repo, token = token)
+      if (!is.null(views)) {
+        traffic_read <- traffic_read + 1
+        clones <- gh_get("/repos/{owner}/{repo}/traffic/clones", owner = user, repo = repo,
+                         token = token)
+        rows$views[[repo]] <- traffic_days(views$views, repo)
+        rows$clones[[repo]] <- traffic_days(clones$clones, repo)
+      }
+    }
+    for (release in gh_all("/repos/{owner}/{repo}/releases", owner = user, repo = repo,
+                           token = token)) {
+      if (length(release$assets)) {
+        rows$releases[[paste(repo, release$tag_name)]] <-
+          data.frame(fetched = format(today), repo = repo, release = release$tag_name,
+                     file = chr(release$assets, "name"),
+                     downloads = num(release$assets, "download_count"))
+      }
+    }
+    page <- 1
+    repeat {
+      runs <- gh_get("/repos/{owner}/{repo}/actions/runs", owner = user, repo = repo,
+                     created = paste0(">=", since), per_page = 100, page = page, token = token)
+      if (!length(runs$workflow_runs)) break
+      rows$actions[[paste(repo, page)]] <-
+        data.frame(id = sprintf("%.0f", num(runs$workflow_runs, "id")), repo = repo,
+                   workflow = chr(runs$workflow_runs, "name"),
+                   event = chr(runs$workflow_runs, "event"),
+                   conclusion = chr(runs$workflow_runs, "conclusion"),
+                   created = chr(runs$workflow_runs, "created_at"))
+      if (page * 100 >= runs$total_count) break
+      page <- page + 1
+    }
+  }
+  if (own && length(repo_names) && traffic_read == 0) {
+    warning("The token could not read the traffic of any repository: a fine-grained token needs ",
+            "the permission Administration: Read-only, a classic one the repo scope.",
+            call. = FALSE)
+  }
+
+  new <- list(
+    repos = data.frame(date = rep(format(today), length(repos)), repo = repo_names,
+                       private = lgl(repos, "private"), fork = lgl(repos, "fork"),
+                       archived = lgl(repos, "archived"), stars = num(repos, "stargazers_count"),
+                       forks = num(repos, "forks_count"),
+                       open_issues = num(repos, "open_issues_count"),
+                       size_mb = round(num(repos, "size") / 1024, 1),
+                       language = chr(repos, "language"),
+                       last_push = substr(chr(repos, "pushed_at"), 1, 10)),
+    views = bind(rows$views), clones = bind(rows$clones), releases = bind(rows$releases),
+    actions = bind(rows$actions)
+  )
+  stats <- list()
+  for (name in names(history_tables)) {
+    old <- if (is.null(dir)) empty_table(name) else read_table(dir, name)
+    stats[[name]] <- if (is.null(new[[name]])) old else merge_history(old, new[[name]], name)
+  }
+  if (!is.null(dir)) {
+    dir.create(dir, showWarnings = FALSE, recursive = TRUE)
+    for (name in names(stats)) write_table(stats[[name]], dir, name)
+    utils::write.csv(data.frame(user = user, updated = format(today)), file.path(dir, "meta.csv"),
+                     row.names = FALSE)
+  }
+  invisible(new_stats(stats, user, today))
+}
+
+#' Read the collected statistics
+#'
+#' Reads the history that [collect_stats()] keeps in a folder.
+#'
+#' @param dir Folder of the history.
+#' @return An `rghcard_stats` object: a list of five data frames (`repos`, `views`, `clones`,
+#'   `releases`, `actions`; [collect_stats()] describes them), with the user and the day of the
+#'   last collection as the attributes `user` and `updated`.
+#' @export
+#' @examples
+#' stats <- read_stats(system.file("extdata", "example", package = "rghcard"))
+#' stats
+#' head(stats$views)
+read_stats <- function(dir = "rghcard-data") {
+  if (!dir.exists(dir)) {
+    stop("There are no statistics in ", dir, ": collect them with collect_stats().", call. = FALSE)
+  }
+  stats <- lapply(names(history_tables), function(name) read_table(dir, name))
+  names(stats) <- names(history_tables)
+  meta_file <- file.path(dir, "meta.csv")
+  meta <- if (file.exists(meta_file)) utils::read.csv(meta_file, colClasses = "character") else NULL
+  user <- if (length(meta$user)) meta$user[1] else NA_character_
+  updated <- if (length(meta$updated)) as.Date(meta$updated[1]) else NA
+  if (is.na(updated) && nrow(stats$repos)) updated <- max(as.Date(stats$repos$date))
+  new_stats(stats, user, updated)
+}
+
+#' Example statistics
+#'
+#' Statistics of a made-up user, `example-user`, with 30 days of traffic: to try [stats_card()]
+#' without a token.
+#'
+#' @return An `rghcard_stats` object, like [read_stats()] returns.
+#' @export
+#' @examples
+#' example_stats()
+example_stats <- function() {
+  read_stats(system.file("extdata", "example", package = "rghcard", mustWork = TRUE))
+}
+
+#' @export
+print.rghcard_stats <- function(x, ...) {
+  repos <- x$repos[x$repos$date == suppressWarnings(max(x$repos$date)), ]
+  cat("GitHub statistics of ", attr(x, "user"), ", collected until ", format(attr(x, "updated")),
+      "\n", sep = "")
+  cat(nrow(repos), " repositories, ", sum(repos$stars), " stars", sep = "")
+  if (nrow(x$views)) {
+    cat(", traffic from ", min(x$views$date), " to ", max(x$views$date), sep = "")
+  }
+  cat("\nTables:", paste0(names(x), " (", vapply(x, nrow, 0), " rows)", collapse = ", "), "\n")
+  invisible(x)
+}
+
+new_stats <- function(stats, user, updated) {
+  structure(stats, class = c("rghcard_stats", "list"), user = user, updated = updated)
+}
+
+traffic_days <- function(days, repo) {
+  if (!length(days)) return(NULL)
+  data.frame(repo = repo, date = substr(chr(days, "timestamp"), 1, 10), count = num(days, "count"),
+             uniques = num(days, "uniques"))
+}

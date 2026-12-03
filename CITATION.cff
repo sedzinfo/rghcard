@@ -1,0 +1,19 @@
+# How to cite this package. GitHub shows it as "Cite this repository"; Zenodo uses it for the DOI of each release.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "rghcard: GitHub Statistics Cards for Your Profile"
+abstract: "Collects statistics about the GitHub repositories of a user, page views and clones included, keeps their history in CSV files beyond the 14 days of traffic that GitHub keeps, and draws them as a card for a GitHub profile, in the colours of GitHub's dark or light mode. A GitHub Actions workflow refreshes the card every week."
+authors:
+  - family-names: "Zacharatos"
+    given-names: "Dimitrios"
+    orcid: "https://orcid.org/0000-0003-1789-8294"
+license: GPL-3.0-only
+repository-code: "https://github.com/sedzinfo/rghcard"
+url: "https://sedzinfo.github.io/rghcard/"
+keywords:
+  - "github"
+  - "github-actions"
+  - "data-visualization"
+  - "r-package"
+  - "statistics"

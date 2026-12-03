@@ -1,0 +1,66 @@
+name: Build package tarball
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:                                        # only when the package itself changes
+      - "R/**"
+      - "inst/**"
+      - "man/**"
+      - "DESCRIPTION"
+      - "NAMESPACE"
+      - ".Rbuildignore"
+      - ".github/workflows/build-tarball.yml"
+  workflow_dispatch:                              # also allows a manual run from the Actions tab
+
+permissions:
+  contents: write                                 # needed to publish the release
+
+concurrency:
+  group: build-tarball
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: r-lib/actions/setup-r@v2
+
+      - name: Build tarball
+        run: |
+          rm -f rghcard_*.tar.gz                  # drop the old build (also an old version number)
+          R CMD build . --resave-data --no-build-vignettes --no-manual
+
+      - uses: r-lib/actions/setup-tinytex@v2
+
+      - name: Install LaTeX packages for the R manual
+        run: |
+          tlmgr update --self                     # tlmgr must match the TeX Live repository, or it refuses to install
+          tlmgr install inconsolata upquote makeindex
+
+      - name: Build PDF manual
+        run: R CMD Rd2pdf . --force --no-preview --output=rghcard.pdf
+
+      # the tarball and the manual are not committed: they replace the files of the release
+      # "latest", whose tag moves to the commit they were built from. The release is kept, not
+      # deleted and created again: Zenodo archives every newly published release, so a new one on
+      # each push would mint a DOI each time. Versioned releases (v0.1.0) are the ones for Zenodo.
+      - name: Publish tarball and manual to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=(rghcard_*.tar.gz rghcard.pdf)
+          if gh release view latest > /dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/latest" -f sha="$GITHUB_SHA" -F force=true > /dev/null
+            gh release upload latest "${files[@]}" --clobber
+            # drop files of earlier builds, such as a tarball with an older version number
+            gh release view latest --json assets -q '.assets[].name' | while read -r asset; do
+              [[ " ${files[*]} " == *" $asset "* ]] || gh release delete-asset latest "$asset" --yes
+            done
+          else                                  # first build, or the release was deleted
+            gh release create latest "${files[@]}" \
+              --target "$GITHUB_SHA" --title "Latest build" \
+              --notes "Built automatically from main: the source tarball and the PDF manual."
+          fi
