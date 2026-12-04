@@ -7,19 +7,19 @@
 gh_get(endpoint, ..., token = NULL)
 }
 \arguments{
-\item{endpoint}{The endpoint, such as `"/user"` or `"POST /graphql"`. Its placeholders take
-the values of the same names in `...`.}
+\item{endpoint}{The endpoint, such as \code{"/user"} or \code{"POST /graphql"}. Its placeholders take
+the values of the same names in \code{...}.}
 
 \item{...}{The values of the placeholders and the parameters of the request, passed to
-[gh::gh()].}
+\code{\link[gh:gh]{gh::gh()}}.}
 
-\item{token}{GitHub token, or `NULL` for the one that gh finds.}
+\item{token}{GitHub token, or \code{NULL} for the one that gh finds.}
 }
 \value{
-The answer of GitHub, or `NULL` when GitHub answers with an error.
+The answer of GitHub, or \code{NULL} when GitHub answers with an error.
 }
 \description{
-Calls [gh_api()] and returns `NULL` instead of an error, for the requests that may
+Calls \code{\link[=gh_api]{gh_api()}} and returns \code{NULL} instead of an error, for the requests that may
 fail without stopping the collection: a repository whose traffic the token cannot read, or a
 file that does not exist.
 }

@@ -11,16 +11,16 @@ tip_text(label, value, unit, fmt = NULL)
 
 \item{value}{Its value.}
 
-\item{unit}{The unit, for one and for several, such as `c("page view", "page views")`.}
+\item{unit}{The unit, for one and for several, such as \code{c("page view", "page views")}.}
 
-\item{fmt}{A function that writes the value, such as [fmt_bytes()], or `NULL` for a count.}
+\item{fmt}{A function that writes the value, such as \code{\link[=fmt_bytes]{fmt_bytes()}}, or \code{NULL} for a count.}
 }
 \value{
 A character string.
 }
 \description{
 The label, and the value with its unit, such as "3 Dec 2026: 45 page views", or,
-for values that are no plain counts, the value as `fmt` writes it, such as "rwf: 1.2 MB of
+for values that are no plain counts, the value as \code{fmt} writes it, such as "rwf: 1.2 MB of
 code".
 }
 \examples{

@@ -14,7 +14,7 @@ A character vector.
 }
 \description{
 Minutes under an hour, such as 45 min, and hours from there, such as 1.5 h and
-312 h, with one decimal under 100 hours. `NA` is a dash.
+312 h, with one decimal under 100 hours. \code{NA} is a dash.
 }
 \examples{
 rghcard:::fmt_duration(c(0.4, 45, 90, 18720, NA))

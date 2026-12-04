@@ -7,17 +7,17 @@
 card_spec(kind, d)
 }
 \arguments{
-\item{kind}{The card: `"stats"`, `"contributions"`, `"activity"`, `"visitors"`, `"actions"` or
-`"code"`.}
+\item{kind}{The card: \code{"stats"}, \code{"contributions"}, \code{"activity"}, \code{"visitors"}, \code{"actions"} or
+\code{"code"}.}
 
-\item{d}{The numbers of the card, from [card_data()].}
+\item{d}{The numbers of the card, from \code{\link[=card_data]{card_data()}}.}
 }
 \value{
-A list: `heading`, `panels`, `tiles` (from the tiles function of the card, such as
-  [card_tiles()]), `range` (the days, as text) and `note` (`NULL` for none).
+A list: \code{heading}, \code{panels}, \code{tiles} (from the tiles function of the card, such as
+\code{\link[=card_tiles]{card_tiles()}}), \code{range} (the days, as text) and \code{note} (\code{NULL} for none).
 }
 \description{
-The heading of each card, its charts when `panels` does not choose them, its key
+The heading of each card, its charts when \code{panels} does not choose them, its key
 figures, the days its numbers cover, and the note under its charts.
 }
 \examples{

@@ -7,13 +7,13 @@
 bind(x)
 }
 \arguments{
-\item{x}{A list of data frames and `NULL`s.}
+\item{x}{A list of data frames and \code{NULL}s.}
 }
 \value{
-The data frames bound by rows, or `NULL` when there are none.
+The data frames bound by rows, or \code{NULL} when there are none.
 }
 \description{
-Binds the data frames of a list by rows. The `NULL`s of the list, such as a
+Binds the data frames of a list by rows. The \code{NULL}s of the list, such as a
 repository without releases, are left out.
 }
 \examples{

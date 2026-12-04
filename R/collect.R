@@ -23,8 +23,9 @@
 #'   GitHub counts them), with the unique visitors and cloners of the day.
 #' * `traffic`: the page views and clones of each repository in the 14 days that GitHub keeps,
 #'   with its unique visitors and cloners in them, on each day it is collected.
-#' * `referrers` and `pages`: the ten sites that sent each repository the most visitors, and its
-#'   ten most viewed pages, in those 14 days, on each day it is collected.
+#' * `referrers` and `pages`: the ten top referring sites of each repository and its ten most
+#'   viewed pages, with their page views and unique visitors, in those 14 days, on each day it is
+#'   collected.
 #' * `releases`: downloads of each file of each release, on each day it is collected.
 #' * `actions`: GitHub Actions runs, one row per run, with when it started and finished.
 #' * `languages`: the bytes of code of each repository in each language, as GitHub counts them.
@@ -53,8 +54,8 @@
 #'   numbers.
 #' @param include_forks Include forks, and the commits in them? `FALSE` by default.
 #' @param actions_days Read the GitHub Actions runs of the last `actions_days` days.
-#' @param contributions_token GitHub token for the contributions and the commits, by default
-#'   `token`. A token of someone else than the user, such as the `GITHUB_TOKEN` of a GitHub
+#' @param contributions_token GitHub token for the contributions, the commits and their types, by
+#'   default `token`. A token of someone else than the user, such as the `GITHUB_TOKEN` of a GitHub
 #'   Actions workflow, reads them as the profile shows them to others: the private contributions
 #'   as bare numbers, when the profile shows them. Private repositories, with
 #'   `include_private`, need a token of the user that can read them.
@@ -251,14 +252,16 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
 #' @title What to do when GitHub refuses the token
 #' @description The message with which [collect_stats()] stops when GitHub answers 401 to a token
 #' given to it: the token has expired, or it was revoked or mistyped. It says where to make a new
-#' one and where to put it.
+#' one, of either kind, and where to put it.
 #' @noRd
 refused_token <- paste(
   "GitHub refused the token (401 Bad credentials): it has expired, or it was revoked or",
-  "mistyped. Make a new one at https://github.com/settings/personal-access-tokens and put it where",
-  "the old one was: for the rghcard workflow of your profile, the secret RGHCARD_TOKEN of the",
-  "profile repository (Settings > Secrets and variables > Actions); on your computer, the",
-  "GITHUB_PAT environment variable or the git credential store."
+  "mistyped. Make a new one of the same kind, a fine-grained one at",
+  "https://github.com/settings/personal-access-tokens or a classic one at",
+  "https://github.com/settings/tokens, and put it where the old one was: for the rghcard workflow",
+  "of your profile, the secret RGHCARD_TOKEN of the profile repository (Settings > Secrets and",
+  "variables > Actions); on your computer, the GITHUB_PAT environment variable or the git",
+  "credential store, with gitcreds::gitcreds_set()."
 )
 ##########################################################################################
 # COLLECT CONTRIBUTIONS
@@ -355,6 +358,8 @@ collect_contributions <- function(user, token, include_private, include_forks, t
 #' @return An `rghcard_stats` object: a list of the data frames of the history, which
 #'   [collect_stats()] describes, with the user, the day of the last collection and the day the
 #'   user joined GitHub as the attributes `user`, `updated` and `joined`.
+#' @seealso [collect_stats()] collects the statistics and describes each table, and
+#'   [stats_card()] and the other card functions draw them.
 #' @export
 #' @examples
 #' stats <- read_stats(system.file("extdata", "example", package = "rghcard"))
@@ -396,6 +401,7 @@ read_meta <- function(dir) {
 #' March 2019: to try the cards without a token, from [contributions_card()] and [stats_card()] to
 #' [activity_card()], [visitors_card()], [actions_card()] and [code_card()].
 #' @return An `rghcard_stats` object, like [read_stats()] returns.
+#' @seealso [collect_stats()] collects your own statistics, and [read_stats()] reads them again.
 #' @export
 #' @examples
 #' example_stats()
@@ -412,6 +418,7 @@ example_stats <- function() {
 #' @param x Statistics, from [collect_stats()], [read_stats()] or [example_stats()].
 #' @param ... Not used.
 #' @return `x`, invisibly.
+#' @seealso [collect_stats()] describes each table of the statistics.
 #' @export
 #' @examples
 #' print(example_stats())

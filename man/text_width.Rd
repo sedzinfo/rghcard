@@ -12,7 +12,7 @@ text_width(x, size)
 \item{size}{The font size, in pixels.}
 }
 \value{
-The width in pixels, one per element of `x`.
+The width in pixels, one per element of \code{x}.
 }
 \description{
 A generous estimate of the width of a text, 0.6 of the font size per character, so

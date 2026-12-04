@@ -7,15 +7,15 @@
 columns_svg(data, x, w, col, unit, by = "day")
 }
 \arguments{
-\item{data}{A data frame of `date` and `value`, or of `label` and `value` for named columns.}
+\item{data}{A data frame of \code{date} and \code{value}, or of \code{label} and \code{value} for named columns.}
 
 \item{x, w}{Where the chart starts, and its width, in pixels.}
 
-\item{col}{The colours of the card, from [card_colors()].}
+\item{col}{The colours of the card, from \code{\link[=card_colors]{card_colors()}}.}
 
 \item{unit}{The unit of the values, for one and for several, for the tooltips.}
 
-\item{by}{`"day"`, `"month"` or `"label"`: what each column is.}
+\item{by}{\code{"day"}, \code{"month"} or \code{"label"}: what each column is.}
 }
 \value{
 SVG code, a character string.

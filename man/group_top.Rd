@@ -13,15 +13,15 @@ group_top(group, value, n = 5, other = FALSE)
 
 \item{n}{The number of groups to keep.}
 
-\item{other}{Keep the rest as `"Other"`? One group more than `n` is kept as it is.}
+\item{other}{Keep the rest as \code{"Other"}? One group more than \code{n} is kept as it is.}
 }
 \value{
-A data frame of `label` and `value`.
+A data frame of \code{label} and \code{value}.
 }
 \description{
-Totals `value` per group and keeps the `n` largest, largest first, and of equal ones
-the first by name. Groups that are `NA`, or whose total is 0 or less, are left out. With
-`other`, the rest are kept too, as one group, `"Other"`, last: a ring shows the whole.
+Totals \code{value} per group and keeps the \code{n} largest, largest first, and of equal ones
+the first by name. Groups that are \code{NA}, or whose total is 0 or less, are left out. With
+\code{other}, the rest are kept too, as one group, \code{"Other"}, last: a ring shows the whole.
 }
 \examples{
 rghcard:::group_top(c("R", "Python", "R", NA, "Shell"), c(1, 1, 1, 1, 1), n = 2)

@@ -7,10 +7,10 @@
 weekday_data(d)
 }
 \arguments{
-\item{d}{The numbers of the card, from [card_data()].}
+\item{d}{The numbers of the card, from \code{\link[=card_data]{card_data()}}.}
 }
 \value{
-A data frame of `label`, the day as Mon to Sun, and `value`.
+A data frame of \code{label}, the day as Mon to Sun, and \code{value}.
 }
 \description{
 Adds up the contributions of each day of the week, Monday first, in the 12 full

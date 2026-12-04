@@ -11,7 +11,7 @@ Draws cards for your GitHub profile, as SVG files that stay sharp on any screen:
 - **Activity**: your pull requests, issues, reviews and new repositories, your followers, your contributions by type and by day of the week, and the repositories you commit to most.
 - **Visitors**: the unique visitors and cloners of your repositories in the last 14 days, the sites that sent them and the pages they viewed.
 - **GitHub Actions**: your runs of the last 30 days, how many succeeded and failed, how long they took and your busiest workflows.
-- **Code**: the size of your code in each language, your stars month by month, and your forks and watchers.
+- **Code**: the size of your code in each language, your largest repositories, your stars month by month, and your forks and watchers.
 
 rghcard is also a GitHub Action: a workflow in your profile repository refreshes the cards every week and keeps the history of your page views and clones, which GitHub itself keeps for 14 days only. The cards come in the colours of GitHub's dark and light modes, and your profile shows each reader those of their mode.
 
@@ -118,8 +118,8 @@ The inputs of the action, under `with:`, change the cards:
 | `cards` | `contributions stats activity visitors actions code` | The cards to draw. |
 | `themes` | `dark light` | The themes of the cards: `dark`, `light` or both. |
 | `format` | `svg` | The format of the cards: `svg`, `png` or both. An SVG card is sharp on any screen and a tenth of the size of a PNG one, which counts in a repository that keeps every version of its cards. |
-| `days` | `30` | The days of the statistics card and the GitHub Actions card, whose page views, clones and runs are those of the last 30 days. The visitors card covers the 14 days for which GitHub gives the referring sites. |
-| `stats-panels` | | The charts of the statistics card, one to three, such as `views clones top_starred`. Any card can show the charts of the others: [The statistics card](https://sedzinfo.github.io/rghcard/articles/stats-card.html#the-charts), [The contributions card](https://sedzinfo.github.io/rghcard/articles/contributions-card.html#the-charts) and [More cards](https://sedzinfo.github.io/rghcard/articles/more-cards.html) list them all. Empty for the default charts. |
+| `days` | `30` | How many days the statistics card and the GitHub Actions card cover, up to the day before the run: their page views, clones and runs. The visitors card always covers 14 days, those for which GitHub gives the referring sites. |
+| `stats-panels` | | The charts of the statistics card, one to three, such as `views clones top_starred`. Any card can show the charts of the others: [Draw the cards in R](https://sedzinfo.github.io/rghcard/articles/cards-in-r.html#choose-the-charts) lists all 23, and [The statistics card](https://sedzinfo.github.io/rghcard/articles/stats-card.html#the-charts), [The contributions card](https://sedzinfo.github.io/rghcard/articles/contributions-card.html#the-charts) and [More cards](https://sedzinfo.github.io/rghcard/articles/more-cards.html) explain them. Empty for the default charts. |
 | `contributions-panels`, `activity-panels`, `visitors-panels`, `actions-panels`, `code-panels` | | The charts of the other cards, chosen in the same way. Empty for the default charts. |
 | `include-private` | `false` | Include private repositories, and the commits in them? In a public repository, their names and numbers then become public. |
 | `include-forks` | `false` | Include forks, and the commits in them? |
@@ -148,13 +148,13 @@ Before version 0.4.0, the cards were PNG files. A profile that still shows `rghc
 
 In a public profile repository, the cards and `rghcard-data/` are public:
 
-- the page views, clones and unique visitors of each repository per day, and its ten top referring sites and ten most viewed pages, with their counts;
+- the page views, unique visitors, clones and unique cloners of each repository per day, and its ten top referring sites and ten most viewed pages, with their counts;
 - the downloads of each release file, and your GitHub Actions runs, with their times;
 - the bytes of code of each repository in each language, and the time of each star;
 - how many followers you have, and how many users you follow;
 - your contributions per day and by type, which your profile shows anyway, and your commits per repository and year.
 
-Who visits, clones or stars your repositories is never collected: GitHub gives no names for the traffic, and rghcard keeps none of the stars. Private repositories and forks are left out, and so are the commits in them, unless `include-private` or `include-forks` brings them in.
+Who visits, clones or stars your repositories is never collected: GitHub gives no names for the traffic, and rghcard keeps only the time of each star. Private repositories and forks are left out, and so are the commits in them, unless `include-private` or `include-forks` brings them in.
 
 ## Installation
 
@@ -162,7 +162,7 @@ Only for using rghcard in R: to draw cards on your computer, or to set up the wo
 
 ### 1. Install R
 
-Download R from [CRAN](https://cran.r-project.org/), for Windows, macOS or Linux, and run the installer.
+Download R 4.1 or newer from [CRAN](https://cran.r-project.org/), for Windows, macOS or Linux, and run the installer.
 
 ### 2. Install RStudio or Positron
 
@@ -222,6 +222,8 @@ library(rghcard)
 
 # try it with made-up statistics, without a token
 stats_card(example_stats(), "card.svg")
+view_card("card.svg")                                     # in the Viewer pane
+view_card("card.svg", "plots")                            # in the Plots pane
 
 # your own statistics: the traffic needs a token of yours, which the gh package finds in the
 # GITHUB_PAT environment variable or the git credential store
@@ -247,7 +249,7 @@ contributions_card(octocat, "octocat.svg")
 use_rghcard_action("path/to/your/profile/repository")
 ```
 
-The [Get started](https://sedzinfo.github.io/rghcard/articles/rghcard.html) article shows the cards and how to put them on your profile. [The contributions card](https://sedzinfo.github.io/rghcard/articles/contributions-card.html), [The statistics card](https://sedzinfo.github.io/rghcard/articles/stats-card.html) and [More cards](https://sedzinfo.github.io/rghcard/articles/more-cards.html) explain each number and chart, and the [help pages](https://sedzinfo.github.io/rghcard/reference/) every option.
+The [Get started](https://sedzinfo.github.io/rghcard/articles/rghcard.html) article shows the cards and how to put them on your profile, and [Draw the cards in R](https://sedzinfo.github.io/rghcard/articles/cards-in-r.html) goes through doing it in R, step by step: the token, the charts, the history and charts of your own from it. [The contributions card](https://sedzinfo.github.io/rghcard/articles/contributions-card.html), [The statistics card](https://sedzinfo.github.io/rghcard/articles/stats-card.html) and [More cards](https://sedzinfo.github.io/rghcard/articles/more-cards.html) explain each number and chart, and the [help pages](https://sedzinfo.github.io/rghcard/reference/) every option.
 
 ---
 

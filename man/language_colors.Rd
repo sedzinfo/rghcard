@@ -9,16 +9,16 @@ language_colors(languages, col)
 \arguments{
 \item{languages}{The names of the languages, as GitHub gives them.}
 
-\item{col}{The colours of the card, from [card_colors()].}
+\item{col}{The colours of the card, from \code{\link[=card_colors]{card_colors()}}.}
 }
 \value{
-A colour for each language, as `"#RRGGBB"`.
+A colour for each language, as \code{"#RRGGBB"}.
 }
 \description{
 GitHub's colour of each language: the one that GitHub Linguist gives it and that
 GitHub shows in the language bar of a repository, so that a language has the same colour in
-every ring and on every card. `"Other"`, and a language without a colour, are grey.
-[visible_color()] makes a colour that would fade into the surface of the card stand out.
+every ring and on every card. \code{"Other"}, and a language without a colour, are grey.
+\code{\link[=visible_color]{visible_color()}} makes a colour that would fade into the surface of the card stand out.
 }
 \examples{
 rghcard:::language_colors(c("R", "Python", "PowerShell", "Other"), rghcard:::card_colors("dark"))

@@ -196,8 +196,9 @@ documentation, vendored and generated files. The charts are:
 ## Charts of other cards
 
 Any card can show the charts of any other: `panels` chooses one to three of all of them. The
-statistics card lists [its charts](stats-card.html#the-charts), and the contributions card
-[its own](contributions-card.html#the-charts):
+statistics card lists [its charts](stats-card.html#the-charts), the contributions card
+[its own](contributions-card.html#the-charts), and [Draw the cards in
+R](cards-in-r.html#choose-the-charts) all 23 in one table:
 
 ```{r mixed, eval = FALSE}
 activity_card(stats, "rghcard-activity.svg",
@@ -212,7 +213,8 @@ The key figures stay those of the card. `theme`, `title` and `width` work as for
 card, which [explains them](stats-card.html#theme-title-and-size):
 
 ```{r light, eval = FALSE}
-code_card(stats, "rghcard-code-light.svg", theme = "light", title = "My code")
+code_card(stats, "rghcard-code-light.svg", theme = "light",
+          title = "My code")
 ```
 
 ```{r light-show, echo = FALSE}

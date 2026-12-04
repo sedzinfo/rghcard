@@ -4,7 +4,7 @@
 # version on GitHub's machine, so it needs no R of yours.
 # The README of https://github.com/sedzinfo/rghcard shows the workflow and explains the inputs.
 name: rghcard
-description: Cards of your GitHub contributions, streaks, stars, page views and clones for your profile README
+description: Cards of your GitHub contributions, stars, page views, visitors, Actions runs and code for your profile README
 branding:
   icon: bar-chart-2
   color: green
@@ -35,8 +35,8 @@ inputs:
     default: svg
   days:
     description: >-
-      The days of the statistics card and the GitHub Actions card, whose page views, clones and
-      runs are those of the last days.
+      How many days the statistics card and the GitHub Actions card cover, up to the day before
+      the run: their page views, clones and runs. The visitors card always covers 14 days.
     required: false
     default: "30"
   stats-panels:

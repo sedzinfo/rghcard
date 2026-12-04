@@ -7,17 +7,17 @@
 card_colors(theme)
 }
 \arguments{
-\item{theme}{`"dark"` or `"light"`.}
+\item{theme}{\code{"dark"} or \code{"light"}.}
 }
 \value{
-A list of colours: `surface`, `border`, `grid`, `axis`, `text`, `muted`, `series` and
-  `categorical`, five colours in a fixed order.
+A list of colours: \code{surface}, \code{border}, \code{grid}, \code{axis}, \code{text}, \code{muted}, \code{series} and
+\code{categorical}, five colours in a fixed order.
 }
 \description{
 GitHub's surfaces, borders and inks, in its dark or light mode. The columns and bars
 take slot 1, the blue, of a palette checked for contrast and colour vision deficiency against
-each surface; the types of contributions take its first five slots, from [type_colors()]; the
-rings of languages take the colours of the languages, from [language_colors()].
+each surface; the types of contributions take its first five slots, from \code{\link[=type_colors]{type_colors()}}; the
+rings of languages take the colours of the languages, from \code{\link[=language_colors]{language_colors()}}.
 }
 \examples{
 rghcard:::card_colors("dark")

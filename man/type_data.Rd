@@ -7,14 +7,14 @@
 type_data(types)
 }
 \arguments{
-\item{types}{The contributions by type: the `contribution_types` table of the history.}
+\item{types}{The contributions by type: the \code{contribution_types} table of the history.}
 }
 \value{
-A data frame of `label` and `value`.
+A data frame of \code{label} and \code{value}.
 }
 \description{
 Adds up the contributions of each type over the years, in the fixed order of their
-colours, from [type_colors()]; the types without any are left out.
+colours, from \code{\link[=type_colors]{type_colors()}}; the types without any are left out.
 }
 \examples{
 rghcard:::type_data(example_stats()$contribution_types)

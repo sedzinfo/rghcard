@@ -21,9 +21,9 @@ lgl(x, name)
 A vector with one element per record.
 }
 \description{
-GitHub answers with a list of records, each a list of fields. `chr()`, `num()` and
-`lgl()` take one field from each record, as text, as numbers or as `TRUE` and `FALSE`. A field
-that a record lacks, or that is `null`, is `NA` in `chr()` and `num()`, and `FALSE` in `lgl()`.
+GitHub answers with a list of records, each a list of fields. \code{chr()}, \code{num()} and
+\code{lgl()} take one field from each record, as text, as numbers or as \code{TRUE} and \code{FALSE}. A field
+that a record lacks, or that is \code{null}, is \code{NA} in \code{chr()} and \code{num()}, and \code{FALSE} in \code{lgl()}.
 }
 \examples{
 repos <- list(list(name = "rwf", stargazers_count = 12, fork = FALSE),

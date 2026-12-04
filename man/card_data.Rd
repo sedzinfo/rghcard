@@ -7,23 +7,23 @@
 card_data(stats, days)
 }
 \arguments{
-\item{stats}{Statistics, an `rghcard_stats` object.}
+\item{stats}{Statistics, an \code{rghcard_stats} object.}
 
 \item{days}{The days of the traffic and the runs.}
 }
 \value{
-A list: `user`, `latest` (the repositories of the last collection), `views`, `clones`
-  and `actions` (their rows in the days of the card; the runs with the `minutes` they took),
-  `has_actions`, `releases`, `traffic` (whether there is any), `totals`, `referrers` and
-  `pages` (the 14 days of GitHub's traffic at the last collection that read it), `languages`,
-  `stars`, `profile` (the followers at the last collection), `types` (the contributions by
-  type), `start`, `end` and `ndays` (the days of the card), `updated` (the day of the
-  collection), and the elements that [contribution_data()] returns.
+A list: \code{user}, \code{latest} (the repositories of the last collection), \code{views}, \code{clones}
+and \code{actions} (their rows in the days of the card; the runs with the \code{minutes} they took),
+\code{has_actions}, \code{releases}, \code{traffic} (whether there is any), \code{totals}, \code{referrers} and
+\code{pages} (the 14 days of GitHub's traffic at the last collection that read it), \code{languages},
+\code{stars}, \code{profile} (the followers at the last collection), \code{types} (the contributions by
+type), \code{start}, \code{end} and \code{ndays} (the days of the card), \code{updated} (the day of the
+collection), and the elements that \code{\link[=contribution_data]{contribution_data()}} returns.
 }
 \description{
 Picks the numbers that the cards show from the statistics: the repositories of
-the last collection, the traffic and the runs of the last `days` days up to the last full day
-collected, the downloads of the last collection, and, from [contribution_data()], the
+the last collection, the traffic and the runs of the last \code{days} days up to the last full day
+collected, the downloads of the last collection, and, from \code{\link[=contribution_data]{contribution_data()}}, the
 contributions.
 }
 \examples{

@@ -13,7 +13,7 @@ esc(x)
 The text, escaped.
 }
 \description{
-Escapes the characters that SVG code reserves, `&`, `<`, `>` and `"`, so that a
+Escapes the characters that SVG code reserves, \code{&}, \code{<}, \code{>} and \verb{"}, so that a
 text, such as the name of a repository, shows as it is.
 }
 \examples{

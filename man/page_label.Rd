@@ -16,7 +16,7 @@ A character vector.
 }
 \description{
 A page of a repository by its path on GitHub without the user name, such as
-`rwf/issues` for `/ann/rwf/issues`.
+\code{rwf/issues} for \verb{/ann/rwf/issues}.
 }
 \examples{
 rghcard:::page_label(c("/ann/rwf", "/ann/rwf/blob/main/README.md"), "ann")

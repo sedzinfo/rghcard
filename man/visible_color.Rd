@@ -7,18 +7,18 @@
 visible_color(hex, surface, ratio = 2)
 }
 \arguments{
-\item{hex}{The colour, as `"#RRGGBB"`.}
+\item{hex}{The colour, as \code{"#RRGGBB"}.}
 
 \item{surface}{The colour of the surface.}
 
 \item{ratio}{The contrast to reach.}
 }
 \value{
-The colour, as `"#RRGGBB"`: `hex` itself when it stands out enough already.
+The colour, as \code{"#RRGGBB"}: \code{hex} itself when it stands out enough already.
 }
 \description{
 Makes a colour lighter on a dark surface, or darker on a light one, until its
-contrast with the surface, as [contrast_ratio()] measures it, reaches `ratio`: by default 2:1,
+contrast with the surface, as \code{\link[=contrast_ratio]{contrast_ratio()}} measures it, reaches \code{ratio}: by default 2:1,
 enough to see a part of a ring whose name and share the legend gives in words. It steps the
 lightness of the colour in OKLab, a colour space whose lightness follows the eye, and keeps its
 hue.

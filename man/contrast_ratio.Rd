@@ -7,7 +7,7 @@
 contrast_ratio(a, b)
 }
 \arguments{
-\item{a, b}{The colours, as `"#RRGGBB"`.}
+\item{a, b}{The colours, as \code{"#RRGGBB"}.}
 }
 \value{
 The ratio, a number from 1 to 21.

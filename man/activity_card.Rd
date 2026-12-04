@@ -14,14 +14,14 @@ activity_card(
 )
 }
 \arguments{
-\item{stats}{The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
+\item{stats}{The statistics: what \code{\link[=collect_stats]{collect_stats()}} or \code{\link[=read_stats]{read_stats()}} return, or the folder of
 the history.}
 
-\item{file}{The card: a `.png` or an `.svg` file. `NULL` returns the SVG code instead.}
+\item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{`"dark"` or `"light"`: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
 
-\item{panels}{One to three charts: `"contribution_types"`, `"weekdays"` and `"top_committed"`,
+\item{panels}{One to three charts: \code{"contribution_types"}, \code{"weekdays"} and \code{"top_committed"},
 or those of the other cards. By default all three, in that order.}
 
 \item{title}{The title, by default the user name.}
@@ -30,10 +30,10 @@ or those of the other cards. By default all three, in that order.}
 high-resolution screens.}
 }
 \value{
-The file, invisibly, or the SVG code when `file` is `NULL`.
+The file, invisibly, or the SVG code when \code{file} is \code{NULL}.
 }
 \description{
-Draws how a GitHub user contributes, from what [collect_stats()] collects: their
+Draws how a GitHub user contributes, from what \code{\link[=collect_stats]{collect_stats()}} collects: their
 pull requests, issues, reviews and new repositories, the days of the week they work on, and
 the repositories they commit to most, as a card for a GitHub profile, a PNG or an SVG file, in
 a dark or a light mode.
@@ -42,23 +42,26 @@ a dark or a light mode.
 The key figures are the pull requests, issues, reviews and repositories that the user
 created since they joined GitHub, as their contribution graph counts them, and their
 followers. By default the charts are:
-
-* `"contribution_types"`: the contributions since the user joined GitHub by type, as a ring
-  with a legend: commits, pull requests, issues, reviews, new repositories, and the private
-  contributions that the profile shows as bare numbers. Each type has a colour of its own.
-* `"weekdays"`: the contributions of each day of the week in the 12 full months before the
-  collection, as columns.
-* `"top_committed"`: the five repositories with the most commits of the user since they joined
-  GitHub, their own or those of others, whose names then start with their owner.
+\itemize{
+\item \code{"contribution_types"}: the contributions since the user joined GitHub by type, as a ring
+with a legend: commits, pull requests, issues, reviews, new repositories, and the private
+contributions that the profile shows as bare numbers. Each type has a colour of its own.
+\item \code{"weekdays"}: the contributions of each day of the week in the 12 full months before the
+collection, as columns.
+\item \code{"top_committed"}: the five repositories with the most commits of the user since they joined
+GitHub, their own or those of others, whose names then start with their owner.
+}
 
 The days are UTC days, as GitHub counts them. The contributions of each type come from the
 same token as the contributions, so they are what the contributions card counts.
 }
 \examples{
-activity_card(example_stats(), tempfile(fileext = ".svg"))
+card <- activity_card(example_stats(), tempfile(fileext = ".svg"))
+view_card(card, "plots")
 activity_card(example_stats(), tempfile(fileext = ".png"), theme = "light")
 }
 \seealso{
-[contributions_card()] draws the contributions themselves, and [use_rghcard_action()]
-  refreshes the cards on your profile.
+\code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=contributions_card]{contributions_card()}}
+draws the contributions themselves, and \code{\link[=use_rghcard_action]{use_rghcard_action()}} refreshes the cards on your
+profile.
 }

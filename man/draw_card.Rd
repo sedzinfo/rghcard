@@ -7,23 +7,22 @@
 draw_card(kind, stats, file, theme, days, panels, title, width)
 }
 \arguments{
-\item{kind}{The card: `"stats"`, `"contributions"`, `"activity"`, `"visitors"`, `"actions"` or
-`"code"`.}
+\item{kind}{The card: \code{"stats"}, \code{"contributions"}, \code{"activity"}, \code{"visitors"}, \code{"actions"} or
+\code{"code"}.}
 
-\item{stats}{The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
+\item{stats}{The statistics: what \code{\link[=collect_stats]{collect_stats()}} or \code{\link[=read_stats]{read_stats()}} return, or the folder of
 the history.}
 
-\item{file}{The card: a `.png` or an `.svg` file. `NULL` returns the SVG code instead.}
+\item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{`"dark"` or `"light"`: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
 
-\item{days}{Count the traffic and runs of the last `days` days, up to the last full day
+\item{days}{Count the traffic and runs of the last \code{days} days, up to the last full day
 collected: the day before the collection, which GitHub was still counting.}
 
-\item{panels}{One to three charts: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
-`"top_cloned"`, `"top_starred"` and `"languages"`, or those of the other cards. By default
-`c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
-"languages")` without.}
+\item{panels}{One to three charts: \code{"views"}, \code{"clones"}, \code{"actions"}, \code{"top_viewed"},
+\code{"top_cloned"}, \code{"top_starred"} and \code{"languages"}, or those of the other cards. By default
+\code{c("views", "clones", "top_viewed")} with traffic, \code{c("actions", "top_starred", "languages")} without.}
 
 \item{title}{The title, by default the user name.}
 
@@ -31,11 +30,11 @@ collected: the day before the collection, which GitHub was still counting.}
 high-resolution screens.}
 }
 \value{
-The file, invisibly, or the SVG code when `file` is `NULL`.
+The file, invisibly, or the SVG code when \code{file} is \code{NULL}.
 }
 \description{
-The work of each card function, such as [stats_card()]: checks its arguments,
-draws the card with [card_svg()] and writes it to `file`, as a PNG through rsvg or as the SVG
+The work of each card function, such as \code{\link[=stats_card]{stats_card()}}: checks its arguments,
+draws the card with \code{\link[=card_svg]{card_svg()}} and writes it to \code{file}, as a PNG through rsvg or as the SVG
 code itself.
 }
 \examples{

@@ -15,19 +15,18 @@ actions_card(
 )
 }
 \arguments{
-\item{stats}{The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
+\item{stats}{The statistics: what \code{\link[=collect_stats]{collect_stats()}} or \code{\link[=read_stats]{read_stats()}} return, or the folder of
 the history.}
 
-\item{file}{The card: a `.png` or an `.svg` file. `NULL` returns the SVG code instead.}
+\item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{`"dark"` or `"light"`: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
 
-\item{days}{Count the runs of the last `days` days, up to the last full day collected: the day
+\item{days}{Count the runs of the last \code{days} days, up to the last full day collected: the day
 before the collection.}
 
-\item{panels}{One to three charts: `"actions"`, `"top_workflows"`, `"run_time"` and
-`"top_failed"`, or those of the other cards. By default `c("actions", "top_workflows",
-"run_time")`.}
+\item{panels}{One to three charts: \code{"actions"}, \code{"top_workflows"}, \code{"run_time"} and
+\code{"top_failed"}, or those of the other cards. By default \code{c("actions", "top_workflows", "run_time")}.}
 
 \item{title}{The title, by default the user name.}
 
@@ -35,12 +34,12 @@ before the collection.}
 high-resolution screens.}
 }
 \value{
-The file, invisibly, or the SVG code when `file` is `NULL`.
+The file, invisibly, or the SVG code when \code{file} is \code{NULL}.
 }
 \description{
 Draws the GitHub Actions runs of the repositories of a user, from what
-[collect_stats()] collects: how many ran, how many succeeded and failed, how long they took
-and which workflows ran most, in the last `days` days, as a card for a GitHub profile, a PNG
+\code{\link[=collect_stats]{collect_stats()}} collects: how many ran, how many succeeded and failed, how long they took
+and which workflows ran most, in the last \code{days} days, as a card for a GitHub profile, a PNG
 or an SVG file, in a dark or a light mode.
 }
 \details{
@@ -49,20 +48,23 @@ that failed, the time the runs took and the workflows that ran. A run takes the 
 start to its end, as a clock measures it: not the minutes that GitHub bills, which add up the
 jobs of a run that run side by side, and are free in public repositories. Runs collected
 before rghcard 0.4.0 have no times. By default the charts are:
+\itemize{
+\item \code{"actions"}: the runs of each day, as columns, as on \code{\link[=stats_card]{stats_card()}}.
+\item \code{"top_workflows"}: the five workflows with the most runs, those of the same name in several
+repositories together.
+\item \code{"run_time"}: the five repositories whose runs took the longest.
+}
 
-* `"actions"`: the runs of each day, as columns, as on [stats_card()].
-* `"top_workflows"`: the five workflows with the most runs, those of the same name in several
-  repositories together.
-* `"run_time"`: the five repositories whose runs took the longest.
-
-`"top_failed"`, the five workflows with the most failed runs, can take the place of one.
+\code{"top_failed"}, the five workflows with the most failed runs, can take the place of one.
 }
 \examples{
-actions_card(example_stats(), tempfile(fileext = ".svg"))
+card <- actions_card(example_stats(), tempfile(fileext = ".svg"))
+view_card(card, "plots")
 actions_card(example_stats(), tempfile(fileext = ".png"), theme = "light", days = 14,
              panels = c("actions", "top_failed", "run_time"))
 }
 \seealso{
-[stats_card()] counts the runs among the other statistics, and
-  [use_rghcard_action()] refreshes the cards on your profile.
+\code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=stats_card]{stats_card()}} counts the
+runs among the other statistics, and \code{\link[=use_rghcard_action]{use_rghcard_action()}} refreshes the cards on your
+profile.
 }

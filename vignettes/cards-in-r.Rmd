@@ -1,0 +1,386 @@
+---
+title: "Draw the cards in R"
+description: "Draw the cards on your own computer with R: try them on made-up statistics, collect your own with a token, choose their charts, see and save them, keep their history, and make charts of your own from it."
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Draw the cards in R}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%")
+# a card in the page, as an SVG that scales with it: what the card functions write to a file
+show_card <- function(card, ...) knitr::raw_html(card(..., file = NULL))
+```
+
+```{css, echo = FALSE}
+svg[role="img"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em 0;
+}
+```
+
+The rghcard action draws the cards on GitHub's machines, with no R on your computer: [Get
+started](rghcard.html) sets it up. rghcard draws the same cards in R, on your computer, one
+function at a time, and you choose what goes into them and where they go. This article goes
+through it step by step, from installing rghcard to the cards on your profile. Its code runs as
+it is: copy it into the console of RStudio, Positron or R.
+
+## Install rghcard
+
+```{r install, eval = FALSE}
+install.packages("rghcard", repos = c(
+  "https://sedzinfo.r-universe.dev",
+  "https://cloud.r-project.org"
+))
+```
+
+This also installs the packages that rghcard needs: gh, which reads from GitHub, and rsvg, which
+turns a card into a PNG. The [README](https://github.com/sedzinfo/rghcard#installation) has the
+other ways to install it, and how to install R.
+
+## Try it with made-up statistics
+
+```{r example}
+library(rghcard)
+stats <- example_stats()
+stats
+```
+
+`example_stats()` returns the statistics of a made-up user, `example-user`, so that you can try
+every card without a token. The first line says whose they are and when they were collected; the
+last lists the tables of their history, which [Charts of your own](#charts-of-your-own) uses.
+`stats_card()` draws their statistics card into a file:
+
+```{r draw, eval = FALSE}
+stats_card(stats, "rghcard-stats.svg")
+```
+
+```{r draw-show, echo = FALSE}
+show_card(stats_card, stats)
+```
+
+The file is in the working directory, which `getwd()` shows and `setwd()` changes, or wherever
+its path says, such as `"cards/rghcard-stats.svg"`; a folder that does not exist yet is created.
+
+### See the card
+
+`view_card()` shows the card in the Viewer pane of RStudio or Positron:
+
+```{r view, eval = FALSE}
+view_card("rghcard-stats.svg")
+```
+
+The Viewer shows it as a web page: sharp at any size, shrunk to fit the pane, and telling the
+value of each column and bar when you point at it. In R on its own, `view_card()` opens your web
+browser instead. The Plots pane shows the card as a picture, as a GitHub profile does:
+
+```{r view-plots, eval = FALSE}
+view_card("rghcard-stats.svg", "plots")
+```
+
+`view_card()` takes what the card functions return, so it also shows a card as it is drawn, into
+a file or, with `file = NULL`, without one:
+
+```{r view-drawn, eval = FALSE}
+view_card(stats_card(stats, "rghcard-stats.svg"))
+view_card(stats_card(stats, file = NULL), "plots")
+```
+
+## The six cards
+
+Each card has its function, with its own key figures and charts:
+
+| Function | What the card shows |
+|-----|---------------|
+| `contributions_card()` | The contributions, commits and streaks of the user, and the languages they commit in. |
+| `stats_card()` | The stars, page views, clones, release downloads and GitHub Actions runs of their repositories. |
+| `activity_card()` | Their pull requests, issues, reviews and followers, and their contributions by type and by day of the week. |
+| `visitors_card()` | The unique visitors and cloners of the last 14 days, the sites that sent them and the pages they viewed. |
+| `actions_card()` | Their GitHub Actions runs: how many succeeded and failed, how long they took, and the busiest workflows. |
+| `code_card()` | The size of their code in each language, their largest repositories, their stars month by month, and their forks and watchers. |
+
+```{r six, eval = FALSE}
+contributions_card(stats, "rghcard-contributions.svg")
+stats_card(stats, "rghcard-stats.svg")
+activity_card(stats, "rghcard-activity.svg")
+visitors_card(stats, "rghcard-visitors.svg")
+actions_card(stats, "rghcard-actions.svg")
+code_card(stats, "rghcard-code.svg")
+```
+
+[The contributions card](contributions-card.html), [The statistics card](stats-card.html) and
+[More cards](more-cards.html) show each card and explain each of its numbers.
+
+## Choose the charts
+
+Under its key figures, a card has one to three charts, which `panels` chooses. Any card can show
+any of the 23 charts, whichever card they come from. One chart takes the whole width of the card:
+
+```{r one, eval = FALSE}
+stats_card(stats, "rghcard-views.svg", panels = "views")
+```
+
+```{r one-show, echo = FALSE}
+show_card(stats_card, stats, panels = "views")
+```
+
+Two or three share it, in the order given. Here the code card shows the bytes of code per
+language next to the commits per language, a chart of the contributions card:
+
+```{r two, eval = FALSE}
+code_card(stats, "rghcard-code.svg",
+          panels = c("code_languages", "commit_languages"))
+```
+
+```{r two-show, echo = FALSE}
+show_card(code_card, stats, panels = c("code_languages", "commit_languages"))
+```
+
+These are the charts, under the card that shows each of them by default; the article of each card
+explains them:
+
+```{r charts, echo = FALSE}
+charts <- data.frame(
+  card = c(rep("[Contributions](contributions-card.html#the-charts)", 3),
+           rep("[Statistics](stats-card.html#the-charts)", 6),
+           rep("[Activity](more-cards.html#the-activity-card)", 3),
+           rep("[Visitors](more-cards.html#the-visitors-card)", 3),
+           rep("[GitHub Actions](more-cards.html#the-github-actions-card)", 3),
+           rep("[Code](more-cards.html#the-code-card)", 5)),
+  chart = c("contributions", "commit_languages", "languages",
+            "views", "clones", "actions", "top_viewed", "top_cloned", "top_starred",
+            "contribution_types", "weekdays", "top_committed",
+            "visitors", "referrers", "top_pages",
+            "top_workflows", "run_time", "top_failed",
+            "code_languages", "stars_history", "largest", "top_forked", "top_watched"),
+  shows = c("Contributions per month, in the last 12 months",
+            "Commits per language, as a ring",
+            "Repositories per main language, as a ring",
+            "Page views per day",
+            "Clones per day",
+            "GitHub Actions runs per day",
+            "The five repositories with the most page views",
+            "The five repositories with the most clones",
+            "The five repositories with the most stars",
+            "Contributions by type, as a ring",
+            "Contributions per day of the week, in the last 12 months",
+            "The five repositories with the most commits of the user",
+            "Unique visitors per day",
+            "The five sites that sent the most page views",
+            "The five most viewed pages",
+            "The five workflows with the most runs",
+            "The five repositories whose runs took longest",
+            "The five workflows with the most failed runs",
+            "Bytes of code per language, as a ring",
+            "Stars at the end of each month, in the last 12 months",
+            "The five repositories with the most code",
+            "The five repositories with the most forks",
+            "The five repositories with the most watchers")
+)
+# every chart that the cards know, and no other: a new one fails the build until it is listed
+stopifnot(setequal(charts$chart, rghcard:::panel_kinds), !anyDuplicated(charts$chart))
+charts$card[duplicated(charts$card)] <- ""
+charts$chart <- paste0('`"', charts$chart, '"`')
+knitr::kable(charts, format = "pipe", col.names = c("Card", "Chart", "What it shows"))
+```
+
+A name that rghcard does not know stops the card, with the list of them all:
+
+```{r unknown, error = TRUE}
+stats_card(stats, "rghcard-stats.svg", panels = "view")
+```
+
+## Theme, days, title and size
+
+These options change a card:
+
+* `theme = "light"` draws the card in the colours of GitHub's light mode, and `"dark"`, the
+  default, in those of its dark mode.
+* `days` sets the days of the page views, clones and runs of `stats_card()` and of the runs of
+  `actions_card()`: the last 30 by default.
+* `title` replaces the user name and the name of the card at the top left.
+* `width` is the width of the card in pixels, 900 by default; its height follows.
+
+```{r options, eval = FALSE}
+actions_card(stats, "rghcard-actions-light.svg", theme = "light",
+             days = 14, title = "My workflows", width = 700)
+```
+
+```{r options-show, echo = FALSE}
+show_card(actions_card, stats, theme = "light", days = 14, title = "My workflows", width = 700)
+```
+
+## SVG, PNG or SVG code
+
+The end of the file name chooses the format:
+
+* `.svg`: sharp at any size, and about a tenth of the size of a PNG. Its text takes the fonts of
+  the screen that shows it, as GitHub's own pages do.
+* `.png`: a picture, for places that take no SVG files, such as some social networks and
+  slides. Its text takes the fonts of your computer, and it has twice as many pixels as `width`,
+  so that it stays sharp on high-resolution screens.
+* `file = NULL`: no file but the SVG code, to put the card into a web page that R makes, such as
+  an R Markdown or Quarto document, as this article does, or a Shiny app:
+
+```{r svg-code, eval = FALSE}
+# in a chunk of an R Markdown or Quarto document
+knitr::raw_html(stats_card(stats, file = NULL))
+
+# in the user interface of a Shiny app
+shiny::HTML(stats_card(stats, file = NULL))
+```
+
+A card is 900 pixels wide, so on a narrower screen it needs this CSS, as in this article, to
+shrink with the page:
+
+```css
+svg[role="img"] { max-width: 100%; height: auto; }
+```
+
+## Your own statistics
+
+### A token
+
+GitHub shows the page views and clones of a repository only to those who can push to it, so
+`collect_stats()` reads them with a token of yours: a password that lets a program read from
+GitHub for you. The gh package, which rghcard uses, finds it by itself, if you have one. See
+whether you do:
+
+```{r whoami, eval = FALSE}
+gh::gh_whoami()
+```
+
+It prints your user name and the scopes of your token, or says that there is no token. Then
+[create one with this link](https://github.com/settings/tokens/new?scopes=repo&description=rghcard),
+which fills in GitHub's form: the name `rghcard` and the scope `repo`, which the page views and
+clones need. Choose when it expires, click *Generate token*, copy the token, and give it to R:
+
+```{r gitcreds, eval = FALSE}
+gitcreds::gitcreds_set()
+```
+
+It asks for the token and keeps it in the credential store of your computer, where gh, and git,
+find it in every R session. `gitcreds_set()` needs [git](https://git-scm.com/downloads); without
+it, put the token into the file `.Renviron` of your home folder, which `file.edit("~/.Renviron")`
+opens, as the line `GITHUB_PAT=` followed by the token, and restart R. Never write a token into a
+script, which others may read: anyone who has it can act as you on GitHub. When the token
+expires, create another the same way.
+
+A fine-grained token, such as the one of [the rghcard action](rghcard.html#on-your-github-profile),
+works too, with the permission *Administration: Read-only*, but GitHub then leaves out your
+private contributions, so the cards can count fewer contributions than your profile. The action
+keeps them: it reads the contributions with the token GitHub gives each workflow, which your
+computer does not have.
+
+### Collect your statistics
+
+```{r collect, eval = FALSE}
+stats <- collect_stats()
+stats
+```
+
+`collect_stats()` reads the repositories you own, the public ones that are not forks, and your
+contributions since you joined GitHub: a minute or two for a few dozen repositories. It keeps
+them as a history of CSV files in the folder `rghcard-data`, in the working directory, and
+returns them, for the cards to draw:
+
+```{r own-cards, eval = FALSE}
+contributions_card(stats, "rghcard-contributions.svg")
+stats_card(stats, "rghcard-stats.svg")
+```
+
+The cards also take the folder of the history in place of the statistics, `rghcard-data` by
+default, so in the working directory of the collection, `stats_card()` alone draws
+`rghcard-stats.png` from it.
+
+`include_private = TRUE` and `include_forks = TRUE` add the private repositories and the forks,
+which are left out because cards are usually public. The help page of `collect_stats()`
+describes every argument and every table.
+
+### Keep the history
+
+GitHub keeps the page views and clones for 14 days only, so a card can cover more days only when
+the history has them: run `collect_stats()` at least once a week, with the same folder, and each
+run adds the days since the one before. `dir` chooses the folder; keep using the same one.
+`read_stats()` reads the history again, without asking GitHub, as in a new R session:
+
+```{r read, eval = FALSE}
+stats <- read_stats("rghcard-data")
+stats_card(stats, "rghcard-stats.svg", days = 90)
+```
+
+Until the history has 90 days, the card covers the days it has, and says so. The rghcard action
+collects every week on GitHub's machines, so that no week is missed: [Get
+started](rghcard.html#on-your-github-profile) sets it up.
+
+### Another user
+
+For another user, `collect_stats()` collects what GitHub shows everyone: repositories, stars,
+forks, languages, release downloads, GitHub Actions runs and contributions, but no page views,
+clones or visitors. `dir = NULL` keeps nothing on disk:
+
+```{r octocat, eval = FALSE}
+octocat <- collect_stats(user = "octocat", dir = NULL)
+code_card(octocat, "octocat-code.svg")
+```
+
+## Charts of your own
+
+The statistics are a list of data frames, one for each table of the history, so any chart of R
+can draw them. The page views, for example, have a row for each repository and day:
+
+```{r views-table}
+head(stats$views)
+```
+
+Their sum per day, without the day of the collection, which GitHub was still counting, drawn as
+columns in the blue of the light cards:
+
+```{r views-chart, fig.width = 7, fig.height = 3.5, fig.alt = "Columns of the page views of example-user per day, from 3 November to 2 December 2026: mostly 20 to 45 a day, 82 at most."}
+updated <- attr(stats, "updated")   # the day of the collection
+views <- stats$views[as.Date(stats$views$date) < updated, ]
+views <- aggregate(count ~ date, data = views, FUN = sum)
+days <- format(as.Date(views$date), "%d %b")
+barplot(views$count, names.arg = days, col = "#257de0", border = NA,
+        las = 1, main = "Page views per day")
+```
+
+The contributions of each year since the user joined GitHub, from the table of the
+contributions per day:
+
+```{r year-chart, fig.width = 7, fig.height = 3.5, fig.alt = "Columns of the contributions of example-user per year, rising from 33 in 2019 to 1,170 in 2026."}
+contributions <- stats$contributions
+contributions$year <- substr(contributions$date, 1, 4)
+per_year <- aggregate(count ~ year, data = contributions, FUN = sum)
+barplot(count ~ year, data = per_year, col = "#257de0",
+        border = NA, las = 1, xlab = "", ylab = "",
+        main = "Contributions per year")
+```
+
+The help page of `collect_stats()` describes every table, and ggplot2, or any other package of
+charts, draws them as well.
+
+## On your profile
+
+GitHub shows on your profile the README of the repository named after your user name. To show
+the cards there without the rghcard action, draw them, in both themes, into a copy of that
+repository on your computer:
+
+```{r profile, eval = FALSE}
+profile <- "path/to/your/profile/repository"
+for (theme in c("dark", "light")) {
+  contributions_card(stats, theme = theme, file = file.path(
+    profile, paste0("rghcard-contributions-", theme, ".svg")))
+  stats_card(stats, theme = theme, file = file.path(
+    profile, paste0("rghcard-stats-", theme, ".svg")))
+}
+```
+
+Add them to its `README.md`, each in a `<picture>` that shows each reader the card of their mode,
+as [Get started](rghcard.html#on-your-github-profile) shows, then commit and push. The cards are
+then public, while the history can stay on your computer. They change only when you collect and
+draw them again; the rghcard action does both every week.

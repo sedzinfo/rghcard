@@ -7,7 +7,7 @@
 actions_tiles(d)
 }
 \arguments{
-\item{d}{The numbers of the card, from [card_data()].}
+\item{d}{The numbers of the card, from \code{\link[=card_data]{card_data()}}.}
 }
 \value{
 A list of key figures, each a list of its name, its value and what it covers.
@@ -16,8 +16,8 @@ A list of key figures, each a list of its name, its value and what it covers.
 The runs of the days of the card; the share of the finished runs that succeeded,
 those that ended in success or failure; the failed runs; the time the runs took, from their
 start to their end; and the workflows that ran, with their repositories. A run still going,
-cancelled or skipped is not finished. A share just under 100% shows as 99%, so that a failure
-never hides, and one just over 0% as 1%, so that a success never does. Runs collected before
+cancelled or skipped is not finished. A share just under 100\% shows as 99\%, so that a failure
+never hides, and one just over 0\% as 1\%, so that a success never does. Runs collected before
 rghcard 0.4.0 have no times: the run time then counts the runs that have them, and says how
 many.
 }

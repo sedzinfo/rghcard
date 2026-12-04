@@ -28,7 +28,8 @@ commits and streaks of a user, and the statistics card, with the stars, page vie
 release downloads and GitHub Actions runs of their repositories; and four cards that take a
 closer look, at their activity, their visitors, their GitHub Actions runs and their code. This
 article starts from made-up statistics, so that everything in it runs without a token, and ends
-with the cards on your own profile. [The contributions card](contributions-card.html), [The
+with the cards on your own profile. [Draw the cards in R](cards-in-r.html) goes through drawing
+them on your computer, step by step. [The contributions card](contributions-card.html), [The
 statistics card](stats-card.html) and [More cards](more-cards.html) explain each number and chart
 of each card, and the options that change them.
 
@@ -87,7 +88,13 @@ statistics card](stats-card.html) explains each of them, and how to choose other
 another period.
 
 In an SVG shown in a web page, as here, each column and bar tells its value when you point at
-it.
+it. `view_card()` shows a card that way in the Viewer pane of RStudio or Positron, and as a
+picture in the Plots pane:
+
+```{r view, eval = FALSE}
+view_card("stats.svg")
+view_card("stats.svg", "plots")
+```
 
 Four more cards take a closer look, each with its own key figures and charts:
 
@@ -98,8 +105,8 @@ Four more cards take a closer look, each with its own key figures and charts:
   the sites that sent them and the pages they viewed.
 * `actions_card()`: their GitHub Actions runs, how many succeeded and failed, how long they took
   and the busiest workflows.
-* `code_card()`: the size of their code in each language, their stars month by month, and their
-  forks and watchers.
+* `code_card()`: the size of their code in each language, their largest repositories, their stars
+  month by month, and their forks and watchers.
 
 ```{r activity, eval = FALSE}
 activity_card(stats, "activity.svg")
@@ -140,11 +147,12 @@ stats_card(stats, "rghcard-stats.svg")
 
 GitHub shows the page views and clones of a repository only to those who can push to it, so
 `collect_stats()` reads them with a token of yours, which the gh package finds in the `GITHUB_PAT`
-environment variable or in the git credential store. A fine-grained token needs the permission
+environment variable or in the git credential store; [Draw the cards in
+R](cards-in-r.html#a-token) shows how to put one there. A fine-grained token needs the permission
 *Administration: Read-only*, a classic one the `repo` scope. A fine-grained token, though, leaves
-your private contributions out of the contributions, which your profile may show as bare numbers:
-`contributions_token` reads them with another token, such as a classic one. The rghcard action
-reads them with the token of its workflow, which sees your profile as others see it.
+out your private contributions, which your profile may show as bare numbers: `contributions_token`
+reads them with another token, such as a classic one. The rghcard action reads them with the token
+of its workflow, which sees your profile as others see it.
 
 GitHub keeps the traffic for 14 days, so run `collect_stats()` at least once a week: each run adds
 the new days to the history, and the card can then cover more than 14 days. `read_stats()` reads
@@ -160,11 +168,11 @@ collection), `views` and `clones` (per repository and day), `traffic`, `referrer
 (the totals, the referring sites and the most viewed pages of the 14 days that GitHub gives, on
 each day of collection), `releases` (downloads of each release file), `actions` (one row per
 run), `languages` (the bytes of code of each repository in each language), `stars` (the time of
-each star), `profile` (the followers on each day of collection), `contributions` (per day since
-joining GitHub), `commits` (per repository and year) and `contribution_types` (per year and
-type). The help page of `collect_stats()` describes each. Each collection reads the
-contributions, the commits and their types whole, from GitHub's GraphQL API, which answers any
-token but none without one.
+each star), `profile` (the followers, and the users followed, on each day of collection),
+`contributions` (per day since joining GitHub), `commits` (per repository and year) and
+`contribution_types` (per year and type). The help page of `collect_stats()` describes each.
+Each collection reads the contributions, the commits and their types whole, from GitHub's
+GraphQL API, which answers any token but none without one.
 
 Private repositories and forks are left out, since the cards and their history are usually
 public; `include_private = TRUE` and `include_forks = TRUE` bring them in.
@@ -232,6 +240,7 @@ When the token expires or is revoked, the run fails with a message saying so: pu
 the secret. In a public profile repository, all of it is public: the page views, clones and
 unique visitors of each repository per day, with its top referring sites and most viewed pages;
 the downloads of each release file; your GitHub Actions runs, with their times; the bytes of code
-of each repository in each language and the time of each star; how many followers you have; your
-contributions per day and by type (which your profile shows anyway) and your commits per
-repository and year. Who visits, clones or stars your repositories is never collected.
+of each repository in each language and the time of each star; how many followers you have, and
+how many users you follow; your contributions per day and by type (which your profile shows
+anyway) and your commits per repository and year. Who visits, clones or stars your repositories
+is never collected.

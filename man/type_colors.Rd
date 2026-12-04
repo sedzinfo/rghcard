@@ -9,16 +9,16 @@ type_colors(types, col)
 \arguments{
 \item{types}{The names of the types, as the ring of the activity card shows them.}
 
-\item{col}{The colours of the card, from [card_colors()].}
+\item{col}{The colours of the card, from \code{\link[=card_colors]{card_colors()}}.}
 }
 \value{
-A colour for each type, as `"#RRGGBB"`.
+A colour for each type, as \code{"#RRGGBB"}.
 }
 \description{
 Each type of contribution has a colour of its own, in a fixed order, so that it
 keeps its colour whichever types a user has: commits blue, pull requests orange, issues aqua,
 reviews yellow and new repositories ("New repos") magenta, the first five slots of the palette of
-[card_colors()]. Private contributions, whose types GitHub does not give, are grey.
+\code{\link[=card_colors]{card_colors()}}. Private contributions, whose types GitHub does not give, are grey.
 }
 \examples{
 rghcard:::type_colors(c("Commits", "Issues", "Private"), rghcard:::card_colors("dark"))

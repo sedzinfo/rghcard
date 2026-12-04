@@ -10,7 +10,7 @@ vignette: >
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%")
-# a card in the page, as an SVG that scales with it: what contributions_card() draws as a PNG
+# a card in the page, as an SVG that scales with it: what contributions_card() writes to a file
 show_card <- function(...) knitr::raw_html(rghcard::contributions_card(..., file = NULL))
 ```
 
@@ -38,10 +38,10 @@ stats <- example_stats()
 
 `example_stats()` returns the made-up statistics of a user named `example-user`, who joined
 GitHub on 14 March 2019 and whose statistics were collected on 3 December 2026, so that this
-article runs without a token. `contributions_card()` draws their card, as a PNG or an SVG file:
+article runs without a token. `contributions_card()` draws their card, as an SVG or a PNG file:
 
 ```{r card, eval = FALSE}
-contributions_card(stats, "rghcard-contributions.png")
+contributions_card(stats, "rghcard-contributions.svg")
 ```
 
 ```{r card-show, echo = FALSE}
@@ -125,10 +125,11 @@ The card has up to three charts, side by side. By default:
   ring, as on the statistics card.
 
 `panels` chooses one to three charts, from these and those of [the statistics
-card](stats-card.html#the-charts) and [the other cards](more-cards.html). The fewer, the wider:
+card](stats-card.html#the-charts) and [the other cards](more-cards.html), which [Draw the cards in
+R](cards-in-r.html#choose-the-charts) lists in one table. The fewer, the wider:
 
 ```{r panels, eval = FALSE}
-contributions_card(stats, "rghcard-contributions.png",
+contributions_card(stats, "rghcard-contributions.svg",
                    panels = c("contributions", "top_starred"))
 ```
 
@@ -142,7 +143,7 @@ show_card(stats, panels = c("contributions", "top_starred"))
 card](stats-card.html#theme-title-and-size):
 
 ```{r light, eval = FALSE}
-contributions_card(stats, "rghcard-contributions-light.png",
+contributions_card(stats, "rghcard-contributions-light.svg",
                    theme = "light")
 ```
 
@@ -154,8 +155,8 @@ show_card(stats, theme = "light")
 
 `collect_stats()` reads the contributions and the commits from GitHub's GraphQL API, the source of
 the contribution graph of the profile, so the two show the same numbers. The API answers any
-token but none without one: without a token, `collect_stats()` keeps the contributions and the
-commits of the last collection that had one.
+token but none without one: without a token, `collect_stats()` keeps the contributions, the
+commits and their types of the last collection that had one.
 
 The API gives the contributions as the token sees them. The token of a GitHub Actions workflow,
 with which the rghcard action reads them, sees the profile as others see it: the private
@@ -163,17 +164,24 @@ contributions as bare numbers, when the profile shows them. A fine-grained token
 that reads only the traffic leaves the private contributions out, and `contributions_token` of
 `collect_stats()` chooses another token.
 
-Each collection reads them whole, since the user joined GitHub, and replaces two tables of the
+Each collection reads them whole, since the user joined GitHub, and replaces three tables of the
 history: `contributions`, one row per day,
 
 ```{r contributions}
 tail(stats$contributions)
 ```
 
-and `commits`, one row per repository and year:
+`commits`, one row per repository and year,
 
 ```{r commits}
 head(stats$commits)
+```
+
+and `contribution_types`, the contributions of each year by type, which the [activity
+card](more-cards.html#the-activity-card) draws as a ring:
+
+```{r types}
+tail(stats$contribution_types)
 ```
 
 When GitHub changes its count, for example because a repository was deleted, the next card

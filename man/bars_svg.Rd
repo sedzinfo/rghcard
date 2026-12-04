@@ -7,15 +7,15 @@
 bars_svg(data, x, w, col, unit, fmt = NULL)
 }
 \arguments{
-\item{data}{A data frame of `label` and `value`, the largest first.}
+\item{data}{A data frame of \code{label} and \code{value}, the largest first.}
 
 \item{x, w}{Where the chart starts, and its width, in pixels.}
 
-\item{col}{The colours of the card, from [card_colors()].}
+\item{col}{The colours of the card, from \code{\link[=card_colors]{card_colors()}}.}
 
 \item{unit}{The unit of the values, for one and for several, for the tooltips.}
 
-\item{fmt}{A function that writes the values, such as [fmt_bytes()], or `NULL` for counts.}
+\item{fmt}{A function that writes the values, such as \code{\link[=fmt_bytes]{fmt_bytes()}}, or \code{NULL} for counts.}
 }
 \value{
 SVG code, a character string.

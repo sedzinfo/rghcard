@@ -17,7 +17,8 @@
 #'
 #' The action installs R and rghcard on GitHub's machine, so the workflow needs no R of yours.
 #' `@v0` is the latest release of rghcard 0.x, so a change to the package reaches the cards when
-#' it is released, not while it is being made. The README of the package lists the inputs of the
+#' it is released, not while it is being made. The
+#' [README of the package](https://github.com/sedzinfo/rghcard#options) lists the inputs of the
 #' action, which the `with` of the workflow can set: the charts and the days of the cards, for
 #' example.
 #'
@@ -35,6 +36,9 @@
 #'   Run it at least once a week, since GitHub keeps the traffic for 14 days.
 #' @param overwrite Replace a workflow written before?
 #' @return The workflow file, invisibly.
+#' @seealso [collect_stats()] collects the statistics, as the action does, and
+#'   [contributions_card()], [stats_card()], [activity_card()], [visitors_card()],
+#'   [actions_card()] and [code_card()] draw the cards in R.
 #' @export
 #' @examples
 #' profile <- tempfile()

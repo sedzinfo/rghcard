@@ -7,14 +7,14 @@
 linear_rgb(hex)
 }
 \arguments{
-\item{hex}{A colour, as `"#RRGGBB"`.}
+\item{hex}{A colour, as \code{"#RRGGBB"}.}
 }
 \value{
 Three numbers from 0 to 1.
 }
 \description{
 The red, green and blue of a colour, from 0 to 1, without the gamma of sRGB: in
-proportion to the light that each gives, which [contrast_ratio()] and [visible_color()] need.
+proportion to the light that each gives, which \code{\link[=contrast_ratio]{contrast_ratio()}} and \code{\link[=visible_color]{visible_color()}} need.
 }
 \examples{
 rghcard:::linear_rgb("#198CE7")

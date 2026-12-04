@@ -16,14 +16,14 @@ use_rghcard_action(
 \arguments{
 \item{path}{The profile repository on your computer.}
 
-\item{themes}{The themes to draw the cards in: `"dark"`, `"light"` or both, as
-`rghcard-<card>-dark.svg` and `rghcard-<card>-light.svg`, such as `rghcard-stats-dark.svg`.}
+\item{themes}{The themes to draw the cards in: \code{"dark"}, \code{"light"} or both, as
+\verb{rghcard-<card>-dark.svg} and \verb{rghcard-<card>-light.svg}, such as \code{rghcard-stats-dark.svg}.}
 
-\item{cards}{The cards to draw: `"contributions"`, `"stats"`, `"activity"`, `"visitors"`,
-`"actions"` or `"code"`, which [contributions_card()], [stats_card()] and the other card
+\item{cards}{The cards to draw: \code{"contributions"}, \code{"stats"}, \code{"activity"}, \code{"visitors"},
+\code{"actions"} or \code{"code"}, which \code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}} and the other card
 functions draw. By default all six, and your README shows those you choose.}
 
-\item{format}{`"svg"`, `"png"` or both: the format of the cards. A README shows an SVG card
+\item{format}{\code{"svg"}, \code{"png"} or both: the format of the cards. A README shows an SVG card
 sharp on any screen, in the fonts of GitHub's own pages.}
 
 \item{schedule}{When to run, as a cron schedule in UTC: by default every Monday at 05:17.
@@ -35,25 +35,26 @@ Run it at least once a week, since GitHub keeps the traffic for 14 days.}
 The workflow file, invisibly.
 }
 \description{
-Writes a GitHub Actions workflow, `.github/workflows/rghcard.yml`, into your profile
+Writes a GitHub Actions workflow, \code{.github/workflows/rghcard.yml}, into your profile
 repository: the repository named after your user name, whose README GitHub shows on your
 profile. Every week, and whenever you run it from the Actions tab, the workflow runs the
-rghcard GitHub Action, `sedzinfo/rghcard@v0`, which collects your statistics with
-[collect_stats()], draws the cards with [contributions_card()], [stats_card()],
-[activity_card()], [visitors_card()], [actions_card()] and [code_card()], and commits them,
-with the history in `rghcard-data/`, to the repository.
+rghcard GitHub Action, \code{sedzinfo/rghcard@v0}, which collects your statistics with
+\code{\link[=collect_stats]{collect_stats()}}, draws the cards with \code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}},
+\code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}}, \code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}}, and commits them,
+with the history in \verb{rghcard-data/}, to the repository.
 }
 \details{
 The workflow needs a token that can read the traffic of your repositories, as the repository
-secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written, with the code that
+secret \code{RGHCARD_TOKEN}; the steps are printed when the workflow is written, with the code that
 shows the cards in your README. Without it, the cards show the public statistics only. When
 the token expires or is revoked, the workflow fails with a message saying so: put a new token
 in the secret.
 
 The action installs R and rghcard on GitHub's machine, so the workflow needs no R of yours.
-`@v0` is the latest release of rghcard 0.x, so a change to the package reaches the cards when
-it is released, not while it is being made. The README of the package lists the inputs of the
-action, which the `with` of the workflow can set: the charts and the days of the cards, for
+\verb{@v0} is the latest release of rghcard 0.x, so a change to the package reaches the cards when
+it is released, not while it is being made. The
+\href{https://github.com/sedzinfo/rghcard#options}{README of the package} lists the inputs of the
+action, which the \code{with} of the workflow can set: the charts and the days of the cards, for
 example.
 
 The cards and the history are public in a public profile repository. Private repositories are
@@ -62,4 +63,9 @@ left out of both.
 \examples{
 profile <- tempfile()
 use_rghcard_action(profile, themes = "dark", cards = c("contributions", "stats"))
+}
+\seealso{
+\code{\link[=collect_stats]{collect_stats()}} collects the statistics, as the action does, and
+\code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}}, \code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}},
+\code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}} draw the cards in R.
 }

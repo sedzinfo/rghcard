@@ -14,14 +14,14 @@ visitors_card(
 )
 }
 \arguments{
-\item{stats}{The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
+\item{stats}{The statistics: what \code{\link[=collect_stats]{collect_stats()}} or \code{\link[=read_stats]{read_stats()}} return, or the folder of
 the history.}
 
-\item{file}{The card: a `.png` or an `.svg` file. `NULL` returns the SVG code instead.}
+\item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{`"dark"` or `"light"`: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
 
-\item{panels}{One to three charts: `"visitors"`, `"referrers"` and `"top_pages"`, or those of
+\item{panels}{One to three charts: \code{"visitors"}, \code{"referrers"} and \code{"top_pages"}, or those of
 the other cards. By default all three, in that order.}
 
 \item{title}{The title, by default the user name.}
@@ -30,11 +30,11 @@ the other cards. By default all three, in that order.}
 high-resolution screens.}
 }
 \value{
-The file, invisibly, or the SVG code when `file` is `NULL`.
+The file, invisibly, or the SVG code when \code{file} is \code{NULL}.
 }
 \description{
 Draws who visits the repositories of a GitHub user and where they come from, from
-what [collect_stats()] collects: their unique visitors and cloners, the sites that sent them
+what \code{\link[=collect_stats]{collect_stats()}} collects: their unique visitors and cloners, the sites that sent them
 and the pages they viewed, in the last 14 days, as a card for a GitHub profile, a PNG or an SVG
 file, in a dark or a light mode.
 }
@@ -44,21 +44,24 @@ only for its last 14 days as a whole, so this card covers those 14 days. The key
 the unique visitors and cloners, the page views, the sites that sent visitors and the
 repositories that had any. GitHub counts the visitors of each repository on its own: someone
 who visits two repositories counts twice. By default the charts are:
+\itemize{
+\item \code{"visitors"}: the unique visitors of each day, as columns.
+\item \code{"referrers"}: the five sites that sent the most page views, such as search engines, GitHub
+itself and the sites that link to the repositories.
+\item \code{"top_pages"}: the five most viewed pages of the repositories, each named by its path, without
+the user name.
+}
 
-* `"visitors"`: the unique visitors of each day, as columns.
-* `"referrers"`: the five sites that sent the most page views, such as search engines, GitHub
-  itself and the sites that link to the repositories.
-* `"top_pages"`: the five most viewed pages of the repositories, each named by its path, without
-  the user name.
-
-Like the page views of [stats_card()], the visitors need a token of the user: without one the
+Like the page views of \code{\link[=stats_card]{stats_card()}}, the visitors need a token of the user: without one the
 card has no numbers. The names of the visitors are never collected: GitHub does not give them.
 }
 \examples{
-visitors_card(example_stats(), tempfile(fileext = ".svg"))
+card <- visitors_card(example_stats(), tempfile(fileext = ".svg"))
+view_card(card, "plots")
 visitors_card(example_stats(), tempfile(fileext = ".png"), theme = "light")
 }
 \seealso{
-[stats_card()] draws the page views and clones themselves, and [use_rghcard_action()]
-  refreshes the cards on your profile.
+\code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=stats_card]{stats_card()}} draws the
+page views and clones themselves, and \code{\link[=use_rghcard_action]{use_rghcard_action()}} refreshes the cards on your
+profile.
 }

@@ -7,19 +7,19 @@
 gh_all(endpoint, ..., token = NULL)
 }
 \arguments{
-\item{endpoint}{The endpoint, such as `"/user"` or `"POST /graphql"`. Its placeholders take
-the values of the same names in `...`.}
+\item{endpoint}{The endpoint, such as \code{"/user"} or \code{"POST /graphql"}. Its placeholders take
+the values of the same names in \code{...}.}
 
 \item{...}{The values of the placeholders and the parameters of the request, passed to
-[gh::gh()].}
+\code{\link[gh:gh]{gh::gh()}}.}
 
-\item{token}{GitHub token, or `NULL` for the one that gh finds.}
+\item{token}{GitHub token, or \code{NULL} for the one that gh finds.}
 }
 \value{
-The items of every page, or `NULL` when GitHub answers with an error.
+The items of every page, or \code{NULL} when GitHub answers with an error.
 }
 \description{
-Calls [gh_api()] for every page of a list, 100 items a page, and returns `NULL`
+Calls \code{\link[=gh_api]{gh_api()}} for every page of a list, 100 items a page, and returns \code{NULL}
 instead of an error.
 }
 \examples{

@@ -18,7 +18,7 @@ ring_path(cx, cy, r_out, r_in, from, to, fill, tip)
 \item{tip}{The text of the tooltip.}
 }
 \value{
-A `<path>` element, as a character string, or `""`.
+A \verb{<path>} element, as a character string, or \code{""}.
 }
 \description{
 The part of a ring between two angles, clockwise from the top, with its tooltip. It

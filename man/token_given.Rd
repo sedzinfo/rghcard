@@ -7,14 +7,14 @@
 token_given(token)
 }
 \arguments{
-\item{token}{GitHub token, or `NULL` for the one that gh finds.}
+\item{token}{GitHub token, or \code{NULL} for the one that gh finds.}
 }
 \value{
-`TRUE` or `FALSE`.
+\code{TRUE} or \code{FALSE}.
 }
 \description{
-Whether gh has a token to send to GitHub: `token` itself, or the one that gh finds
-in the `GITHUB_PAT` or `GITHUB_TOKEN` environment variable or in the git credential store.
+Whether gh has a token to send to GitHub: \code{token} itself, or the one that gh finds
+in the \code{GITHUB_PAT} or \code{GITHUB_TOKEN} environment variable or in the git credential store.
 }
 \examples{
 rghcard:::token_given("a token")

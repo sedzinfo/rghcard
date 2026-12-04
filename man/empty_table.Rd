@@ -7,7 +7,7 @@
 empty_table(name)
 }
 \arguments{
-\item{name}{The name of a table of the history, such as `"repos"` or `"views"`.}
+\item{name}{The name of a table of the history, such as \code{"repos"} or \code{"views"}.}
 }
 \value{
 A data frame without rows.

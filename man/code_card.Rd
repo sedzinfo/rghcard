@@ -14,16 +14,16 @@ code_card(
 )
 }
 \arguments{
-\item{stats}{The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
+\item{stats}{The statistics: what \code{\link[=collect_stats]{collect_stats()}} or \code{\link[=read_stats]{read_stats()}} return, or the folder of
 the history.}
 
-\item{file}{The card: a `.png` or an `.svg` file. `NULL` returns the SVG code instead.}
+\item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{`"dark"` or `"light"`: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
 
-\item{panels}{One to three charts: `"code_languages"`, `"stars_history"`, `"largest"`,
-`"top_forked"` and `"top_watched"`, or those of the other cards. By default
-`c("code_languages", "stars_history", "largest")`.}
+\item{panels}{One to three charts: \code{"code_languages"}, \code{"stars_history"}, \code{"largest"},
+\code{"top_forked"} and \code{"top_watched"}, or those of the other cards. By default
+\code{c("code_languages", "stars_history", "largest")}.}
 
 \item{title}{The title, by default the user name.}
 
@@ -31,36 +31,40 @@ the history.}
 high-resolution screens.}
 }
 \value{
-The file, invisibly, or the SVG code when `file` is `NULL`.
+The file, invisibly, or the SVG code when \code{file} is \code{NULL}.
 }
 \description{
-Draws the code of the repositories of a user, from what [collect_stats()]
-collects: its size in each language, the stars over the last 12 months, and the forks and
-watchers, as a card for a GitHub profile, a PNG or an SVG file, in a dark or a light mode.
+Draws the code of the repositories of a user, from what \code{\link[=collect_stats]{collect_stats()}}
+collects: its size in each language, the largest repositories, the stars over the last 12
+months, and the forks and watchers, as a card for a GitHub profile, a PNG or an SVG file, in a
+dark or a light mode.
 }
 \details{
 The key figures are the bytes of code in the repositories, the number of languages,
 the stars, with those given in the last 12 months, the forks and the watchers. GitHub counts
 the bytes of each language as in the language bar of a repository: without documentation,
 vendored and generated files. By default the charts are:
+\itemize{
+\item \code{"code_languages"}: the bytes of code per language, as a ring with a legend: five
+languages at most, and the rest together as "Other", each in the colour that GitHub gives
+the language. The rings of the other cards count repositories or commits instead.
+\item \code{"stars_history"}: the stars at the end of each of the 12 full months before the
+collection, as columns. A star taken back is gone from every month: GitHub keeps only those
+still given.
+\item \code{"largest"}: the five repositories with the most code.
+}
 
-* `"code_languages"`: the bytes of code per language, as a ring with a legend: five
-  languages at most, and the rest together as "Other", each in the colour that GitHub gives
-  the language. The rings of the other cards count repositories or commits instead.
-* `"stars_history"`: the stars at the end of each of the 12 full months before the
-  collection, as columns. A star taken back is gone from every month: GitHub keeps only those
-  still given.
-* `"largest"`: the five repositories with the most code.
-
-`"top_forked"` and `"top_watched"`, the five repositories with the most forks or watchers,
+\code{"top_forked"} and \code{"top_watched"}, the five repositories with the most forks or watchers,
 can take the place of one.
 }
 \examples{
-code_card(example_stats(), tempfile(fileext = ".svg"))
+card <- code_card(example_stats(), tempfile(fileext = ".svg"))
+view_card(card, "plots")
 code_card(example_stats(), tempfile(fileext = ".png"), theme = "light",
           panels = c("code_languages", "top_forked", "top_watched"))
 }
 \seealso{
-[stats_card()] draws the stars among the other statistics, and [use_rghcard_action()]
-  refreshes the cards on your profile.
+\code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=stats_card]{stats_card()}} draws the
+stars among the other statistics, and \code{\link[=use_rghcard_action]{use_rghcard_action()}} refreshes the cards on your
+profile.
 }

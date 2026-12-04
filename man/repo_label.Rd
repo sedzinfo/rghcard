@@ -7,7 +7,7 @@
 repo_label(commits, user)
 }
 \arguments{
-\item{commits}{Rows with an `owner` and a `repo`, such as the `commits` table of the history.}
+\item{commits}{Rows with an \code{owner} and a \code{repo}, such as the \code{commits} table of the history.}
 
 \item{user}{The user name.}
 }
@@ -15,8 +15,8 @@ repo_label(commits, user)
 A character vector.
 }
 \description{
-A repository of the user is named alone, such as `rwf`; one of someone else with
-its owner, such as `r-lib/gh`.
+A repository of the user is named alone, such as \code{rwf}; one of someone else with
+its owner, such as \code{r-lib/gh}.
 }
 \examples{
 rghcard:::repo_label(data.frame(owner = c("ann", "r-lib"), repo = c("pkg", "gh")), "ann")

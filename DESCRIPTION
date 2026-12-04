@@ -13,9 +13,10 @@ Copyright: The colours of the languages come from GitHub Linguist, Copyright (c)
     Inc., under the MIT licence: see the file COPYRIGHTS.
 URL: https://sedzinfo.github.io/rghcard/, https://github.com/sedzinfo/rghcard
 BugReports: https://github.com/sedzinfo/rghcard/issues
-Imports: gh (>= 1.4.0), rsvg, utils
-Suggests: knitr, rmarkdown, testthat (>= 3.1.7)
+Imports: gh (>= 1.4.0), grDevices, grid, rsvg, utils
+Suggests: knitr, png, rmarkdown, testthat (>= 3.1.7)
 VignetteBuilder: knitr
 Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
 Config/testthat/edition: 3

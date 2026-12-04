@@ -11,13 +11,13 @@ write_table(df, dir, name)
 
 \item{dir}{The folder of the history.}
 
-\item{name}{The name of a table of the history, such as `"repos"` or `"views"`.}
+\item{name}{The name of a table of the history, such as \code{"repos"} or \code{"views"}.}
 }
 \value{
-`NULL`, invisibly: it is called for the file it writes.
+\code{NULL}, invisibly: it is called for the file it writes.
 }
 \description{
-Writes a table of the history to its CSV file in `dir`, in UTF-8 and without row
+Writes a table of the history to its CSV file in \code{dir}, in UTF-8 and without row
 names.
 }
 \examples{

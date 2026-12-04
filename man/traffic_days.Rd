@@ -7,13 +7,13 @@
 traffic_days(days, repo)
 }
 \arguments{
-\item{days}{The days of the answer: a list of records with `timestamp`, `count` and `uniques`.}
+\item{days}{The days of the answer: a list of records with \code{timestamp}, \code{count} and \code{uniques}.}
 
 \item{repo}{The name of the repository.}
 }
 \value{
-A data frame of `repo`, `date`, `count` and `uniques`, one row per day, or `NULL` when
-  there are no days.
+A data frame of \code{repo}, \code{date}, \code{count} and \code{uniques}, one row per day, or \code{NULL} when
+there are no days.
 }
 \description{
 Turns the days of an answer of GitHub's traffic API, of page views or clones, into

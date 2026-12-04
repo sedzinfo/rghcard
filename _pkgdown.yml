@@ -39,6 +39,7 @@ reference:
       - visitors_card
       - actions_card
       - code_card
+      - view_card
   - title: Refresh the cards on your profile
     contents:
       - use_rghcard_action
@@ -48,6 +49,7 @@ articles:
     navbar: ~
     contents:
       - rghcard
+      - cards-in-r
       - contributions-card
       - stats-card
       - more-cards

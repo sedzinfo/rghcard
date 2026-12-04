@@ -7,16 +7,16 @@
 panel_data(kind, d)
 }
 \arguments{
-\item{kind}{The chart, one of the `panels` of the card functions, such as `"views"` or
-`"contribution_types"`.}
+\item{kind}{The chart, one of the \code{panels} of the card functions, such as \code{"views"} or
+\code{"contribution_types"}.}
 
-\item{d}{The numbers of the card, from [card_data()].}
+\item{d}{The numbers of the card, from \code{\link[=card_data]{card_data()}}.}
 }
 \value{
-A list: `type` (`"columns"`, `"bars"` or `"ring"`), `title`, `subtitle`, `data` (a data
-  frame) and `unit`; `by`, what each column is, for columns not per day (`"month"`, or
-  `"label"` for named ones); `fmt`, a function that writes the values, for those not counted,
-  such as bytes; and `colors = "types"` for the ring of the types of contributions.
+A list: \code{type} (\code{"columns"}, \code{"bars"} or \code{"ring"}), \code{title}, \code{subtitle}, \code{data} (a data
+frame) and \code{unit}; \code{by}, what each column is, for columns not per day (\code{"month"}, or
+\code{"label"} for named ones); \code{fmt}, a function that writes the values, for those not counted,
+such as bytes; and \code{colors = "types"} for the ring of the types of contributions.
 }
 \description{
 Each chart of the cards: its form, columns, bars or a ring, its title and subtitle,

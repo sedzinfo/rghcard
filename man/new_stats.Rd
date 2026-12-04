@@ -13,13 +13,13 @@ new_stats(stats, user, updated, joined = as.Date(NA))
 
 \item{updated}{The day of the last collection.}
 
-\item{joined}{The day the user joined GitHub, `NA` when unknown.}
+\item{joined}{The day the user joined GitHub, \code{NA} when unknown.}
 }
 \value{
-An `rghcard_stats` object.
+An \code{rghcard_stats} object.
 }
 \description{
-Gives the tables of the history the class `rghcard_stats` and the attributes that
+Gives the tables of the history the class \code{rghcard_stats} and the attributes that
 the cards read.
 }
 \examples{

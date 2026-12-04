@@ -15,20 +15,19 @@ stats_card(
 )
 }
 \arguments{
-\item{stats}{The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
+\item{stats}{The statistics: what \code{\link[=collect_stats]{collect_stats()}} or \code{\link[=read_stats]{read_stats()}} return, or the folder of
 the history.}
 
-\item{file}{The card: a `.png` or an `.svg` file. `NULL` returns the SVG code instead.}
+\item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{`"dark"` or `"light"`: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
 
-\item{days}{Count the traffic and runs of the last `days` days, up to the last full day
+\item{days}{Count the traffic and runs of the last \code{days} days, up to the last full day
 collected: the day before the collection, which GitHub was still counting.}
 
-\item{panels}{One to three charts: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
-`"top_cloned"`, `"top_starred"` and `"languages"`, or those of the other cards. By default
-`c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
-"languages")` without.}
+\item{panels}{One to three charts: \code{"views"}, \code{"clones"}, \code{"actions"}, \code{"top_viewed"},
+\code{"top_cloned"}, \code{"top_starred"} and \code{"languages"}, or those of the other cards. By default
+\code{c("views", "clones", "top_viewed")} with traffic, \code{c("actions", "top_starred", "languages")} without.}
 
 \item{title}{The title, by default the user name.}
 
@@ -36,27 +35,28 @@ collected: the day before the collection, which GitHub was still counting.}
 high-resolution screens.}
 }
 \value{
-The file, invisibly, or the SVG code when `file` is `NULL`.
+The file, invisibly, or the SVG code when \code{file} is \code{NULL}.
 }
 \description{
-Draws the statistics that [collect_stats()] collects as a card for a GitHub profile: a row of
+Draws the statistics that \code{\link[=collect_stats]{collect_stats()}} collects as a card for a GitHub profile: a row of
 key figures and up to three charts, as a PNG or an SVG file, in a dark or a light mode.
 }
 \details{
 The key figures are the repositories and their stars; the page views and clones of the last
-`days` days, or the forks when there is no traffic; the downloads of release files; and the
-GitHub Actions runs of the last `days` days. Each chart is one of:
+\code{days} days, or the forks when there is no traffic; the downloads of release files; and the
+GitHub Actions runs of the last \code{days} days. Each chart is one of:
+\itemize{
+\item \code{"views"}, \code{"clones"}, \code{"actions"}: page views, clones or GitHub Actions runs per day, with
+the busiest day labelled.
+\item \code{"top_viewed"}, \code{"top_cloned"}: the five repositories with the most page views or clones.
+\item \code{"top_starred"}: the five repositories with the most stars.
+\item \code{"languages"}: the number of repositories per main language, as a ring with a legend: five
+languages at most, and the rest together as "Other", each in the colour that GitHub gives
+the language.
+}
 
-* `"views"`, `"clones"`, `"actions"`: page views, clones or GitHub Actions runs per day, with
-  the busiest day labelled.
-* `"top_viewed"`, `"top_cloned"`: the five repositories with the most page views or clones.
-* `"top_starred"`: the five repositories with the most stars.
-* `"languages"`: the number of repositories per main language, as a ring with a legend: five
-  languages at most, and the rest together as "Other", each in the colour that GitHub gives
-  the language.
-
-Each card also takes the charts of the others: [contributions_card()], [activity_card()],
-[visitors_card()], [actions_card()] and [code_card()] list theirs.
+Each card also takes the charts of the others: \code{\link[=contributions_card]{contributions_card()}}, \code{\link[=activity_card]{activity_card()}},
+\code{\link[=visitors_card]{visitors_card()}}, \code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}} list theirs.
 
 Clones include automated ones (GitHub Actions runs, package builders, app deployments), and
 a card with traffic says so under the charts. Repositories that were not in the last
@@ -64,11 +64,12 @@ collection (deleted, made private) are left out.
 }
 \examples{
 stats_card(example_stats(), tempfile(fileext = ".png"))
-stats_card(example_stats(), tempfile(fileext = ".svg"), theme = "light",
-           panels = c("views", "top_starred", "languages"))
+card <- stats_card(example_stats(), tempfile(fileext = ".svg"), theme = "light",
+                   panels = c("views", "top_starred", "languages"))
+view_card(card, "plots")
 }
 \seealso{
-[contributions_card()], [activity_card()], [visitors_card()], [actions_card()] and
-  [code_card()] draw the other cards, and [use_rghcard_action()] refreshes them on your
-  profile.
+\code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=contributions_card]{contributions_card()}},
+\code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}}, \code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}} draw the other
+cards, and \code{\link[=use_rghcard_action]{use_rghcard_action()}} refreshes them on your profile.
 }

@@ -7,7 +7,7 @@
 traffic_range(rows)
 }
 \arguments{
-\item{rows}{The rows of the traffic, a data frame with `repo` and `date`.}
+\item{rows}{The rows of the traffic, a data frame with \code{repo} and \code{date}.}
 }
 \value{
 The first and the last day, dates.

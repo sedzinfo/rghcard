@@ -14,16 +14,15 @@ contributions_card(
 )
 }
 \arguments{
-\item{stats}{The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
+\item{stats}{The statistics: what \code{\link[=collect_stats]{collect_stats()}} or \code{\link[=read_stats]{read_stats()}} return, or the folder of
 the history.}
 
-\item{file}{The card: a `.png` or an `.svg` file. `NULL` returns the SVG code instead.}
+\item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{`"dark"` or `"light"`: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
 
-\item{panels}{One to three charts: `"contributions"`, `"commit_languages"` and `"languages"`,
-or those of the other cards. By default `c("contributions", "commit_languages",
-"languages")`.}
+\item{panels}{One to three charts: \code{"contributions"}, \code{"commit_languages"} and \code{"languages"},
+or those of the other cards. By default \code{c("contributions", "commit_languages", "languages")}.}
 
 \item{title}{The title, by default the user name.}
 
@@ -31,10 +30,10 @@ or those of the other cards. By default `c("contributions", "commit_languages",
 high-resolution screens.}
 }
 \value{
-The file, invisibly, or the SVG code when `file` is `NULL`.
+The file, invisibly, or the SVG code when \code{file} is \code{NULL}.
 }
 \description{
-Draws the contributions that [collect_stats()] collects, the numbers of the contribution graph
+Draws the contributions that \code{\link[=collect_stats]{collect_stats()}} collects, the numbers of the contribution graph
 of a GitHub profile, as a card: a row of key figures and up to three charts, as a PNG or an
 SVG file, in a dark or a light mode.
 }
@@ -43,24 +42,27 @@ The key figures are the contributions since the user joined GitHub and in the 12
 before the collection, the commits, and the current and the longest streak of days with
 contributions. A streak still runs on the day of the collection when that day has no
 contribution yet. By default the charts are:
-
-* `"contributions"`: the contributions per month in the 12 full months before the
-  collection, with the busiest month labelled.
-* `"commit_languages"`: the commits per main language of their repositories, as a ring with a
-  legend: five languages at most, and the rest together as "Other", each in the colour that
-  GitHub gives the language.
-* `"languages"`: the repositories per main language, as the same kind of ring.
+\itemize{
+\item \code{"contributions"}: the contributions per month in the 12 full months before the
+collection, with the busiest month labelled.
+\item \code{"commit_languages"}: the commits per main language of their repositories, as a ring with a
+legend: five languages at most, and the rest together as "Other", each in the colour that
+GitHub gives the language.
+\item \code{"languages"}: the repositories per main language, as the same kind of ring.
+}
 
 Contributions are what the contribution graph of a GitHub profile counts, in UTC days:
 commits, issues, pull requests, reviews, discussions, and new and forked repositories, with
 the private ones as bare numbers when the profile shows them. The commits and their languages
-are those in public repositories, unless [collect_stats()] was asked for the private ones.
+are those in public repositories, unless \code{\link[=collect_stats]{collect_stats()}} was asked for the private ones.
 }
 \examples{
 contributions_card(example_stats(), tempfile(fileext = ".png"))
-contributions_card(example_stats(), tempfile(fileext = ".svg"), theme = "light")
+card <- contributions_card(example_stats(), tempfile(fileext = ".svg"), theme = "light")
+view_card(card, "plots")
 }
 \seealso{
-[stats_card()] draws the repositories and their traffic, [activity_card()] the kinds
-  of contributions, and [use_rghcard_action()] refreshes the cards on your profile.
+\code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=stats_card]{stats_card()}} draws the
+repositories and their traffic, \code{\link[=activity_card]{activity_card()}} the kinds of contributions, and
+\code{\link[=use_rghcard_action]{use_rghcard_action()}} refreshes the cards on your profile.
 }

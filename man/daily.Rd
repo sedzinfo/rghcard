@@ -7,17 +7,17 @@
 daily(df, start, end, value = NULL)
 }
 \arguments{
-\item{df}{Rows with a `date`, as text.}
+\item{df}{Rows with a \code{date}, as text.}
 
 \item{start, end}{The first and the last day, dates.}
 
-\item{value}{The column to total, or `NULL` to count the rows.}
+\item{value}{The column to total, or \code{NULL} to count the rows.}
 }
 \value{
-A data frame of `date` and `value`, one row per day.
+A data frame of \code{date} and \code{value}, one row per day.
 }
 \description{
-Totals the rows of each day from `start` to `end`, with 0 on the days without rows.
+Totals the rows of each day from \code{start} to \code{end}, with 0 on the days without rows.
 }
 \examples{
 views <- data.frame(date = c("2026-12-01", "2026-12-03", "2026-12-03"), count = c(5, 2, 4))

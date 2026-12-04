@@ -10,7 +10,7 @@ vignette: >
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%")
-# a card in the page, as an SVG that scales with it: what stats_card() draws as a PNG
+# a card in the page, as an SVG that scales with it: what stats_card() writes to a file
 show_card <- function(...) knitr::raw_html(rghcard::stats_card(..., file = NULL))
 ```
 
@@ -36,11 +36,11 @@ stats <- example_stats()
 ```
 
 `example_stats()` returns the made-up statistics of a user named `example-user`, collected on 3
-December 2026, so that this article runs without a token. `stats_card()` draws their card, as a
-PNG or an SVG file:
+December 2026, so that this article runs without a token. `stats_card()` draws their card, as an
+SVG or a PNG file:
 
 ```{r card, eval = FALSE}
-stats_card(stats, "rghcard-stats.png")
+stats_card(stats, "rghcard-stats.svg")
 ```
 
 ```{r card-show, echo = FALSE}
@@ -88,7 +88,7 @@ day at either end of the history with the traffic of half as many repositories a
 to it, or fewer, is left out, so that it does not look like a quiet day.
 
 ```{r days, eval = FALSE}
-stats_card(stats, "rghcard-stats.png", days = 14)
+stats_card(stats, "rghcard-stats.svg", days = 14)
 ```
 
 ```{r days-show, echo = FALSE}
@@ -112,13 +112,14 @@ The card has up to three charts, side by side. `panels` chooses them, from:
   card](contributions-card.html#the-charts) has the same kind of ring for the commits.
 * `"contributions"` and `"commit_languages"`: the charts of [the contributions
   card](contributions-card.html), and those of the other cards, which [More
-  cards](more-cards.html) lists.
+  cards](more-cards.html) lists. [Draw the cards in R](cards-in-r.html#choose-the-charts) has all
+  23 in one table.
 
 By default the card shows the page views and the clones per day, and the most viewed
 repositories. It fits one to three charts; the fewer, the wider:
 
 ```{r panels, eval = FALSE}
-stats_card(stats, "rghcard-stats.png",
+stats_card(stats, "rghcard-stats.svg",
            panels = c("actions", "top_starred"))
 ```
 
@@ -150,7 +151,7 @@ runs, the most starred repositories and the languages as its charts:
 ```{r public, eval = FALSE}
 # dir = NULL keeps nothing on disk
 octocat <- collect_stats(user = "octocat", dir = NULL)
-stats_card(octocat, "octocat-stats.png")
+stats_card(octocat, "octocat-stats.svg")
 ```
 
 ```{r public-show, echo = FALSE}
@@ -171,11 +172,12 @@ runs is shorter: one collection reads the runs of the last 14 days.
 * `title` replaces the user name and the name of the card at the top left.
 * `width` is the width of the card in pixels, 900 by default; its height follows. A PNG has twice
   as many pixels, so that it stays sharp on high-resolution screens.
-* `file` names the file: a `.png`, or an `.svg` that keeps the tooltips. `file = NULL` returns the
-  SVG code, which is how this article puts the cards in the page.
+* `file` names the file: an `.svg`, sharp at any size and with the tooltips where a web page shows
+  it, or a `.png`, for places that take no SVG files. `file = NULL` returns the SVG code, which is
+  how this article puts the cards in the page.
 
 ```{r light, eval = FALSE}
-stats_card(stats, "rghcard-stats-light.png", theme = "light",
+stats_card(stats, "rghcard-stats-light.svg", theme = "light",
            title = "My repositories")
 ```
 

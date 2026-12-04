@@ -9,13 +9,13 @@ read_table(dir, name)
 \arguments{
 \item{dir}{The folder of the history.}
 
-\item{name}{The name of a table of the history, such as `"repos"` or `"views"`.}
+\item{name}{The name of a table of the history, such as \code{"repos"} or \code{"views"}.}
 }
 \value{
 A data frame, without rows when the file does not exist.
 }
 \description{
-Reads a table of the history from its CSV file in `dir`, with the columns and the
+Reads a table of the history from its CSV file in \code{dir}, with the columns and the
 types of the table.
 }
 \examples{

@@ -7,13 +7,13 @@
 streaks(contrib, today)
 }
 \arguments{
-\item{contrib}{The contributions, a data frame of `date` and `count`.}
+\item{contrib}{The contributions, a data frame of \code{date} and \code{count}.}
 
 \item{today}{The day of the collection.}
 }
 \value{
-A list of two streaks, `current` and `longest`, each a list of its first day `start`,
-  its last day `end` and its `length` in days: `NA`, `NA` and 0 when there is none.
+A list of two streaks, \code{current} and \code{longest}, each a list of its first day \code{start},
+its last day \code{end} and its \code{length} in days: \code{NA}, \code{NA} and 0 when there is none.
 }
 \description{
 A streak is a run of days in a row with at least one contribution. The current

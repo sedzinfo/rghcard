@@ -10,10 +10,10 @@ read_meta(dir)
 \item{dir}{The folder of the history.}
 }
 \value{
-A list with `user`, `updated` and `joined`, each `NA` where unknown.
+A list with \code{user}, \code{updated} and \code{joined}, each \code{NA} where unknown.
 }
 \description{
-Reads `meta.csv` of the history: the user, the day of the last collection and the
+Reads \code{meta.csv} of the history: the user, the day of the last collection and the
 day the user joined GitHub.
 }
 \examples{

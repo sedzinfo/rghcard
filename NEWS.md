@@ -1,3 +1,24 @@
+# rghcard (development version)
+
+* `view_card()` shows a card in the Viewer pane of RStudio or Positron, as a web page that tells
+  the value of each column and bar when you point at it, or in the Plots pane, as a picture drawn
+  again to the size of the pane when it is resized. It takes what the card functions return: the
+  file of a card, SVG or PNG, or its SVG code. The examples of the card functions show their
+  cards with it, so the help pages on the website show them too.
+* A new article, [Draw the cards in R](https://sedzinfo.github.io/rghcard/articles/cards-in-r.html),
+  goes through drawing the cards on your own computer, step by step: installing rghcard, trying
+  the cards on made-up statistics, seeing them in the Viewer or the Plots pane, a token for
+  your own statistics, choosing the charts from all 23, the formats, keeping the history, charts
+  of your own from it with base R, and the cards on your profile without the GitHub Action.
+* The help pages show their links, code and lists, where they showed the Markdown they are
+  written in, such as `[collect_stats()]` and backticks.
+* When GitHub refuses a token, `collect_stats()` gives the pages of both kinds of token,
+  fine-grained and classic, and `gitcreds::gitcreds_set()` for the git credential store.
+* The documentation was checked against the package: the articles on the contributions and the
+  statistics cards draw SVG files, as the others do; the README asks for R 4.1 or newer, which gh
+  needs; the README and the articles link to the table of all 23 charts; and the description of
+  the action names the cards of rghcard 0.4.0.
+
 # rghcard 0.4.0
 
 * Four new cards, so that each card stays uncluttered:

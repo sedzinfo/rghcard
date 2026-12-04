@@ -7,10 +7,10 @@
 star_months(d)
 }
 \arguments{
-\item{d}{The numbers of the card, from [card_data()].}
+\item{d}{The numbers of the card, from \code{\link[=card_data]{card_data()}}.}
 }
 \value{
-A data frame of `date`, the first day of each month, and `value`.
+A data frame of \code{date}, the first day of each month, and \code{value}.
 }
 \description{
 Counts the stars given up to the end of each of the 12 full months of the

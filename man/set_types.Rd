@@ -9,14 +9,14 @@ set_types(df, name)
 \arguments{
 \item{df}{A data frame.}
 
-\item{name}{The name of a table of the history, such as `"repos"` or `"views"`.}
+\item{name}{The name of a table of the history, such as \code{"repos"} or \code{"views"}.}
 }
 \value{
 The data frame, with the columns of the table and without row names.
 }
 \description{
 Puts the columns of a table of the history in their order and gives them their
-types. A column that `df` lacks is added as `NA`, and a column that the table does not have is
+types. A column that \code{df} lacks is added as \code{NA}, and a column that the table does not have is
 dropped.
 }
 \examples{

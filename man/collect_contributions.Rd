@@ -9,23 +9,23 @@ collect_contributions(user, token, include_private, include_forks, today)
 \arguments{
 \item{user}{GitHub user name.}
 
-\item{token}{GitHub token, or `NULL` for the one that gh finds.}
+\item{token}{GitHub token, or \code{NULL} for the one that gh finds.}
 
 \item{include_private, include_forks}{Keep the commits in private repositories, and in forks?}
 
 \item{today}{The day of the collection, the last day kept.}
 }
 \value{
-A list with `contributions` (a data frame of `date` and `count`, one row per day),
-  `commits` (a data frame of `year`, `owner`, `repo`, `private`, `language` and `commits`, one
-  row per repository and year), `contribution_types` (a data frame of `year` and the
-  contributions of each type in it: `commits`, `issues`, `pull_requests`, `reviews`,
-  `repositories` created and `private` ones, which the token sees as bare numbers) and `joined`
-  (the day the user joined GitHub). `NULL` when the API does not answer a query, as without a
-  token: a part of the contributions would be wrong.
+A list with \code{contributions} (a data frame of \code{date} and \code{count}, one row per day),
+\code{commits} (a data frame of \code{year}, \code{owner}, \code{repo}, \code{private}, \code{language} and \code{commits}, one
+row per repository and year), \code{contribution_types} (a data frame of \code{year} and the
+contributions of each type in it: \code{commits}, \code{issues}, \code{pull_requests}, \code{reviews},
+\code{repositories} created and \code{private} ones, which the token sees as bare numbers) and \code{joined}
+(the day the user joined GitHub). \code{NULL} when the API does not answer a query, as without a
+token: a part of the contributions would be wrong.
 }
 \description{
-Reads from GitHub's GraphQL API the contributions of `user` on each day since they
+Reads from GitHub's GraphQL API the contributions of \code{user} on each day since they
 joined GitHub, their contributions of each type per year, and their commits per repository and
 year, one year per query. The API answers any token but none without one.
 }

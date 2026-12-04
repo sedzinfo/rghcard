@@ -7,18 +7,18 @@
 card_snippet(themes, cards, format)
 }
 \arguments{
-\item{themes}{`"dark"`, `"light"` or both.}
+\item{themes}{\code{"dark"}, \code{"light"} or both.}
 
-\item{cards}{The cards, such as `c("contributions", "stats")`, in the order to show them.}
+\item{cards}{The cards, such as \code{c("contributions", "stats")}, in the order to show them.}
 
-\item{format}{`"svg"`, `"png"` or both.}
+\item{format}{\code{"svg"}, \code{"png"} or both.}
 }
 \value{
 A character string of HTML.
 }
 \description{
 The HTML that shows the cards in a README, one after the other. With both themes, a
-`<picture>` element shows each reader the card of their GitHub mode; with one theme, an `<img>`
+\verb{<picture>} element shows each reader the card of their GitHub mode; with one theme, an \verb{<img>}
 element shows its card. Cards drawn in both formats are shown as SVG.
 }
 \examples{

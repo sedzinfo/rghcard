@@ -7,13 +7,13 @@
 contribution_data(stats, updated)
 }
 \arguments{
-\item{stats}{Statistics, an `rghcard_stats` object.}
+\item{stats}{Statistics, an \code{rghcard_stats} object.}
 
 \item{updated}{The day of the collection.}
 }
 \value{
-A list: `contributions`, `months` (a data frame of `date`, the first day of each month,
-  and `value`), `streaks` (from [streaks()]), `joined` and `commits`.
+A list: \code{contributions}, \code{months} (a data frame of \code{date}, the first day of each month,
+and \code{value}), \code{streaks} (from \code{\link[=streaks]{streaks()}}), \code{joined} and \code{commits}.
 }
 \description{
 The contributions up to the day of the collection, their totals in each of the 12

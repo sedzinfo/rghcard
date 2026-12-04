@@ -10,7 +10,7 @@ period_text(n)
 \item{n}{The number of days.}
 }
 \value{
-`"last day"`, or `"last n days"` with the number.
+\code{"last day"}, or \code{"last n days"} with the number.
 }
 \description{
 The words under the key figures and over the charts that cover the days of the

@@ -7,12 +7,12 @@
 \method{print}{rghcard_stats}(x, ...)
 }
 \arguments{
-\item{x}{Statistics, from [collect_stats()], [read_stats()] or [example_stats()].}
+\item{x}{Statistics, from \code{\link[=collect_stats]{collect_stats()}}, \code{\link[=read_stats]{read_stats()}} or \code{\link[=example_stats]{example_stats()}}.}
 
 \item{...}{Not used.}
 }
 \value{
-`x`, invisibly.
+\code{x}, invisibly.
 }
 \description{
 Prints a summary of the statistics: the user and the day of the last collection,
@@ -21,4 +21,7 @@ of rows of each table.
 }
 \examples{
 print(example_stats())
+}
+\seealso{
+\code{\link[=collect_stats]{collect_stats()}} describes each table of the statistics.
 }

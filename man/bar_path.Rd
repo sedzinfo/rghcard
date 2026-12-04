@@ -16,7 +16,7 @@ bar_path(x, y, len, h, fill, tip)
 \item{tip}{The text of the tooltip.}
 }
 \value{
-A `<path>` element, as a character string.
+A \verb{<path>} element, as a character string.
 }
 \description{
 A bar with a rounded end of 4 pixels, or less in a thin or short bar, and a square

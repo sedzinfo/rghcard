@@ -7,7 +7,7 @@
 visitors_tiles(d)
 }
 \arguments{
-\item{d}{The numbers of the card, from [card_data()].}
+\item{d}{The numbers of the card, from \code{\link[=card_data]{card_data()}}.}
 }
 \value{
 A list of key figures, each a list of its name, its value and what it covers.

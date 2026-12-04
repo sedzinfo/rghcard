@@ -7,13 +7,13 @@
 or_na(x)
 }
 \arguments{
-\item{x}{A value of an answer, or `NULL`.}
+\item{x}{A value of an answer, or \code{NULL}.}
 }
 \value{
-A number, or `NA`.
+A number, or \code{NA}.
 }
 \description{
-A number of an answer of GitHub, such as the followers of a user, or `NA` when the
+A number of an answer of GitHub, such as the followers of a user, or \code{NA} when the
 answer lacks it.
 }
 \examples{

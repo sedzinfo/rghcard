@@ -17,8 +17,8 @@ fit_text(x, size, width)
 The texts that fit as they are, and the others cut short.
 }
 \description{
-Cuts a text short, with an ellipsis, where [text_width()] says that it would be
-wider than `width`.
+Cuts a text short, with an ellipsis, where \code{\link[=text_width]{text_width()}} says that it would be
+wider than \code{width}.
 }
 \examples{
 rghcard:::fit_text(c("rwf", "a-repository-with-a-long-name"), 12, 120)

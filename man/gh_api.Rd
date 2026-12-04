@@ -7,17 +7,17 @@
 gh_api(endpoint, ..., token = NULL)
 }
 \arguments{
-\item{endpoint}{The endpoint, such as `"/user"` or `"POST /graphql"`. Its placeholders take
-the values of the same names in `...`.}
+\item{endpoint}{The endpoint, such as \code{"/user"} or \code{"POST /graphql"}. Its placeholders take
+the values of the same names in \code{...}.}
 
 \item{...}{The values of the placeholders and the parameters of the request, passed to
-[gh::gh()].}
+\code{\link[gh:gh]{gh::gh()}}.}
 
-\item{token}{GitHub token, or `NULL` for the one that gh finds.}
+\item{token}{GitHub token, or \code{NULL} for the one that gh finds.}
 }
 \value{
-The answer of GitHub, as [gh::gh()] returns it. An answer with an error stops with the
-  error of gh.
+The answer of GitHub, as \code{\link[gh:gh]{gh::gh()}} returns it. An answer with an error stops with the
+error of gh.
 }
 \description{
 Every call of the package to the GitHub API goes through this function, so that

@@ -7,13 +7,16 @@
 example_stats()
 }
 \value{
-An `rghcard_stats` object, like [read_stats()] returns.
+An \code{rghcard_stats} object, like \code{\link[=read_stats]{read_stats()}} returns.
 }
 \description{
-Statistics of a made-up user, `example-user`, with 30 days of traffic and contributions since
-March 2019: to try the cards without a token, from [contributions_card()] and [stats_card()] to
-[activity_card()], [visitors_card()], [actions_card()] and [code_card()].
+Statistics of a made-up user, \code{example-user}, with 30 days of traffic and contributions since
+March 2019: to try the cards without a token, from \code{\link[=contributions_card]{contributions_card()}} and \code{\link[=stats_card]{stats_card()}} to
+\code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}}, \code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}}.
 }
 \examples{
 example_stats()
+}
+\seealso{
+\code{\link[=collect_stats]{collect_stats()}} collects your own statistics, and \code{\link[=read_stats]{read_stats()}} reads them again.
 }

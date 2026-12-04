@@ -15,7 +15,7 @@ A character vector.
 \description{
 Numbers as the key figures of the cards show them: in full under 1,000, such as 7
 and 999, and from there with one decimal and K, M or B, such as 1.3K, 12.9K and 4.2M, without
-the decimal from 100 on, such as 456K. A number that would round to 1000K is 1M. `NA` is a
+the decimal from 100 on, such as 456K. A number that would round to 1000K is 1M. \code{NA} is a
 dash.
 }
 \examples{

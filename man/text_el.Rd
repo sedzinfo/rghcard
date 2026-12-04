@@ -17,13 +17,13 @@ text_el(x, y, label, size, fill, weight = 400, anchor = "start")
 
 \item{weight}{The font weight: 400, or 600 for bold.}
 
-\item{anchor}{`"start"`, `"middle"` or `"end"`: the part of the text that is at `x`.}
+\item{anchor}{\code{"start"}, \code{"middle"} or \code{"end"}: the part of the text that is at \code{x}.}
 }
 \value{
-A `<text>` element, as a character string.
+A \verb{<text>} element, as a character string.
 }
 \description{
-A `<text>` element at `x` and `y`, with its text escaped by [esc()].
+A \verb{<text>} element at \code{x} and \code{y}, with its text escaped by \code{\link[=esc]{esc()}}.
 }
 \examples{
 rghcard:::text_el(24, 46, "R & Python", 20, "#e6edf3", 600)

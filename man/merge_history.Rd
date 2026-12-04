@@ -9,13 +9,13 @@ merge_history(old, new, name)
 \arguments{
 \item{old, new}{The rows the history has, and the rows of a new collection.}
 
-\item{name}{The name of a table of the history, such as `"repos"` or `"views"`.}
+\item{name}{The name of a table of the history, such as \code{"repos"} or \code{"views"}.}
 }
 \value{
 The table, a data frame.
 }
 \description{
-Adds the rows of `new` to those of `old` and sorts them by the key of the table. A
+Adds the rows of \code{new} to those of \code{old} and sorts them by the key of the table. A
 row with the key of an older one replaces it: the traffic of the current day is still counting
 when it is read, and the next collection brings the full day.
 }
