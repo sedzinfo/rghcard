@@ -5,6 +5,10 @@
   again to the size of the pane when it is resized. It takes what the card functions return: the
   file of a card, SVG or PNG, or its SVG code. The examples of the card functions show their
   cards with it, so the help pages on the website show them too.
+* A new article, [Cards from a user name](https://sedzinfo.github.io/rghcard/articles/user-cards.html),
+  draws the cards of any GitHub user from their user name: in a few lines of R, in a function of
+  your own and in a Shiny app where anyone types a user name and sees the card, with what a user
+  name brings without a token, with one, and with the user's own.
 * A new article, [Draw the cards in R](https://sedzinfo.github.io/rghcard/articles/cards-in-r.html),
   goes through drawing the cards on your own computer, step by step: installing rghcard, trying
   the cards on made-up statistics, seeing them in the Viewer or the Plots pane, a token for
@@ -18,6 +22,8 @@
   statistics cards draw SVG files, as the others do; the README asks for R 4.1 or newer, which gh
   needs; the README and the articles link to the table of all 23 charts; and the description of
   the action names the cards of rghcard 0.4.0.
+* The axis of a column chart counts in whole numbers: up to 2, it had lines at the halves, which
+  it labelled 0, 1, 1, 1, 2, as on the stars of a code card with 2 stars.
 
 # rghcard 0.4.0
 

@@ -180,7 +180,8 @@ public; `include_private = TRUE` and `include_forks = TRUE` bring them in.
 For another user, `collect_stats()` collects the public statistics only: repositories, stars,
 forks, languages, release downloads, GitHub Actions runs and contributions. Their statistics card
 then shows other figures and charts, which [The statistics card](stats-card.html#without-traffic)
-shows.
+shows, and [Cards from a user name](user-cards.html) draws the cards of any user from their user
+name, in R or in a Shiny app.
 
 ```{r octocat, eval = FALSE}
 # dir = NULL keeps nothing on disk

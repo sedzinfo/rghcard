@@ -1221,8 +1221,9 @@ text_el <- function(x, y, label, size, fill, weight = 400, anchor = "start") {
 # COLUMNS
 ##########################################################################################
 #' @title Columns per day or month as SVG code
-#' @description Draws a column chart: a hairline grid, columns with rounded tops and square feet,
-#' 2 pixels apart, the busiest day or month labelled, and the first and the last under the axis;
+#' @description Draws a column chart: a hairline grid at whole numbers, columns with rounded tops
+#' and square feet, 2 pixels apart, the busiest day or month labelled, and the first and the last
+#' under the axis;
 #' or, for named columns such as the days of the week, each name under its column.
 #' Each column has its day or month and its value as a tooltip, where the SVG itself is shown, not
 #' a PNG of it.
@@ -1255,7 +1256,10 @@ columns_svg <- function(data, x, w, col, unit, by = "day") {
                                           day = "Nothing on these days", label = "Nothing yet"),
                    12, col$muted, anchor = "middle"))
   }
+  # the values are counts, so whole numbers only: up to 2, pretty() would step by a half, and the
+  # labels, written as whole numbers, would read 0, 1, 1, 1, 2
   ticks <- pretty(c(0, max(v)), n = 3)
+  if (any(ticks != round(ticks))) ticks <- seq(0, ceiling(max(v)))
   ticks <- ticks[ticks >= 0]
   top <- max(ticks)
   labels <- fmt_axis(ticks)

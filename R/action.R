@@ -101,7 +101,7 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
 #' @param cards The cards, such as `c("contributions", "stats")`, in the order to show them.
 #' @param format `"svg"`, `"png"` or both.
 #' @return A character string of HTML.
-#' @keywords internal
+#' @export
 #' @examples
 #' cat(rghcard:::card_snippet(c("dark", "light"), c("contributions", "stats"), "svg"))
 #' cat(rghcard:::card_snippet("dark", "activity", "png"))

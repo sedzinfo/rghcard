@@ -50,6 +50,7 @@ articles:
     contents:
       - rghcard
       - cards-in-r
+      - user-cards
       - contributions-card
       - stats-card
       - more-cards

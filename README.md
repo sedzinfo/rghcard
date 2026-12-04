@@ -244,12 +244,13 @@ stats_card(stats, "card.png", days = 14, panels = c("views", "top_cloned", "lang
 # the public statistics and the contributions of another user
 octocat <- collect_stats(user = "octocat", dir = "octocat-data")
 contributions_card(octocat, "octocat.svg")
+view_card(stats_card(octocat, file = NULL))               # a card without a file
 
 # the workflow, from R: writes .github/workflows/rghcard.yml into your profile repository
 use_rghcard_action("path/to/your/profile/repository")
 ```
 
-The [Get started](https://sedzinfo.github.io/rghcard/articles/rghcard.html) article shows the cards and how to put them on your profile, and [Draw the cards in R](https://sedzinfo.github.io/rghcard/articles/cards-in-r.html) goes through doing it in R, step by step: the token, the charts, the history and charts of your own from it. [The contributions card](https://sedzinfo.github.io/rghcard/articles/contributions-card.html), [The statistics card](https://sedzinfo.github.io/rghcard/articles/stats-card.html) and [More cards](https://sedzinfo.github.io/rghcard/articles/more-cards.html) explain each number and chart, and the [help pages](https://sedzinfo.github.io/rghcard/reference/) every option.
+The [Get started](https://sedzinfo.github.io/rghcard/articles/rghcard.html) article shows the cards and how to put them on your profile, and [Draw the cards in R](https://sedzinfo.github.io/rghcard/articles/cards-in-r.html) goes through doing it in R, step by step: the token, the charts, the history and charts of your own from it. [Cards from a user name](https://sedzinfo.github.io/rghcard/articles/user-cards.html) draws the cards of any user from their user name, in R or in a Shiny app. [The contributions card](https://sedzinfo.github.io/rghcard/articles/contributions-card.html), [The statistics card](https://sedzinfo.github.io/rghcard/articles/stats-card.html) and [More cards](https://sedzinfo.github.io/rghcard/articles/more-cards.html) explain each number and chart, and the [help pages](https://sedzinfo.github.io/rghcard/reference/) every option.
 
 ---
 

@@ -319,14 +319,18 @@ started](rghcard.html#on-your-github-profile) sets it up.
 
 ### Another user
 
-For another user, `collect_stats()` collects what GitHub shows everyone: repositories, stars,
-forks, languages, release downloads, GitHub Actions runs and contributions, but no page views,
-clones or visitors. `dir = NULL` keeps nothing on disk:
+For another user, `collect_stats()` collects what GitHub shows to everyone with a token:
+repositories, stars, forks, languages, release downloads, GitHub Actions runs and contributions,
+but no page views, clones or visitors, nor when each star came. `dir = NULL` keeps nothing on
+disk:
 
 ```{r octocat, eval = FALSE}
 octocat <- collect_stats(user = "octocat", dir = NULL)
-code_card(octocat, "octocat-code.svg")
+view_card(stats_card(octocat, file = NULL))
 ```
+
+[Cards from a user name](user-cards.html) goes through it, with what a user name brings without
+a token, and a Shiny app that draws the card of any user name.
 
 ## Charts of your own
 

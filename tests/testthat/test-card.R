@@ -91,6 +91,20 @@ test_that("bars have tooltips, and the card has no ids to clash with another one
   expect_equal(tip_text("x", 1284, c("star", "stars")), "x: 1,284 stars")
 })
 
+test_that("the axis of a column chart counts in whole numbers", {
+  axis <- function(values) {
+    data <- data.frame(date = as.Date("2026-12-01") + seq_along(values) - 1, value = values)
+    svg <- columns_svg(data, 24, 260, card_colors("dark"), c("star", "stars"))
+    found <- regmatches(svg, gregexpr('font-size="10"[^>]*text-anchor="end">[0-9,]+<', svg))[[1]]
+    sub('.*>([0-9,]+)<$', "\\1", found)
+  }
+  # pretty() steps by a half up to 2, which whole-number labels would write as 0, 1, 1, 1, 2
+  expect_equal(axis(c(2, 2, 2)), c("0", "1", "2"))
+  expect_equal(axis(c(0, 1, 1)), c("0", "1"))
+  expect_equal(axis(c(1, 3, 4)), c("0", "1", "2", "3", "4"))
+  expect_equal(axis(c(5, 60, 12)), c("0", "20", "40", "60"))
+})
+
 test_that("a day at either end with the traffic of few repositories is left out", {
   day <- function(date, repos) data.frame(repo = repos, date = date)
   rows <- rbind(day("2026-11-18", "a"), day("2026-11-19", c("a", "b", "c")),
