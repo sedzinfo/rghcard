@@ -102,7 +102,7 @@ In a public profile repository, the cards and `rghcard-data/` are public: the pa
 
 ## Installation
 
-To draw cards on your computer, or to set up the workflow from R.
+Only for using rghcard in R: to draw cards on your computer, or to set up the workflow from R. [The cards on your GitHub profile](#the-cards-on-your-github-profile) need none of this.
 
 ### 1. Install R
 
