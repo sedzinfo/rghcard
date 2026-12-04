@@ -15,7 +15,9 @@
 #' * `"languages"`: the number of repositories per main language, as a ring with a legend: five
 #'   languages at most, and the rest together as "Other", each in the colour that GitHub gives
 #'   the language.
-#' * `"contributions"`, `"commit_languages"`: the charts of [contributions_card()].
+#'
+#' Each card also takes the charts of the others: [contributions_card()], [activity_card()],
+#' [visitors_card()], [actions_card()] and [code_card()] list theirs.
 #'
 #' Clones include automated ones (GitHub Actions runs, package builders, app deployments), and
 #' a card with traffic says so under the charts. Repositories that were not in the last
@@ -26,16 +28,17 @@
 #' @param theme `"dark"` or `"light"`: the colours of GitHub's dark or light mode.
 #' @param days Count the traffic and runs of the last `days` days, up to the last full day
 #'   collected: the day before the collection, which GitHub was still counting.
-#' @param panels One to three charts, from `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
-#'   `"top_cloned"`, `"top_starred"`, `"languages"`, `"contributions"` and `"commit_languages"`.
-#'   By default `c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
+#' @param panels One to three charts: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
+#'   `"top_cloned"`, `"top_starred"` and `"languages"`, or those of the other cards. By default
+#'   `c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
 #'   "languages")` without.
 #' @param title The title, by default the user name.
 #' @param width Width of the card in pixels. A PNG has twice as many, to stay sharp on
 #'   high-resolution screens.
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
-#' @seealso [contributions_card()] draws the contributions, and [use_rghcard_action()] refreshes
-#'   both cards on your profile every week.
+#' @seealso [contributions_card()], [activity_card()], [visitors_card()], [actions_card()] and
+#'   [code_card()] draw the other cards, and [use_rghcard_action()] refreshes them on your
+#'   profile.
 #' @export
 #' @examples
 #' stats_card(example_stats(), tempfile(fileext = ".png"))
@@ -71,11 +74,11 @@ stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
 #' are those in public repositories, unless [collect_stats()] was asked for the private ones.
 #' @inheritParams stats_card
 #' @param panels One to three charts: `"contributions"`, `"commit_languages"` and `"languages"`,
-#'   or those of [stats_card()]. By default `c("contributions", "commit_languages",
+#'   or those of the other cards. By default `c("contributions", "commit_languages",
 #'   "languages")`.
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
-#' @seealso [stats_card()] draws the repositories and their traffic, and [use_rghcard_action()]
-#'   refreshes both cards on your profile every week.
+#' @seealso [stats_card()] draws the repositories and their traffic, [activity_card()] the kinds
+#'   of contributions, and [use_rghcard_action()] refreshes the cards on your profile.
 #' @export
 #' @examples
 #' contributions_card(example_stats(), tempfile(fileext = ".png"))
@@ -86,13 +89,163 @@ contributions_card <- function(stats = "rghcard-data", file = "rghcard-contribut
   draw_card("contributions", stats, file, match.arg(theme), 30, panels, title, width)
 }
 ##########################################################################################
+# ACTIVITY CARD
+##########################################################################################
+#' @title Draw a GitHub activity card
+#' @description Draws how a GitHub user contributes, from what [collect_stats()] collects: their
+#' pull requests, issues, reviews and new repositories, the days of the week they work on, and
+#' the repositories they commit to most, as a card for a GitHub profile, a PNG or an SVG file, in
+#' a dark or a light mode.
+#' @details The key figures are the pull requests, issues, reviews and repositories that the user
+#' created since they joined GitHub, as their contribution graph counts them, and their
+#' followers. By default the charts are:
+#'
+#' * `"contribution_types"`: the contributions since the user joined GitHub by type, as a ring
+#'   with a legend: commits, pull requests, issues, reviews, new repositories, and the private
+#'   contributions that the profile shows as bare numbers. Each type has a colour of its own.
+#' * `"weekdays"`: the contributions of each day of the week in the 12 full months before the
+#'   collection, as columns.
+#' * `"top_committed"`: the five repositories with the most commits of the user since they joined
+#'   GitHub, their own or those of others, whose names then start with their owner.
+#'
+#' The days are UTC days, as GitHub counts them. The contributions of each type come from the
+#' same token as the contributions, so they are what the contributions card counts.
+#' @inheritParams stats_card
+#' @param panels One to three charts: `"contribution_types"`, `"weekdays"` and `"top_committed"`,
+#'   or those of the other cards. By default all three, in that order.
+#' @return The file, invisibly, or the SVG code when `file` is `NULL`.
+#' @seealso [contributions_card()] draws the contributions themselves, and [use_rghcard_action()]
+#'   refreshes the cards on your profile.
+#' @export
+#' @examples
+#' activity_card(example_stats(), tempfile(fileext = ".svg"))
+#' activity_card(example_stats(), tempfile(fileext = ".png"), theme = "light")
+activity_card <- function(stats = "rghcard-data", file = "rghcard-activity.png",
+                          theme = c("dark", "light"), panels = NULL, title = NULL, width = 900) {
+  draw_card("activity", stats, file, match.arg(theme), 30, panels, title, width)
+}
+##########################################################################################
+# VISITORS CARD
+##########################################################################################
+#' @title Draw a GitHub visitors card
+#' @description Draws who visits the repositories of a GitHub user and where they come from, from
+#' what [collect_stats()] collects: their unique visitors and cloners, the sites that sent them
+#' and the pages they viewed, in the last 14 days, as a card for a GitHub profile, a PNG or an SVG
+#' file, in a dark or a light mode.
+#' @details GitHub gives the sites that send visitors to a repository, and its most viewed pages,
+#' only for its last 14 days as a whole, so this card covers those 14 days. The key figures are
+#' the unique visitors and cloners, the page views, the sites that sent visitors and the
+#' repositories that had any. GitHub counts the visitors of each repository on its own: someone
+#' who visits two repositories counts twice. By default the charts are:
+#'
+#' * `"visitors"`: the unique visitors of each day, as columns.
+#' * `"referrers"`: the five sites that sent the most page views, such as search engines, GitHub
+#'   itself and the sites that link to the repositories.
+#' * `"top_pages"`: the five most viewed pages of the repositories, each named by its path, without
+#'   the user name.
+#'
+#' Like the page views of [stats_card()], the visitors need a token of the user: without one the
+#' card has no numbers. The names of the visitors are never collected: GitHub does not give them.
+#' @inheritParams stats_card
+#' @param panels One to three charts: `"visitors"`, `"referrers"` and `"top_pages"`, or those of
+#'   the other cards. By default all three, in that order.
+#' @return The file, invisibly, or the SVG code when `file` is `NULL`.
+#' @seealso [stats_card()] draws the page views and clones themselves, and [use_rghcard_action()]
+#'   refreshes the cards on your profile.
+#' @export
+#' @examples
+#' visitors_card(example_stats(), tempfile(fileext = ".svg"))
+#' visitors_card(example_stats(), tempfile(fileext = ".png"), theme = "light")
+visitors_card <- function(stats = "rghcard-data", file = "rghcard-visitors.png",
+                          theme = c("dark", "light"), panels = NULL, title = NULL, width = 900) {
+  draw_card("visitors", stats, file, match.arg(theme), 14, panels, title, width)
+}
+##########################################################################################
+# ACTIONS CARD
+##########################################################################################
+#' @title Draw a GitHub Actions card
+#' @description Draws the GitHub Actions runs of the repositories of a user, from what
+#' [collect_stats()] collects: how many ran, how many succeeded and failed, how long they took
+#' and which workflows ran most, in the last `days` days, as a card for a GitHub profile, a PNG
+#' or an SVG file, in a dark or a light mode.
+#' @details The key figures are the runs, the share of the finished runs that succeeded, the runs
+#' that failed, the time the runs took and the workflows that ran. A run takes the time from its
+#' start to its end, as a clock measures it: not the minutes that GitHub bills, which add up the
+#' jobs of a run that run side by side, and are free in public repositories. Runs collected
+#' before rghcard 0.4.0 have no times. By default the charts are:
+#'
+#' * `"actions"`: the runs of each day, as columns, as on [stats_card()].
+#' * `"top_workflows"`: the five workflows with the most runs, those of the same name in several
+#'   repositories together.
+#' * `"run_time"`: the five repositories whose runs took the longest.
+#'
+#' `"top_failed"`, the five workflows with the most failed runs, can take the place of one.
+#' @inheritParams stats_card
+#' @param days Count the runs of the last `days` days, up to the last full day collected: the day
+#'   before the collection.
+#' @param panels One to three charts: `"actions"`, `"top_workflows"`, `"run_time"` and
+#'   `"top_failed"`, or those of the other cards. By default `c("actions", "top_workflows",
+#'   "run_time")`.
+#' @return The file, invisibly, or the SVG code when `file` is `NULL`.
+#' @seealso [stats_card()] counts the runs among the other statistics, and
+#'   [use_rghcard_action()] refreshes the cards on your profile.
+#' @export
+#' @examples
+#' actions_card(example_stats(), tempfile(fileext = ".svg"))
+#' actions_card(example_stats(), tempfile(fileext = ".png"), theme = "light", days = 14,
+#'              panels = c("actions", "top_failed", "run_time"))
+actions_card <- function(stats = "rghcard-data", file = "rghcard-actions.png",
+                         theme = c("dark", "light"), days = 30, panels = NULL, title = NULL,
+                         width = 900) {
+  draw_card("actions", stats, file, match.arg(theme), days, panels, title, width)
+}
+##########################################################################################
+# CODE CARD
+##########################################################################################
+#' @title Draw a GitHub code card
+#' @description Draws the code of the repositories of a user, from what [collect_stats()]
+#' collects: its size in each language, the stars over the last 12 months, and the forks and
+#' watchers, as a card for a GitHub profile, a PNG or an SVG file, in a dark or a light mode.
+#' @details The key figures are the bytes of code in the repositories, the number of languages,
+#' the stars, with those given in the last 12 months, the forks and the watchers. GitHub counts
+#' the bytes of each language as in the language bar of a repository: without documentation,
+#' vendored and generated files. By default the charts are:
+#'
+#' * `"code_languages"`: the bytes of code per language, as a ring with a legend: five
+#'   languages at most, and the rest together as "Other", each in the colour that GitHub gives
+#'   the language. The rings of the other cards count repositories or commits instead.
+#' * `"stars_history"`: the stars at the end of each of the 12 full months before the
+#'   collection, as columns. A star taken back is gone from every month: GitHub keeps only those
+#'   still given.
+#' * `"largest"`: the five repositories with the most code.
+#'
+#' `"top_forked"` and `"top_watched"`, the five repositories with the most forks or watchers,
+#' can take the place of one.
+#' @inheritParams stats_card
+#' @param panels One to three charts: `"code_languages"`, `"stars_history"`, `"largest"`,
+#'   `"top_forked"` and `"top_watched"`, or those of the other cards. By default
+#'   `c("code_languages", "stars_history", "largest")`.
+#' @return The file, invisibly, or the SVG code when `file` is `NULL`.
+#' @seealso [stats_card()] draws the stars among the other statistics, and [use_rghcard_action()]
+#'   refreshes the cards on your profile.
+#' @export
+#' @examples
+#' code_card(example_stats(), tempfile(fileext = ".svg"))
+#' code_card(example_stats(), tempfile(fileext = ".png"), theme = "light",
+#'           panels = c("code_languages", "top_forked", "top_watched"))
+code_card <- function(stats = "rghcard-data", file = "rghcard-code.png",
+                      theme = c("dark", "light"), panels = NULL, title = NULL, width = 900) {
+  draw_card("code", stats, file, match.arg(theme), 30, panels, title, width)
+}
+##########################################################################################
 # DRAW A CARD
 ##########################################################################################
 #' @title Check the arguments of a card, draw it and write it
-#' @description The work of [stats_card()] and [contributions_card()]: checks their arguments, draws
-#' the card with [card_svg()] and writes it to `file`, as a PNG through rsvg or as the SVG code
-#' itself.
-#' @param kind `"stats"` or `"contributions"`.
+#' @description The work of each card function, such as [stats_card()]: checks its arguments,
+#' draws the card with [card_svg()] and writes it to `file`, as a PNG through rsvg or as the SVG
+#' code itself.
+#' @param kind The card: `"stats"`, `"contributions"`, `"activity"`, `"visitors"`, `"actions"` or
+#'   `"code"`.
 #' @inheritParams stats_card
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
 #' @keywords internal
@@ -128,11 +281,14 @@ draw_card <- function(kind, stats, file, theme, days, panels, title, width) {
 # PANEL KINDS
 ##########################################################################################
 #' @title The charts that a card can show
-#' @description The values of `panels` in [stats_card()] and [contributions_card()]; [panel_data()]
-#' makes each chart.
+#' @description The values of `panels` in the card functions, such as [stats_card()]; any card can
+#' show any of them. [panel_data()] makes each chart.
 #' @noRd
 panel_kinds <- c("views", "clones", "actions", "top_viewed", "top_cloned", "top_starred",
-                 "languages", "contributions", "commit_languages")
+                 "languages", "contributions", "commit_languages", "contribution_types",
+                 "weekdays", "top_committed", "visitors", "referrers", "top_pages",
+                 "top_workflows", "run_time", "top_failed", "code_languages", "stars_history",
+                 "largest", "top_forked", "top_watched")
 ##########################################################################################
 # CARD FONT
 ##########################################################################################
@@ -147,18 +303,43 @@ card_font <- "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvet
 #' @title The colours of a card
 #' @description GitHub's surfaces, borders and inks, in its dark or light mode. The columns and bars
 #' take slot 1, the blue, of a palette checked for contrast and colour vision deficiency against
-#' each surface; the rings take the colours of the languages, from [language_colors()].
+#' each surface; the types of contributions take its first five slots, from [type_colors()]; the
+#' rings of languages take the colours of the languages, from [language_colors()].
 #' @param theme `"dark"` or `"light"`.
-#' @return A list of colours: `surface`, `border`, `grid`, `axis`, `text`, `muted` and `series`.
+#' @return A list of colours: `surface`, `border`, `grid`, `axis`, `text`, `muted`, `series` and
+#'   `categorical`, five colours in a fixed order.
 #' @keywords internal
 #' @examples
 #' rghcard:::card_colors("dark")
 card_colors <- function(theme) {
+  # blue, orange, aqua, yellow and magenta: neighbours stay apart for colour vision deficiency
   switch(theme,
          dark = list(surface = "#0d1117", border = "#3d444d", grid = "#21262d", axis = "#3d444d",
-                     text = "#e6edf3", muted = "#9198a1", series = "#338ced"),
+                     text = "#e6edf3", muted = "#9198a1", series = "#338ced",
+                     categorical = c("#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b")),
          light = list(surface = "#ffffff", border = "#d1d9e0", grid = "#eff2f5", axis = "#d1d9e0",
-                      text = "#1f2328", muted = "#59636e", series = "#257de0"))
+                      text = "#1f2328", muted = "#59636e", series = "#257de0",
+                      categorical = c("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac")))
+}
+##########################################################################################
+# CONTRIBUTION TYPE COLORS
+##########################################################################################
+#' @title The colours of the types of contributions
+#' @description Each type of contribution has a colour of its own, in a fixed order, so that it
+#' keeps its colour whichever types a user has: commits blue, pull requests orange, issues aqua,
+#' reviews yellow and new repositories ("New repos") magenta, the first five slots of the palette of
+#' [card_colors()]. Private contributions, whose types GitHub does not give, are grey.
+#' @param types The names of the types, as the ring of the activity card shows them.
+#' @inheritParams columns_svg
+#' @return A colour for each type, as `"#RRGGBB"`.
+#' @keywords internal
+#' @examples
+#' rghcard:::type_colors(c("Commits", "Issues", "Private"), rghcard:::card_colors("dark"))
+type_colors <- function(types, col) {
+  slots <- c("Commits", "Pull requests", "Issues", "Reviews", "New repos")
+  fill <- col$categorical[match(types, slots)]
+  fill[is.na(fill)] <- col$muted
+  fill
 }
 ##########################################################################################
 # LANGUAGE COLORS
@@ -166,7 +347,7 @@ card_colors <- function(theme) {
 #' @title The colours of languages
 #' @description GitHub's colour of each language: the one that GitHub Linguist gives it and that
 #' GitHub shows in the language bar of a repository, so that a language has the same colour in
-#' every ring and on both cards. `"Other"`, and a language without a colour, are grey.
+#' every ring and on every card. `"Other"`, and a language without a colour, are grey.
 #' [visible_color()] makes a colour that would fade into the surface of the card stand out.
 #' @param languages The names of the languages, as GitHub gives them.
 #' @inheritParams columns_svg
@@ -263,9 +444,12 @@ linear_rgb <- function(hex) {
 #' contributions.
 #' @param stats Statistics, an `rghcard_stats` object.
 #' @param days The days of the traffic and the runs.
-#' @return A list: `latest` (the repositories of the last collection), `views`, `clones` and
-#'   `actions` (their rows in the days of the card), `has_actions`, `releases`, `traffic` (whether
-#'   there is any), `start`, `end` and `ndays` (the days of the card), `updated` (the day of the
+#' @return A list: `user`, `latest` (the repositories of the last collection), `views`, `clones`
+#'   and `actions` (their rows in the days of the card; the runs with the `minutes` they took),
+#'   `has_actions`, `releases`, `traffic` (whether there is any), `totals`, `referrers` and
+#'   `pages` (the 14 days of GitHub's traffic at the last collection that read it), `languages`,
+#'   `stars`, `profile` (the followers at the last collection), `types` (the contributions by
+#'   type), `start`, `end` and `ndays` (the days of the card), `updated` (the day of the
 #'   collection), and the elements that [contribution_data()] returns.
 #' @keywords internal
 #' @examples
@@ -273,6 +457,10 @@ linear_rgb <- function(hex) {
 #' c(d$start, d$end)
 #' head(d$views)
 card_data <- function(stats, days) {
+  # a history of an older version lacks some tables and columns: they are empty
+  for (name in names(history_tables)) {
+    stats[[name]] <- if (is.null(stats[[name]])) empty_table(name) else set_types(stats[[name]], name)
+  }
   repos <- stats$repos
   latest <- repos[repos$date == suppressWarnings(max(repos$date)), , drop = FALSE]
   keep <- function(df) df[df$repo %in% latest$repo, , drop = FALSE]
@@ -280,6 +468,15 @@ card_data <- function(stats, days) {
   clones <- keep(stats$clones)
   actions <- keep(stats$actions)
   actions$date <- substr(actions$created, 1, 10)
+  time <- function(x) as.POSIXct(x, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+  actions$minutes <- as.numeric(difftime(time(actions$finished), time(actions$started),
+                                         units = "mins"))
+  # the 14 days of GitHub at the last collection that read the traffic: the sites and the pages
+  # of a collection before it would count some days twice
+  last_read <- suppressWarnings(max(stats$traffic$fetched))
+  at_last_read <- function(df) keep(df[df$fetched %in% last_read, , drop = FALSE])
+  profile <- stats$profile[stats$profile$date == suppressWarnings(max(stats$profile$date)), ,
+                           drop = FALSE]
   updated <- attr(stats, "updated")
   if (!length(updated) || is.na(updated)) updated <- as.Date(Sys.time(), tz = "UTC")
   # the card ends on the last full day: GitHub is still counting the day of the collection
@@ -300,10 +497,14 @@ card_data <- function(stats, days) {
   }
   releases <- keep(stats$releases)
   releases <- releases[releases$fetched == suppressWarnings(max(releases$fetched)), , drop = FALSE]
-  c(list(latest = latest, views = in_window(views), clones = in_window(clones),
-         actions = in_window(actions), has_actions = nrow(actions) > 0, releases = releases,
-         traffic = traffic, start = start, end = end, ndays = as.integer(end - start) + 1,
-         updated = updated),
+  user <- attr(stats, "user")
+  c(list(user = if (!length(user) || is.na(user)) "" else user, latest = latest,
+         views = in_window(views), clones = in_window(clones), actions = in_window(actions),
+         has_actions = nrow(actions) > 0, releases = releases, traffic = traffic,
+         totals = at_last_read(stats$traffic), referrers = at_last_read(stats$referrers),
+         pages = at_last_read(stats$pages), languages = keep(stats$languages),
+         stars = keep(stats$stars), profile = profile, types = stats$contribution_types,
+         start = start, end = end, ndays = as.integer(end - start) + 1, updated = updated),
     contribution_data(stats, updated))
 }
 ##########################################################################################
@@ -477,6 +678,126 @@ contribution_tiles <- function(d) {
   )
 }
 ##########################################################################################
+# ACTIVITY TILES
+##########################################################################################
+#' @title The key figures of the activity card
+#' @description The pull requests, issues, reviews and new repositories since the user joined
+#' GitHub, and their followers, with the users they follow. A dash stands for a number that was
+#' not collected, such as the types of contributions without a token.
+#' @inheritParams card_tiles
+#' @return A list of key figures, each a list of its name, its value and what it covers.
+#' @keywords internal
+#' @examples
+#' str(rghcard:::activity_tiles(rghcard:::card_data(example_stats(), 30)))
+activity_tiles <- function(d) {
+  since <- if (is.na(d$joined)) "all time" else paste("since", fmt_month(d$joined))
+  total <- function(type) if (nrow(d$types)) sum(d$types[[type]], na.rm = TRUE) else NA
+  following <- if (nrow(d$profile)) d$profile$following[1] else NA
+  list(
+    list("Pull requests", fmt_compact(total("pull_requests")), since),
+    list("Issues", fmt_compact(total("issues")), since),
+    list("Reviews", fmt_compact(total("reviews")), since),
+    list("New repositories", fmt_compact(total("repositories")), since),
+    list("Followers", fmt_compact(if (nrow(d$profile)) d$profile$followers[1] else NA),
+         if (is.na(following)) "on GitHub" else paste("following", fmt_compact(following)))
+  )
+}
+##########################################################################################
+# VISITORS TILES
+##########################################################################################
+#' @title The key figures of the visitors card
+#' @description The unique visitors and cloners, the page views, the sites that sent visitors, and
+#' the repositories that had any, in GitHub's 14 days at the last collection that read the
+#' traffic. The visitors and cloners of the repositories are added up: someone who visits two
+#' counts twice. A dash stands for traffic that was not collected.
+#' @inheritParams card_tiles
+#' @return A list of key figures, each a list of its name, its value and what it covers.
+#' @keywords internal
+#' @examples
+#' str(rghcard:::visitors_tiles(rghcard:::card_data(example_stats(), 14)))
+visitors_tiles <- function(d) {
+  t <- d$totals
+  total <- function(x) if (nrow(t)) sum(x, na.rm = TRUE) else NA
+  visited <- total(t$views > 0)
+  list(
+    list("Visitors", fmt_compact(total(t$visitors)), "unique, last 14 days"),
+    list("Page views", fmt_compact(total(t$views)), "last 14 days"),
+    list("Cloners", fmt_compact(total(t$cloners)), "unique, last 14 days"),
+    list("Referring sites", fmt_compact(if (nrow(t)) length(unique(d$referrers$referrer)) else NA),
+         "last 14 days"),
+    list("Visited", if (is.na(visited)) "\u2013" else paste(visited, "of", nrow(d$latest)),
+         "repositories")
+  )
+}
+##########################################################################################
+# ACTIONS TILES
+##########################################################################################
+#' @title The key figures of the GitHub Actions card
+#' @description The runs of the days of the card; the share of the finished runs that succeeded,
+#' those that ended in success or failure; the failed runs; the time the runs took, from their
+#' start to their end; and the workflows that ran, with their repositories. A run still going,
+#' cancelled or skipped is not finished. A share just under 100% shows as 99%, so that a failure
+#' never hides, and one just over 0% as 1%, so that a success never does. Runs collected before
+#' rghcard 0.4.0 have no times: the run time then counts the runs that have them, and says how
+#' many.
+#' @inheritParams card_tiles
+#' @return A list of key figures, each a list of its name, its value and what it covers.
+#' @keywords internal
+#' @examples
+#' str(rghcard:::actions_tiles(rghcard:::card_data(example_stats(), 30)))
+actions_tiles <- function(d) {
+  period <- period_text(d$ndays)
+  runs <- d$actions
+  failed <- runs$conclusion %in% c("failure", "timed_out", "startup_failure")
+  finished <- failed | runs$conclusion %in% "success"
+  share <- 100 * sum(runs$conclusion %in% "success") / sum(finished)
+  pct <- round(share)
+  if (any(finished) && share > 0 && share < 100) pct <- min(max(pct, 1), 99)
+  timed <- sum(!is.na(runs$minutes))
+  repos <- length(unique(runs$repo))
+  list(
+    list("Runs", fmt_compact(nrow(runs)), period),
+    list("Succeeded", if (any(finished)) paste0(pct, "%") else "\u2013",
+         if (any(finished)) paste("of", fmt_compact(sum(finished)), "finished") else "no finished runs"),
+    list("Failed", fmt_compact(sum(failed)), period),
+    list("Run time", if (timed) fmt_duration(sum(runs$minutes, na.rm = TRUE)) else "\u2013",
+         if (timed == nrow(runs)) period else if (!timed) "no timed runs"
+         else paste("of", fmt_compact(timed), "timed runs")),
+    list("Workflows", fmt_compact(nrow(unique(runs[c("repo", "workflow")]))),
+         paste("in", repos, if (repos == 1) "repository" else "repositories"))
+  )
+}
+##########################################################################################
+# CODE TILES
+##########################################################################################
+#' @title The key figures of the code card
+#' @description The bytes of code and the repositories that have any, the languages and the one
+#' with the most code, the stars with those of the last 12 months, the forks, and the watchers.
+#' A dash stands for a number that was not collected, such as the watchers of a history from
+#' before rghcard 0.4.0.
+#' @inheritParams card_tiles
+#' @return A list of key figures, each a list of its name, its value and what it covers.
+#' @keywords internal
+#' @examples
+#' str(rghcard:::code_tiles(rghcard:::card_data(example_stats(), 30)))
+code_tiles <- function(d) {
+  code <- d$languages[d$languages$bytes > 0, , drop = FALSE]
+  repos <- length(unique(code$repo))
+  most <- group_top(code$language, code$bytes, n = 1)
+  starred <- as.Date(substr(d$stars$starred, 1, 10))
+  watchers <- d$latest$watchers
+  list(
+    list("Code", if (nrow(code)) fmt_bytes(sum(code$bytes)) else "\u2013",
+         if (repos) paste("in", repos, if (repos == 1) "repository" else "repositories") else "none yet"),
+    list("Languages", fmt_compact(if (nrow(code)) length(unique(code$language)) else NA),
+         if (nrow(most)) paste("mostly", most$label) else "none yet"),
+    list("Stars", fmt_compact(sum(d$latest$stars)),
+         if (nrow(d$stars)) paste0("+", fmt_compact(sum(starred > d$updated - 365)), " in 12 months") else "total"),
+    list("Forks", fmt_compact(sum(d$latest$forks)), "total"),
+    list("Watchers", fmt_compact(if (all(is.na(watchers))) NA else sum(watchers, na.rm = TRUE)), "total")
+  )
+}
+##########################################################################################
 # DAILY VALUES
 ##########################################################################################
 #' @title One value per day
@@ -527,17 +848,25 @@ group_top <- function(group, value, n = 5, other = FALSE) {
 ##########################################################################################
 #' @title A chart of a card
 #' @description Each chart of the cards: its form, columns, bars or a ring, its title and subtitle,
-#' its data, and the unit of its values, for one and for several, for the tooltips.
-#' @param kind The chart: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`, `"top_cloned"`,
-#'   `"top_starred"`, `"languages"`, `"contributions"` or `"commit_languages"`.
+#' its data, the unit of its values, for one and for several, for the tooltips, and how its values
+#' read, when they are no plain counts.
+#' @param kind The chart, one of the `panels` of the card functions, such as `"views"` or
+#'   `"contribution_types"`.
 #' @inheritParams card_tiles
 #' @return A list: `type` (`"columns"`, `"bars"` or `"ring"`), `title`, `subtitle`, `data` (a data
-#'   frame) and `unit`, and `by = "month"` for the contributions per month.
+#'   frame) and `unit`; `by`, what each column is, for columns not per day (`"month"`, or
+#'   `"label"` for named ones); `fmt`, a function that writes the values, for those not counted,
+#'   such as bytes; and `colors = "types"` for the ring of the types of contributions.
 #' @keywords internal
 #' @examples
 #' str(rghcard:::panel_data("top_starred", rghcard:::card_data(example_stats(), 30)))
+#' str(rghcard:::panel_data("weekdays", rghcard:::card_data(example_stats(), 30)))
 panel_data <- function(kind, d) {
   period <- period_text(d$ndays)
+  months <- paste0(fmt_month(d$months$date[1]), " \u2013 ", fmt_month(d$months$date[12]))
+  since <- if (is.na(d$joined)) "all time" else paste("since", fmt_month(d$joined))
+  failed <- d$actions[d$actions$conclusion %in% c("failure", "timed_out", "startup_failure"), ,
+                      drop = FALSE]
   switch(kind,
          views = list(type = "columns", title = "Page views", subtitle = paste("per day,", period),
                       data = daily(d$views, d$start, d$end, "count"),
@@ -563,37 +892,220 @@ panel_data <- function(kind, d) {
                           data = group_top(d$latest$language, rep(1, nrow(d$latest)), other = TRUE),
                           unit = c("repository", "repositories")),
          contributions = list(type = "columns", by = "month", title = "Contributions",
-                              subtitle = paste0("per month, ", fmt_month(d$months$date[1]),
-                                                " \u2013 ", fmt_month(d$months$date[12])),
+                              subtitle = paste("per month,", months),
                               data = d$months, unit = c("contribution", "contributions")),
          commit_languages = list(type = "ring", title = "Languages by commits",
                                  subtitle = "commits per repository language",
                                  data = group_top(d$commits$language, d$commits$commits, other = TRUE),
-                                 unit = c("commit", "commits")))
+                                 unit = c("commit", "commits")),
+         contribution_types = list(type = "ring", title = "Contributions by type", subtitle = since,
+                                   data = type_data(d$types), colors = "types",
+                                   unit = c("contribution", "contributions")),
+         weekdays = list(type = "columns", by = "label", title = "Contributions by weekday",
+                         subtitle = paste("per weekday,", months), data = weekday_data(d),
+                         unit = c("contribution", "contributions")),
+         top_committed = list(type = "bars", title = "Most committed repositories",
+                              subtitle = paste("commits,", since),
+                              data = group_top(repo_label(d$commits, d$user), d$commits$commits),
+                              unit = c("commit", "commits")),
+         visitors = list(type = "columns", title = "Visitors",
+                         subtitle = paste("unique per day,", period),
+                         data = daily(d$views, d$start, d$end, "uniques"),
+                         unit = c("visitor", "visitors")),
+         referrers = list(type = "bars", title = "Referring sites",
+                          subtitle = "page views, last 14 days",
+                          data = group_top(d$referrers$referrer, d$referrers$count),
+                          unit = c("page view", "page views")),
+         top_pages = list(type = "bars", title = "Most viewed pages",
+                          subtitle = "page views, last 14 days",
+                          data = group_top(page_label(d$pages$path, d$user), d$pages$count),
+                          unit = c("page view", "page views")),
+         top_workflows = list(type = "bars", title = "Busiest workflows",
+                              subtitle = paste("runs,", period),
+                              data = group_top(d$actions$workflow, rep(1, nrow(d$actions))),
+                              unit = c("run", "runs")),
+         run_time = list(type = "bars", title = "Run time by repository",
+                         subtitle = paste("start to end of the runs,", period),
+                         data = group_top(d$actions$repo, ifelse(is.na(d$actions$minutes), 0,
+                                                                 d$actions$minutes)),
+                         unit = c("of runs", "of runs"), fmt = fmt_duration),
+         top_failed = list(type = "bars", title = "Most failed workflows",
+                           subtitle = paste("failed runs,", period),
+                           data = group_top(failed$workflow, rep(1, nrow(failed))),
+                           unit = c("failed run", "failed runs")),
+         code_languages = list(type = "ring", title = "Languages by code size",
+                               subtitle = "bytes of code per language",
+                               data = group_top(d$languages$language, d$languages$bytes, other = TRUE),
+                               unit = c("of code", "of code"), fmt = fmt_bytes),
+         stars_history = list(type = "columns", by = "month", title = "Stars",
+                              subtitle = "total at the end of each month", data = star_months(d),
+                              unit = c("star", "stars")),
+         largest = list(type = "bars", title = "Largest repositories", subtitle = "bytes of code",
+                        data = group_top(d$languages$repo, d$languages$bytes),
+                        unit = c("of code", "of code"), fmt = fmt_bytes),
+         top_forked = list(type = "bars", title = "Most forked repositories", subtitle = "forks",
+                           data = group_top(d$latest$repo, d$latest$forks),
+                           unit = c("fork", "forks")),
+         top_watched = list(type = "bars", title = "Most watched repositories", subtitle = "watchers",
+                            data = group_top(d$latest$repo, ifelse(is.na(d$latest$watchers), 0,
+                                                                   d$latest$watchers)),
+                            unit = c("watcher", "watchers")))
+}
+##########################################################################################
+# CONTRIBUTIONS BY TYPE
+##########################################################################################
+#' @title The contributions of each type
+#' @description Adds up the contributions of each type over the years, in the fixed order of their
+#' colours, from [type_colors()]; the types without any are left out.
+#' @param types The contributions by type: the `contribution_types` table of the history.
+#' @return A data frame of `label` and `value`.
+#' @keywords internal
+#' @examples
+#' rghcard:::type_data(example_stats()$contribution_types)
+type_data <- function(types) {
+  columns <- c(Commits = "commits", "Pull requests" = "pull_requests", Issues = "issues",
+               Reviews = "reviews", "New repos" = "repositories", Private = "private")
+  value <- vapply(columns, function(column) sum(types[[column]], na.rm = TRUE), 0)
+  data <- data.frame(label = names(columns), value = unname(value))
+  data[data$value > 0, , drop = FALSE]
+}
+##########################################################################################
+# CONTRIBUTIONS BY WEEKDAY
+##########################################################################################
+#' @title The contributions of each day of the week
+#' @description Adds up the contributions of each day of the week, Monday first, in the 12 full
+#' months of the contributions card. The days are those of GitHub, in UTC.
+#' @inheritParams card_tiles
+#' @return A data frame of `label`, the day as Mon to Sun, and `value`.
+#' @keywords internal
+#' @examples
+#' rghcard:::weekday_data(rghcard:::card_data(example_stats(), 30))
+weekday_data <- function(d) {
+  first <- d$months$date[1]
+  after <- seq(d$months$date[12], by = "1 month", length.out = 2)[2]
+  days <- d$contributions[as.Date(d$contributions$date) >= first &
+                            as.Date(d$contributions$date) < after, , drop = FALSE]
+  # %u numbers the days from Monday, whatever the language of the machine
+  weekday <- as.integer(format(as.Date(days$date), "%u"))
+  data.frame(label = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
+             value = vapply(1:7, function(i) sum(days$count[weekday == i]), 0))
+}
+##########################################################################################
+# STARS PER MONTH
+##########################################################################################
+#' @title The stars at the end of each month
+#' @description Counts the stars given up to the end of each of the 12 full months of the
+#' contributions card, from the time of each star.
+#' @inheritParams card_tiles
+#' @return A data frame of `date`, the first day of each month, and `value`.
+#' @keywords internal
+#' @examples
+#' rghcard:::star_months(rghcard:::card_data(example_stats(), 30))
+star_months <- function(d) {
+  starred <- as.Date(substr(d$stars$starred, 1, 10))
+  ends <- seq(d$months$date[1], by = "1 month", length.out = 13)[-1]
+  data.frame(date = d$months$date, value = vapply(ends, function(e) sum(starred < e), 0))
+}
+##########################################################################################
+# REPOSITORY LABEL
+##########################################################################################
+#' @title The names of repositories, with their owner when it is not the user
+#' @description A repository of the user is named alone, such as `rwf`; one of someone else with
+#' its owner, such as `r-lib/gh`.
+#' @param commits Rows with an `owner` and a `repo`, such as the `commits` table of the history.
+#' @param user The user name.
+#' @return A character vector.
+#' @keywords internal
+#' @examples
+#' rghcard:::repo_label(data.frame(owner = c("ann", "r-lib"), repo = c("pkg", "gh")), "ann")
+repo_label <- function(commits, user) {
+  ifelse(tolower(commits$owner) == tolower(user), commits$repo,
+         paste0(commits$owner, "/", commits$repo))
+}
+##########################################################################################
+# PAGE LABEL
+##########################################################################################
+#' @title The names of pages
+#' @description A page of a repository by its path on GitHub without the user name, such as
+#' `rwf/issues` for `/ann/rwf/issues`.
+#' @param path The paths, as GitHub gives them.
+#' @param user The user name.
+#' @return A character vector.
+#' @keywords internal
+#' @examples
+#' rghcard:::page_label(c("/ann/rwf", "/ann/rwf/blob/main/README.md"), "ann")
+page_label <- function(path, user) {
+  prefix <- paste0("/", tolower(user), "/")
+  ifelse(startsWith(tolower(path), prefix), substring(path, nchar(prefix) + 1), sub("^/", "", path))
 }
 ##########################################################################################
 # TOOLTIP TEXT
 ##########################################################################################
 #' @title The text of a tooltip
-#' @description The label, and the value with its unit, such as "3 Dec 2026: 45 page views".
+#' @description The label, and the value with its unit, such as "3 Dec 2026: 45 page views", or,
+#' for values that are no plain counts, the value as `fmt` writes it, such as "rwf: 1.2 MB of
+#' code".
 #' @param label The day, month or name of a column or bar.
 #' @param value Its value.
 #' @param unit The unit, for one and for several, such as `c("page view", "page views")`.
+#' @param fmt A function that writes the value, such as [fmt_bytes()], or `NULL` for a count.
 #' @return A character string.
 #' @keywords internal
 #' @examples
 #' rghcard:::tip_text("3 Dec 2026", 45, c("page view", "page views"))
 #' rghcard:::tip_text("rwf", 1, c("star", "stars"))
-tip_text <- function(label, value, unit) {
+#' rghcard:::tip_text("rwf", 1258291, c("of code", "of code"), rghcard:::fmt_bytes)
+tip_text <- function(label, value, unit, fmt = NULL) {
+  if (!is.null(fmt)) return(paste0(label, ": ", fmt(value), " ", unit[2]))
   paste0(label, ": ", formatC(value, format = "d", big.mark = ","), " ",
          if (value == 1) unit[1] else unit[2])
+}
+##########################################################################################
+# CARD SPEC
+##########################################################################################
+#' @title What each card shows
+#' @description The heading of each card, its charts when `panels` does not choose them, its key
+#' figures, the days its numbers cover, and the note under its charts.
+#' @param kind The card: `"stats"`, `"contributions"`, `"activity"`, `"visitors"`, `"actions"` or
+#'   `"code"`.
+#' @inheritParams card_tiles
+#' @return A list: `heading`, `panels`, `tiles` (from the tiles function of the card, such as
+#'   [card_tiles()]), `range` (the days, as text) and `note` (`NULL` for none).
+#' @keywords internal
+#' @examples
+#' spec <- rghcard:::card_spec("activity", rghcard:::card_data(example_stats(), 30))
+#' spec[c("heading", "panels", "range", "note")]
+card_spec <- function(kind, d) {
+  since_joined <- if (is.na(d$joined)) "" else fmt_range(d$joined, d$updated)
+  days <- fmt_range(d$start, d$end)
+  graph <- "Contributions as the contribution graph of the GitHub profile counts them."
+  switch(kind,
+         stats = list(heading = "GitHub statistics",
+                      panels = if (d$traffic) c("views", "clones", "top_viewed") else c("actions", "top_starred", "languages"),
+                      tiles = card_tiles(d), range = days,
+                      note = if (d$traffic) "Clones include automated ones: GitHub Actions runs, package builders, app deployments."),
+         contributions = list(heading = "GitHub contributions",
+                              panels = c("contributions", "commit_languages", "languages"),
+                              tiles = contribution_tiles(d), range = since_joined, note = graph),
+         activity = list(heading = "GitHub activity",
+                         panels = c("contribution_types", "weekdays", "top_committed"),
+                         tiles = activity_tiles(d), range = since_joined, note = graph),
+         visitors = list(heading = "GitHub visitors", panels = c("visitors", "referrers", "top_pages"),
+                         tiles = visitors_tiles(d), range = days,
+                         note = "GitHub counts visitors per repository: a visitor of two counts twice."),
+         actions = list(heading = "GitHub Actions", panels = c("actions", "top_workflows", "run_time"),
+                        tiles = actions_tiles(d), range = days,
+                        note = "Run time: from the start of each run to its end, not the minutes GitHub bills."),
+         code = list(heading = "GitHub code", panels = c("code_languages", "stars_history", "largest"),
+                     tiles = code_tiles(d), range = paste(fmt_day(d$updated), format(d$updated, "%Y")),
+                     note = "Code as GitHub's language bars count it: without documentation, vendored or generated files."))
 }
 ##########################################################################################
 # CARD SVG
 ##########################################################################################
 #' @title A card as SVG code
 #' @description Draws the card of `kind`: the title and the days its numbers cover, a row of key
-#' figures, up to three charts, and a note under them.
+#' figures, up to three charts, and a note under them, as [card_spec()] says.
 #' @inheritParams draw_card
 #' @return The SVG code, a character string.
 #' @keywords internal
@@ -603,36 +1115,17 @@ tip_text <- function(label, value, unit) {
 card_svg <- function(kind, stats, theme, days, panels, title, width) {
   col <- card_colors(theme)
   d <- card_data(stats, days)
-  contributions <- kind == "contributions"
-  if (is.null(panels)) {
-    panels <- if (contributions) {
-      c("contributions", "commit_languages", "languages")
-    } else if (d$traffic) {
-      c("views", "clones", "top_viewed")
-    } else {
-      c("actions", "top_starred", "languages")
-    }
-  }
+  spec <- card_spec(kind, d)
+  if (is.null(panels)) panels <- spec$panels
   user <- attr(stats, "user")
   if (!length(user) || is.na(user)) user <- "GitHub"
-  heading <- if (contributions) "GitHub contributions" else "GitHub statistics"
-  # the days the numbers cover, and a note under the charts
-  range <- if (!contributions) {
-    fmt_range(d$start, d$end)
-  } else if (!is.na(d$joined)) {
-    fmt_range(d$joined, d$updated)
-  } else {
-    ""
-  }
-  note <- if (contributions) {
-    "Contributions as the contribution graph of the GitHub profile counts them."
-  } else if (d$traffic) {
-    "Clones include automated ones: GitHub Actions runs, package builders, app deployments."
-  }
+  heading <- spec$heading
+  range <- spec$range
+  note <- spec$note
   W <- 900
   H <- 490
   pad <- 24
-  tiles <- if (contributions) contribution_tiles(d) else card_tiles(d)
+  tiles <- spec$tiles
   summary <- paste(vapply(tiles, function(t) paste0(t[[1]], ": ", t[[2]], " (", t[[3]], ")"), ""),
                    collapse = ", ")
   # named by aria-label and described by <desc>, without ids, which would clash between two cards
@@ -665,9 +1158,10 @@ card_svg <- function(kind, stats, theme, days, panels, title, width) {
       svg <- c(svg, sprintf('<line x1="%.1f" y1="76" x2="%.1f" y2="146" stroke="%s" stroke-width="1"/>',
                             x, x, col$border))
     }
-    svg <- c(svg, text_el(tx, 92, tiles[[i]][[1]], 12, col$muted),
-             text_el(tx, 124, tiles[[i]][[2]], 26, col$text, 600),
-             text_el(tx, 143, tiles[[i]][[3]], 11, col$muted))
+    room <- tile_w - (tx - x) - 2   # up to the next hairline
+    svg <- c(svg, text_el(tx, 92, fit_text(tiles[[i]][[1]], 12, room), 12, col$muted),
+             text_el(tx, 124, fit_text(tiles[[i]][[2]], 26, room), 26, col$text, 600),
+             text_el(tx, 143, fit_text(tiles[[i]][[3]], 11, room), 11, col$muted))
   }
   # the charts
   gap <- 32
@@ -680,8 +1174,10 @@ card_svg <- function(kind, stats, theme, days, panels, title, width) {
              switch(p$type,
                     columns = columns_svg(p$data, x, panel_w, col, p$unit,
                                           if (is.null(p$by)) "day" else p$by),
-                    bars = bars_svg(p$data, x, panel_w, col, p$unit),
-                    ring = ring_svg(p$data, x, panel_w, col, p$unit)))
+                    bars = bars_svg(p$data, x, panel_w, col, p$unit, p$fmt),
+                    ring = ring_svg(p$data, x, panel_w, col, p$unit,
+                                    if (identical(p$colors, "types")) type_colors(p$data$label, col),
+                                    p$fmt)))
   }
   if (!is.null(note)) svg <- c(svg, text_el(pad, H - 18, note, 11, col$muted))
   svg <- c(svg, text_el(W - pad, H - 18, paste("rghcard \u00b7 updated", fmt_day(d$updated),
@@ -714,14 +1210,15 @@ text_el <- function(x, y, label, size, fill, weight = 400, anchor = "start") {
 ##########################################################################################
 #' @title Columns per day or month as SVG code
 #' @description Draws a column chart: a hairline grid, columns with rounded tops and square feet,
-#' 2 pixels apart, the busiest day or month labelled, and the first and the last under the axis.
+#' 2 pixels apart, the busiest day or month labelled, and the first and the last under the axis;
+#' or, for named columns such as the days of the week, each name under its column.
 #' Each column has its day or month and its value as a tooltip, where the SVG itself is shown, not
 #' a PNG of it.
-#' @param data A data frame of `date` and `value`.
+#' @param data A data frame of `date` and `value`, or of `label` and `value` for named columns.
 #' @param x,w Where the chart starts, and its width, in pixels.
 #' @param col The colours of the card, from [card_colors()].
 #' @param unit The unit of the values, for one and for several, for the tooltips.
-#' @param by `"day"` or `"month"`: what each column is.
+#' @param by `"day"`, `"month"` or `"label"`: what each column is.
 #' @return SVG code, a character string.
 #' @keywords internal
 #' @examples
@@ -729,14 +1226,21 @@ text_el <- function(x, y, label, size, fill, weight = 400, anchor = "start") {
 #' svg <- rghcard:::columns_svg(data, 24, 260, rghcard:::card_colors("dark"),
 #'                              c("page view", "page views"))
 #' cat(substr(svg, 1, 300))
+#' days <- data.frame(label = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
+#'                    value = c(52, 61, 58, 49, 40, 12, 9))
+#' svg <- rghcard:::columns_svg(days, 24, 260, rghcard:::card_colors("dark"),
+#'                              c("contribution", "contributions"), by = "label")
 columns_svg <- function(data, x, w, col, unit, by = "day") {
   top_y <- 232
   base_y <- 420
   v <- data$value
-  axis_label <- if (by == "month") fmt_month else fmt_day
-  tip_label <- if (by == "month") fmt_month else function(d) paste(fmt_day(d), format(d, "%Y"))
+  axis_label <- switch(by, month = fmt_month, day = fmt_day, label = identity)
+  tip_label <- switch(by, month = fmt_month, day = function(d) paste(fmt_day(d), format(d, "%Y")),
+                      label = identity)
+  at <- if (by == "label") data$label else data$date
   if (!length(v) || max(v) <= 0) {
-    return(text_el(x + w / 2, 330, if (by == "month") "Nothing in these months" else "Nothing on these days",
+    return(text_el(x + w / 2, 330, switch(by, month = "Nothing in these months",
+                                          day = "Nothing on these days", label = "Nothing yet"),
                    12, col$muted, anchor = "middle"))
   }
   ticks <- pretty(c(0, max(v)), n = 3)
@@ -759,13 +1263,18 @@ columns_svg <- function(data, x, w, col, unit, by = "day") {
   for (i in which(v > 0)) {
     out <- c(out, column_path(x0 + (i - 1) * slot + (slot - bar_w) / 2, y_of(v[i]), bar_w,
                               base_y - y_of(v[i]), col$series,
-                              tip_text(tip_label(data$date[i]), v[i], unit)))
+                              tip_text(tip_label(at[i]), v[i], unit)))
   }
   peak <- which.max(v)
   cx <- min(max(x0 + (peak - 0.5) * slot, x0 + 12), x1 - 12)
-  out <- c(out, text_el(cx, y_of(v[peak]) - 6, fmt_compact(v[peak]), 11, col$text, anchor = "middle"),
-           text_el(x0, base_y + 16, axis_label(data$date[1]), 10, col$muted),
-           text_el(x1, base_y + 16, axis_label(data$date[n]), 10, col$muted, anchor = "end"))
+  out <- c(out, text_el(cx, y_of(v[peak]) - 6, fmt_compact(v[peak]), 11, col$text, anchor = "middle"))
+  out <- if (by == "label") {
+    c(out, text_el(x0 + (seq_len(n) - 0.5) * slot, base_y + 16, axis_label(at), 10, col$muted,
+                   anchor = "middle"))
+  } else {
+    c(out, text_el(x0, base_y + 16, axis_label(at[1]), 10, col$muted),
+      text_el(x1, base_y + 16, axis_label(at[n]), 10, col$muted, anchor = "end"))
+  }
   paste(out, collapse = "\n")
 }
 ##########################################################################################
@@ -776,22 +1285,23 @@ columns_svg <- function(data, x, w, col, unit, by = "day") {
 #' is too long, and the value at its tip.
 #' @param data A data frame of `label` and `value`, the largest first.
 #' @inheritParams columns_svg
+#' @param fmt A function that writes the values, such as [fmt_bytes()], or `NULL` for counts.
 #' @return SVG code, a character string.
 #' @keywords internal
 #' @examples
 #' data <- data.frame(label = c("rwf", "snp", "rghcard"), value = c(120, 45, 9))
 #' svg <- rghcard:::bars_svg(data, 24, 260, rghcard:::card_colors("light"), c("star", "stars"))
 #' cat(substr(svg, 1, 300))
-bars_svg <- function(data, x, w, col, unit) {
+bars_svg <- function(data, x, w, col, unit, fmt = NULL) {
   if (!nrow(data)) return(text_el(x + w / 2, 330, "No data yet", 12, col$muted, anchor = "middle"))
-  values <- fmt_compact(data$value)
+  values <- if (is.null(fmt)) fmt_compact(data$value) else fmt(data$value)
   max_len <- w - max(text_width(values, 11)) - 8
   out <- character()
   for (i in seq_len(nrow(data))) {
     y <- 226 + (i - 1) * 40
     len <- max(2, data$value[i] / max(data$value) * max_len)
     out <- c(out, text_el(x, y + 12, fit_text(data$label[i], 12, w), 12, col$text),
-             bar_path(x, y + 19, len, 10, col$series, tip_text(data$label[i], data$value[i], unit)),
+             bar_path(x, y + 19, len, 10, col$series, tip_text(data$label[i], data$value[i], unit, fmt)),
              text_el(x + len + 6, y + 28, values[i], 11, col$muted))
   }
   paste(out, collapse = "\n")
@@ -839,33 +1349,44 @@ bar_path <- function(x, y, len, h, fill, tip) {
 # RING
 ##########################################################################################
 #' @title A ring of shares as SVG code
-#' @description Draws a ring split into the share of each part, the largest first, clockwise from
-#' the top and 2 pixels apart, each in the colour of its language, from [language_colors()], with
-#' the total in the middle; and beside it a legend of the colour, the name and the share of each
-#' part, in the same order. Each part has its name, value and share as a tooltip, where the SVG
-#' itself is shown, not a PNG of it.
-#' @param data A data frame of `label` and `value`, the largest first and `"Other"` last.
+#' @description Draws a ring split into the share of each part, in the order of `data`, clockwise
+#' from the top and 2 pixels apart, each in the colour of its language, from [language_colors()],
+#' or in the colours given, with the total in the middle; and beside it a legend of the colour,
+#' the name and the share of each part, in the same order. The ring is 54 pixels in radius, or a
+#' little smaller and thinner when the names of the legend need the room. Each part has its name,
+#' value and share as a tooltip, where the SVG itself is shown, not a PNG of it.
+#' @param data A data frame of `label` and `value`: for languages, the largest first and `"Other"`
+#'   last.
 #' @inheritParams columns_svg
+#' @param fill The colour of each part, or `NULL` for the colours of the languages.
+#' @param fmt A function that writes the values, such as [fmt_bytes()], or `NULL` for counts.
 #' @return SVG code, a character string.
 #' @keywords internal
 #' @examples
 #' data <- data.frame(label = c("R", "Python", "TeX", "Other"), value = c(1781, 267, 155, 276))
 #' svg <- rghcard:::ring_svg(data, 24, 260, rghcard:::card_colors("dark"), c("commit", "commits"))
 #' cat(substr(svg, 1, 300))
-ring_svg <- function(data, x, w, col, unit) {
+ring_svg <- function(data, x, w, col, unit, fill = NULL, fmt = NULL) {
   if (!nrow(data)) return(text_el(x + w / 2, 330, "No data yet", 12, col$muted, anchor = "middle"))
-  r_out <- 54
-  r_in <- 37
-  legend_w <- min(w - 2 * r_out - 16, 150)   # in a wide chart, the shares stay near the names
-  cx <- x + legend_w + 16 + r_out
-  cy <- 318
   total <- sum(data$value)
   share <- data$value / total
   # shares as GitHub gives them in the language bar of a repository, without a trailing .0
   pct <- ifelse(share < 0.0005, "<0.1%", paste0(sub("\\.0$", "", sprintf("%.1f", 100 * share)), "%"))
-  fill <- language_colors(data$label, col)
-  tips <- paste0(vapply(seq_len(nrow(data)), function(i) tip_text(data$label[i], data$value[i], unit),
-                        ""), " (", pct, ")")
+  pct_w <- max(text_width(pct, 11))
+  # the legend as wide as its names need, up to 150 pixels, beside a ring of 54 pixels; a ring a
+  # little smaller, down to 44, and thinner, down to 13 pixels, makes room for longer names and
+  # keeps the hole of 37 pixels for the total and its unit. In a wide chart, the shares stay near
+  # the names
+  need <- min(16 + max(text_width(data$label, 12)) + 4 + pct_w + 1, 150)
+  r_out <- max(44, min(54, (w - 12 - need) / 2))
+  r_in <- min(37, r_out - 13)
+  legend_w <- min(w - 2 * r_out - 12, 150)
+  cx <- x + legend_w + 12 + r_out
+  cy <- 318
+  if (is.null(fill)) fill <- language_colors(data$label, col)
+  tips <- paste0(vapply(seq_len(nrow(data)), function(i) {
+    tip_text(data$label[i], data$value[i], unit, fmt)
+  }, ""), " (", pct, ")")
   out <- if (nrow(data) == 1) {
     sprintf(paste0('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="none" stroke="%s" stroke-width="%.2f">',
                    '<title>%s</title></circle>'), cx, cy, (r_out + r_in) / 2, fill, r_out - r_in, esc(tips))
@@ -875,17 +1396,17 @@ ring_svg <- function(data, x, w, col, unit) {
       ring_path(cx, cy, r_out, r_in, c(0, ends)[i], ends[i], fill[i], tips[i])
     }, "")
   }
-  # the total in the middle
-  out <- c(out, text_el(cx, cy + 1, fmt_compact(total), 18, col$text, 600, "middle"),
+  # the total in the middle, smaller when it is long, as a size in bytes
+  middle <- if (is.null(fmt)) fmt_compact(total) else fmt(total)
+  out <- c(out, text_el(cx, cy + 1, middle, if (nchar(middle) > 5) 15 else 18, col$text, 600, "middle"),
            text_el(cx, cy + 15, if (total == 1) unit[1] else unit[2], 10, col$muted,
                    anchor = "middle"))
   # the legend, in the order of the ring, its rows 22 pixels apart around the middle of the ring
-  pct_w <- max(text_width(pct, 11))
   for (i in seq_len(nrow(data))) {
     y <- cy + 4 + (i - (nrow(data) + 1) / 2) * 22
     out <- c(out,
              sprintf('<rect x="%.1f" y="%.1f" width="10" height="10" rx="2" fill="%s"/>', x, y - 9, fill[i]),
-             text_el(x + 16, y, fit_text(data$label[i], 12, legend_w - 16 - pct_w - 6), 12, col$text),
+             text_el(x + 16, y, fit_text(data$label[i], 12, legend_w - 16 - pct_w - 4), 12, col$text),
              text_el(x + legend_w, y, pct[i], 11, col$muted, anchor = "end"))
   }
   paste(out[nzchar(out)], collapse = "\n")

@@ -1,12 +1,13 @@
 Package: rghcard
 Title: GitHub Statistics Cards for Your Profile
-Version: 0.3.0
+Version: 0.4.0
 Authors@R: person("Dimitrios", "Zacharatos", , "dzacharatos@yahoo.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-1789-8294"))
 Description: Collects statistics about the GitHub repositories and the contributions of a user,
-    page views and clones included, keeps their history in CSV files beyond the 14 days of traffic
-    that GitHub keeps, and draws them as two cards for a GitHub profile, in the colours of
-    GitHub's dark or light mode. A GitHub Actions workflow refreshes the cards every week.
+    page views, clones and visitors included, keeps their history in CSV files beyond the 14 days
+    of traffic that GitHub keeps, and draws them as cards for a GitHub profile, in SVG or PNG, in
+    the colours of GitHub's dark or light mode: contributions, statistics, activity, visitors,
+    GitHub Actions and code. A GitHub Actions workflow refreshes the cards every week.
 License: GPL-3
 Copyright: The colours of the languages come from GitHub Linguist, Copyright (c) 2017 GitHub,
     Inc., under the MIT licence: see the file COPYRIGHTS.

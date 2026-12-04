@@ -1,7 +1,7 @@
 # rghcard as a GitHub Action, for a workflow in your profile repository: it collects the
-# statistics of your repositories and your contributions, draws the contributions card and the
-# statistics card, and commits them, with their history, to the repository. It installs R and the
-# rghcard package of the action's own version on GitHub's machine, so it needs no R of yours.
+# statistics of your repositories and your contributions, draws the cards, and commits them, with
+# their history, to the repository. It installs R and the rghcard package of the action's own
+# version on GitHub's machine, so it needs no R of yours.
 # The README of https://github.com/sedzinfo/rghcard shows the workflow and explains the inputs.
 name: rghcard
 description: Cards of your GitHub contributions, streaks, stars, page views and clones for your profile README
@@ -17,23 +17,52 @@ inputs:
       it, the cards show your public statistics only.
     required: false
     default: ${{ github.token }}
+  cards:
+    description: >-
+      The cards to draw, separated by spaces: contributions, stats, activity, visitors, actions
+      and code.
+    required: false
+    default: contributions stats activity visitors actions code
   themes:
     description: The themes of the cards, dark, light or both, separated by spaces.
     required: false
     default: dark light
+  format:
+    description: >-
+      The format of the cards, svg, png or both, separated by spaces. A README shows an SVG card
+      sharp on any screen, in the fonts of GitHub's own pages.
+    required: false
+    default: svg
   days:
-    description: The days of the statistics card, whose page views, clones and runs are those of the last days.
+    description: >-
+      The days of the statistics card and the GitHub Actions card, whose page views, clones and
+      runs are those of the last days.
     required: false
     default: "30"
   stats-panels:
     description: >-
-      The charts of the statistics card, one to three, separated by spaces: views, clones,
-      actions, top_viewed, top_cloned, top_starred, languages, contributions or
-      commit_languages. Empty for the default charts.
+      The charts of the statistics card, one to three, separated by spaces, such as views clones
+      top_starred. Any card can show the charts of the others. Empty for the default charts.
     required: false
     default: ""
   contributions-panels:
     description: The charts of the contributions card, chosen as for stats-panels. Empty for the default charts.
+    required: false
+    default: ""
+  activity-panels:
+    description: The charts of the activity card, chosen as for stats-panels. Empty for the default charts.
+    required: false
+    default: ""
+  visitors-panels:
+    description: The charts of the visitors card, chosen as for stats-panels. Empty for the default charts.
+    required: false
+    default: ""
+  actions-panels:
+    description: The charts of the GitHub Actions card, chosen as for stats-panels. Empty for the default charts.
+    required: false
+    default: ""
+  code-panels:
+    description: The charts of the code card, chosen as for stats-panels. Empty for the default charts.
     required: false
     default: ""
   include-private:
@@ -47,7 +76,7 @@ inputs:
     required: false
     default: "false"
   cards-dir:
-    description: The folder of the cards, rghcard-contributions-<theme>.png and rghcard-stats-<theme>.png.
+    description: The folder of the cards, rghcard-<card>-<theme>.svg, such as rghcard-stats-dark.svg.
     required: false
     default: "."
   data-dir:
@@ -104,8 +133,10 @@ runs:
         install-pandoc: false
         install-quarto: false
 
-    # the font of GitHub's own pages on Linux, which the cards ask for first
+    # the font of GitHub's own pages on Linux, which the cards ask for first, for the PNG cards:
+    # an SVG card is drawn by the browser of each reader, in the fonts of their computer
     - name: Install the Noto Sans font
+      if: contains(inputs.format, 'png')
       shell: bash
       run: fc-list | grep -q "Noto Sans" || (sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-core)
 
@@ -113,10 +144,16 @@ runs:
       shell: Rscript {0}
       env:
         GITHUB_PAT: ${{ inputs.token || github.token }}
+        RGHCARD_CARDS: ${{ inputs.cards }}
         RGHCARD_THEMES: ${{ inputs.themes }}
+        RGHCARD_FORMAT: ${{ inputs.format }}
         RGHCARD_DAYS: ${{ inputs.days }}
         RGHCARD_STATS_PANELS: ${{ inputs.stats-panels }}
         RGHCARD_CONTRIBUTIONS_PANELS: ${{ inputs.contributions-panels }}
+        RGHCARD_ACTIVITY_PANELS: ${{ inputs.activity-panels }}
+        RGHCARD_VISITORS_PANELS: ${{ inputs.visitors-panels }}
+        RGHCARD_ACTIONS_PANELS: ${{ inputs.actions-panels }}
+        RGHCARD_CODE_PANELS: ${{ inputs.code-panels }}
         RGHCARD_INCLUDE_PRIVATE: ${{ inputs.include-private }}
         RGHCARD_INCLUDE_FORKS: ${{ inputs.include-forks }}
         RGHCARD_CARDS_DIR: ${{ inputs.cards-dir }}
@@ -138,9 +175,26 @@ runs:
         # the charts given, or NULL for those that each card chooses
         panels <- function(name) if (length(words(name))) words(name)
 
+        # each card, the function that draws it and the charts given for it
+        draw <- list(contributions = rghcard::contributions_card, stats = rghcard::stats_card,
+                     activity = rghcard::activity_card, visitors = rghcard::visitors_card,
+                     actions = rghcard::actions_card, code = rghcard::code_card)
+        charts <- list(contributions = panels("contributions-panels"),
+                       stats = panels("stats-panels"), activity = panels("activity-panels"),
+                       visitors = panels("visitors-panels"), actions = panels("actions-panels"),
+                       code = panels("code-panels"))
+        cards <- unique(words("cards"))
+        if (!length(cards) || !all(cards %in% names(draw))) {
+          stop("The input cards must be one or more of: ", paste(names(draw), collapse = ", "),
+               ".", call. = FALSE)
+        }
         themes <- unique(words("themes"))
         if (!length(themes) || !all(themes %in% c("dark", "light"))) {
           stop("The input themes must be dark, light or both.", call. = FALSE)
+        }
+        formats <- unique(words("format"))
+        if (!length(formats) || !all(formats %in% c("svg", "png"))) {
+          stop("The input format must be svg, png or both.", call. = FALSE)
         }
         days <- suppressWarnings(as.numeric(input("days")))
         if (is.na(days) || days < 1) stop("The input days must be a number of days.", call. = FALSE)
@@ -157,12 +211,28 @@ runs:
         stats <- rghcard::collect_stats(dir = input("data-dir"), include_private = include_private,
                                         include_forks = include_forks,
                                         contributions_token = contributions_token)
-        for (theme in themes) {
-          png <- function(card) file.path(cards_dir, paste0("rghcard-", card, "-", theme, ".png"))
-          rghcard::stats_card(stats, png("stats"), theme = theme, days = days,
-                              panels = panels("stats-panels"))
-          rghcard::contributions_card(stats, png("contributions"), theme = theme,
-                                      panels = panels("contributions-panels"))
+        for (theme in themes) for (card in cards) for (format in formats) {
+          file <- file.path(cards_dir, paste0("rghcard-", card, "-", theme, ".", format))
+          # the statistics and the GitHub Actions cards count the last days; the others have
+          # periods of their own
+          if (card %in% c("stats", "actions")) {
+            draw[[card]](stats, file, theme = theme, days = days, panels = charts[[card]])
+          } else {
+            draw[[card]](stats, file, theme = theme, panels = charts[[card]])
+          }
+        }
+
+        # the PNG cards of rghcard 0.3.0 and earlier, which a README may still show: no longer
+        # drawn, they would stay as they are, so the run says so
+        if (!"png" %in% formats) {
+          old <- list.files(cards_dir, "^rghcard-[a-z]+-(dark|light)[.]png$")
+          if (length(old)) {
+            cat("::warning title=rghcard::rghcard draws SVG cards since version 0.4.0, so these",
+                "PNG cards are no longer updated:", paste0(paste(old, collapse = ", "), "."),
+                "Show the SVG cards in your README instead, such as rghcard-stats-dark.svg for",
+                "rghcard-stats-dark.png, and delete the PNG ones; or keep PNG cards with",
+                "format: png.\n")
+          }
         }
 
     - name: Commit the cards and the history
@@ -176,7 +246,9 @@ runs:
         # as the GitHub Actions bot, unless the workflow has said who commits
         git config user.name > /dev/null || git config user.name "github-actions[bot]"
         git config user.email > /dev/null || git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        git add -- "$DATA_DIR" "$CARDS_DIR"/rghcard-*.png
+        # the cards of either format; a pattern that matches no file adds nothing
+        shopt -s nullglob
+        git add -- "$DATA_DIR" "$CARDS_DIR"/rghcard-*.svg "$CARDS_DIR"/rghcard-*.png
         if git diff --cached --quiet; then
           echo "The cards and the history have not changed."
         else

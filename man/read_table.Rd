@@ -9,8 +9,7 @@ read_table(dir, name)
 \arguments{
 \item{dir}{The folder of the history.}
 
-\item{name}{The name of the table: `"repos"`, `"views"`, `"clones"`, `"releases"`,
-`"actions"`, `"contributions"` or `"commits"`.}
+\item{name}{The name of a table of the history, such as `"repos"` or `"views"`.}
 }
 \value{
 A data frame, without rows when the file does not exist.

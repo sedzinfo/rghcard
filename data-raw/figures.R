@@ -1,15 +1,16 @@
-# The pictures of the example statistics: the cards of the README (man/figures/) and the preview
-# card of the pkgdown site (pkgdown/assets/card.png, 1200x630). Run from the root of the package,
-# after data-raw/example.R.
+# The pictures of the example statistics: the cards of the README (man/figures/), as SVG, and the
+# preview card of the pkgdown site (pkgdown/assets/card.png, 1200x630). Run from the root of the
+# package, after data-raw/example.R.
 devtools::load_all(quiet = TRUE)
 stats <- example_stats()
-for (theme in c("dark", "light")) {
-  stats_card(stats, file.path("man", "figures", paste0("stats-", theme, ".png")), theme = theme)
-  contributions_card(stats, file.path("man", "figures", paste0("contributions-", theme, ".png")),
-                     theme = theme)
+draw <- list(contributions = contributions_card, stats = stats_card, activity = activity_card,
+             visitors = visitors_card, actions = actions_card, code = code_card)
+for (card in names(draw)) for (theme in c("dark", "light")) {
+  draw[[card]](stats, file.path("man", "figures", paste0(card, "-", theme, ".svg")), theme = theme)
 }
 
-# the dark card, centred on GitHub's darkest background, in the 1200x630 of a preview card
+# the dark card, centred on GitHub's darkest background, in the 1200x630 of a preview card: a PNG,
+# which the sites that show previews read
 card <- stats_card(stats, file = NULL, theme = "dark")
 scale <- min((1200 - 48) / 900, (630 - 48) / 490)
 card <- sub('width="900" height="490"',

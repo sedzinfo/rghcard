@@ -11,8 +11,7 @@ write_table(df, dir, name)
 
 \item{dir}{The folder of the history.}
 
-\item{name}{The name of the table: `"repos"`, `"views"`, `"clones"`, `"releases"`,
-`"actions"`, `"contributions"` or `"commits"`.}
+\item{name}{The name of a table of the history, such as `"repos"` or `"views"`.}
 }
 \value{
 `NULL`, invisibly: it is called for the file it writes.

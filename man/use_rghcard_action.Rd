@@ -7,6 +7,8 @@
 use_rghcard_action(
   path = ".",
   themes = c("dark", "light"),
+  cards = c("contributions", "stats", "activity", "visitors", "actions", "code"),
+  format = "svg",
   schedule = "17 5 * * 1",
   overwrite = FALSE
 )
@@ -15,8 +17,14 @@ use_rghcard_action(
 \item{path}{The profile repository on your computer.}
 
 \item{themes}{The themes to draw the cards in: `"dark"`, `"light"` or both, as
-`rghcard-stats-dark.png`, `rghcard-contributions-dark.png`, `rghcard-stats-light.png` and
-`rghcard-contributions-light.png`.}
+`rghcard-<card>-dark.svg` and `rghcard-<card>-light.svg`, such as `rghcard-stats-dark.svg`.}
+
+\item{cards}{The cards to draw: `"contributions"`, `"stats"`, `"activity"`, `"visitors"`,
+`"actions"` or `"code"`, which [contributions_card()], [stats_card()] and the other card
+functions draw. By default all six, and your README shows those you choose.}
+
+\item{format}{`"svg"`, `"png"` or both: the format of the cards. A README shows an SVG card
+sharp on any screen, in the fonts of GitHub's own pages.}
 
 \item{schedule}{When to run, as a cron schedule in UTC: by default every Monday at 05:17.
 Run it at least once a week, since GitHub keeps the traffic for 14 days.}
@@ -31,14 +39,16 @@ Writes a GitHub Actions workflow, `.github/workflows/rghcard.yml`, into your pro
 repository: the repository named after your user name, whose README GitHub shows on your
 profile. Every week, and whenever you run it from the Actions tab, the workflow runs the
 rghcard GitHub Action, `sedzinfo/rghcard@v0`, which collects your statistics with
-[collect_stats()], draws the cards with [stats_card()] and [contributions_card()], and commits
-them, with the history in `rghcard-data/`, to the repository.
+[collect_stats()], draws the cards with [contributions_card()], [stats_card()],
+[activity_card()], [visitors_card()], [actions_card()] and [code_card()], and commits them,
+with the history in `rghcard-data/`, to the repository.
 }
 \details{
 The workflow needs a token that can read the traffic of your repositories, as the repository
-secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written. Without it, the
-statistics card shows the public statistics only. When the token expires or is revoked, the
-workflow fails with a message saying so: put a new token in the secret.
+secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written, with the code that
+shows the cards in your README. Without it, the cards show the public statistics only. When
+the token expires or is revoked, the workflow fails with a message saying so: put a new token
+in the secret.
 
 The action installs R and rghcard on GitHub's machine, so the workflow needs no R of yours.
 `@v0` is the latest release of rghcard 0.x, so a change to the package reaches the cards when
@@ -51,5 +61,5 @@ left out of both.
 }
 \examples{
 profile <- tempfile()
-use_rghcard_action(profile, themes = "dark")
+use_rghcard_action(profile, themes = "dark", cards = c("contributions", "stats"))
 }

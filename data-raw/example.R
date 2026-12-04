@@ -16,7 +16,7 @@ repo <- c("tidysurvey", "plotkit", "shiny-weather", "thesis", "workshop-2026", "
           "dotfiles", "pyscripts")
 write(data.frame(date = format(today), repo = repo, private = FALSE, fork = FALSE, archived = FALSE,
                  stars = c(48, 23, 12, 3, 7, 2, 1, 5), forks = c(9, 4, 2, 0, 3, 0, 0, 1),
-                 open_issues = c(5, 2, 1, 0, 0, 0, 0, 1),
+                 watchers = c(6, 4, 2, 1, 2, 1, 1, 1), open_issues = c(5, 2, 1, 0, 0, 0, 0, 1),
                  size_mb = c(3.4, 1.2, 0.8, 12.5, 6.1, 2.3, 0.1, 0.4),
                  language = c("R", "R", "R", "TeX", "R", "HTML", "Shell", "Python"),
                  last_push = format(today - c(1, 3, 8, 40, 12, 2, 90, 25))), "repos")
@@ -29,8 +29,10 @@ traffic <- function(mean, spike = 0, spike_day = 18) {
     data.frame(repo = repo[i], date = format(days), count = count, uniques = uniques)
   }))
 }
-write(traffic(c(14, 8, 5, 1, 3, 4, 0.5, 1.5), spike = 45), "views")
-write(traffic(c(20, 9, 8, 1, 2, 6, 0.5, 1), spike = 30), "clones")
+views <- traffic(c(14, 8, 5, 1, 3, 4, 0.5, 1.5), spike = 45)
+clones <- traffic(c(20, 9, 8, 1, 2, 6, 0.5, 1), spike = 30)
+write(views, "views")
+write(clones, "clones")
 
 write(data.frame(fetched = format(today),
                  repo = c("tidysurvey", "tidysurvey", "plotkit", "shiny-weather"),
@@ -55,7 +57,15 @@ runs <- do.call(rbind, lapply(seq_along(days), function(j) {
 runs <- rbind(runs, data.frame(repo = "tidysurvey", workflow = "R-CMD-check", event = "schedule",
                                conclusion = "success", created = paste0(format(today), "T03:40:00Z")))
 runs <- runs[order(runs$created), ]
-write(data.frame(id = sprintf("%.0f", 12000000000 + seq_len(nrow(runs)) * 137), runs), "actions")
+# when each run started and finished: a few seconds after it was made, and minutes later, from a
+# spread that draws no random numbers, so that those after it stay as they were
+i <- seq_len(nrow(runs))
+spread <- ((i * 7919) %% 100) / 100
+minutes <- c("R-CMD-check" = 6, "pages build and deployment" = 0.7, "Deploy app" = 2.5)[runs$workflow]
+started <- as.POSIXct(runs$created, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC") + 5 + i %% 20
+runs$started <- format(started, "%Y-%m-%dT%H:%M:%SZ")
+runs$finished <- format(started + round(60 * minutes * (1 + spread)), "%Y-%m-%dT%H:%M:%SZ")
+write(data.frame(id = sprintf("%.0f", 12000000000 + i * 137), runs), "actions")
 
 # contributions since joining GitHub on 14 March 2019: more each year, fewer at weekends, with a
 # longest streak of 41 days in spring 2025 and a current one of 23 days up to the day before the
@@ -88,3 +98,77 @@ commits <- do.call(rbind, lapply(sort(unique(year)), function(y) {
 }))
 write(commits, "commits")
 write(data.frame(user = "example-user", updated = format(today), joined = format(joined)), "meta")
+
+# the tables of rghcard 0.4.0, drawn after all the others, so that those stay as they were
+
+# GitHub's 14 days at the collection: the views and clones of the last 14 days, with their
+# visitors and cloners, fewer than those of each day added up, since some come back
+last14 <- function(df) df[as.Date(df$date) >= today - 14, ]
+totals <- function(df) {
+  t(vapply(split(last14(df), last14(df)$repo)[repo], function(r) {
+    c(sum(r$count), max(max(r$uniques), round(0.6 * sum(r$uniques))))
+  }, c(0, 0)))
+}
+v <- totals(views)
+k <- totals(clones)
+write(data.frame(fetched = format(today), repo = repo, views = v[, 1], visitors = v[, 2],
+                 clones = k[, 1], cloners = k[, 2]), "traffic")
+
+# the sites that sent visitors, and the most viewed pages, in those 14 days
+write(data.frame(fetched = format(today),
+                 repo = c(rep("tidysurvey", 5), rep("plotkit", 3), rep("shiny-weather", 2),
+                          "website", "pyscripts"),
+                 referrer = c("google.com", "github.com", "example-user.r-universe.dev",
+                              "stackoverflow.com", "fosstodon.org", "google.com", "github.com",
+                              "duckduckgo.com", "github.com", "google.com", "google.com",
+                              "github.com"),
+                 count = c(61, 38, 22, 9, 6, 25, 14, 5, 12, 7, 10, 3),
+                 uniques = c(25, 14, 9, 4, 3, 11, 6, 2, 5, 3, 4, 1)), "referrers")
+page <- function(repo, path, title, count, uniques) {
+  data.frame(fetched = format(today), repo = repo,
+             path = paste0("/example-user/", repo, path),
+             title = paste0(title, " · example-user/", repo), count = count, uniques = uniques)
+}
+write(rbind(page("tidysurvey", "", "GitHub", 98, 40),
+            page("tidysurvey", "/issues", "Issues", 24, 8),
+            page("tidysurvey", "/blob/main/README.md", "README.md", 15, 9),
+            page("tidysurvey", "/releases", "Releases", 12, 7),
+            page("plotkit", "", "GitHub", 52, 21),
+            page("plotkit", "/tree/main/R", "R", 9, 4),
+            page("shiny-weather", "", "GitHub", 33, 15),
+            page("website", "", "GitHub", 18, 8),
+            page("workshop-2026", "", "GitHub", 16, 9)), "pages")
+
+# the bytes of code of each repository in each language, as GitHub counts them
+write(data.frame(repo = c("tidysurvey", "tidysurvey", "plotkit", "shiny-weather", "shiny-weather",
+                          "shiny-weather", "thesis", "thesis", "workshop-2026", "website", "website",
+                          "website", "dotfiles", "dotfiles", "pyscripts"),
+                 language = c("R", "C++", "R", "R", "JavaScript", "CSS", "TeX", "R", "R", "HTML",
+                              "SCSS", "JavaScript", "Shell", "Vim Script", "Python"),
+                 bytes = c(412380, 38212, 161904, 88310, 12455, 4120, 243980, 30544, 55230,
+                           61210, 8344, 5102, 9120, 3080, 42167)), "languages")
+
+# the time of each star, more in the last years
+stars <- c(48, 23, 12, 3, 7, 2, 1, 5)
+created <- as.Date(c("2021-02-10", "2022-06-01", "2023-03-15", "2020-09-01", "2025-11-20",
+                     "2021-05-05", "2019-04-02", "2022-01-12"))
+write(do.call(rbind, lapply(seq_along(repo), function(j) {
+  span <- as.numeric(today - 1 - created[j])
+  at <- as.POSIXct(created[j]) + sort(span * stats::rbeta(stars[j], 2, 1)) * 86400
+  data.frame(repo = repo[j], starred = format(at, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"))
+})), "stars")
+
+write(data.frame(date = format(today), followers = 87, following = 41), "profile")
+
+# the contributions of each year by type: the commits among them, a few new repositories, and the
+# rest pull requests, issues, reviews and private ones
+years <- sort(unique(year))
+write(do.call(rbind, lapply(seq_along(years), function(j) {
+  y <- years[j]
+  total <- sum(count[year == y])
+  commits_y <- sum(commits$commits[commits$year == y])
+  repositories <- min(total - commits_y, c(3, 2, 2, 1, 2, 1, 2, 1)[j])
+  rest <- as.vector(stats::rmultinom(1, total - commits_y - repositories, c(0.4, 0.3, 0.2, 0.1)))
+  data.frame(year = y, commits = commits_y, issues = rest[2], pull_requests = rest[1],
+             reviews = rest[3], repositories = repositories, private = rest[4])
+})), "contribution_types")

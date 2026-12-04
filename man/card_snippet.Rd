@@ -4,21 +4,25 @@
 \alias{card_snippet}
 \title{The README code that shows the cards}
 \usage{
-card_snippet(themes)
+card_snippet(themes, cards, format)
 }
 \arguments{
 \item{themes}{`"dark"`, `"light"` or both.}
+
+\item{cards}{The cards, such as `c("contributions", "stats")`, in the order to show them.}
+
+\item{format}{`"svg"`, `"png"` or both.}
 }
 \value{
 A character string of HTML.
 }
 \description{
-The HTML that shows both cards in a README. With both themes, a `<picture>`
-element shows each reader the cards of their GitHub mode; with one theme, an `<img>` element
-shows its cards.
+The HTML that shows the cards in a README, one after the other. With both themes, a
+`<picture>` element shows each reader the card of their GitHub mode; with one theme, an `<img>`
+element shows its card. Cards drawn in both formats are shown as SVG.
 }
 \examples{
-cat(rghcard:::card_snippet(c("dark", "light")))
-cat(rghcard:::card_snippet("dark"))
+cat(rghcard:::card_snippet(c("dark", "light"), c("contributions", "stats"), "svg"))
+cat(rghcard:::card_snippet("dark", "activity", "png"))
 }
 \keyword{internal}

@@ -28,7 +28,8 @@ joined GitHub and in the last 12 months, their commits, their streaks of days wi
 and the languages they work in. Its numbers are those of the contribution graph on the user's
 profile, the calendar of green squares. This article explains each of them, and the options that
 change the card. [Get started](rghcard.html) shows how to collect your own statistics and put the
-cards on your profile, and [The statistics card](stats-card.html) explains the other card.
+cards on your profile, and [The statistics card](stats-card.html) and [More cards](more-cards.html)
+explain the others.
 
 ```{r library}
 library(rghcard)
@@ -48,7 +49,8 @@ show_card(stats)
 ```
 
 In an SVG shown in a web page, as here, each column and bar tells its month or name and its value
-when you point at it. A PNG, as on a GitHub profile, shows the same card without that.
+when you point at it. A GitHub profile shows the card as an image, and so without that, as does a
+PNG.
 
 ## What counts as a contribution
 
@@ -123,7 +125,7 @@ The card has up to three charts, side by side. By default:
   ring, as on the statistics card.
 
 `panels` chooses one to three charts, from these and those of [the statistics
-card](stats-card.html#the-charts). The fewer, the wider:
+card](stats-card.html#the-charts) and [the other cards](more-cards.html). The fewer, the wider:
 
 ```{r panels, eval = FALSE}
 contributions_card(stats, "rghcard-contributions.png",

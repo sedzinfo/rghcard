@@ -4,6 +4,16 @@ test_that("numbers are compact", {
   expect_equal(fmt_compact(NA), "–")
 })
 
+test_that("sizes are in bytes, KB, MB, GB and TB of 1,024 each", {
+  expect_equal(fmt_bytes(c(0, 512, 1023, 1024, 3482, 13521000, 460000000, 1.5e12, NA)),
+               c("0 B", "512 B", "1023 B", "1 KB", "3.4 KB", "12.9 MB", "439 MB", "1.4 TB", "–"))
+})
+
+test_that("durations are in minutes under an hour, and in hours from there", {
+  expect_equal(fmt_duration(c(0, 45, 59.6, 60, 588, 5999, 123456, NA)),
+               c("0 min", "45 min", "1 h", "1 h", "9.8 h", "100 h", "2.1K h", "–"))
+})
+
 test_that("axis ticks are in full under 10,000 and compact from there", {
   expect_equal(fmt_axis(c(0, 2500, 5000)), c("0", "2,500", "5,000"))
   expect_equal(fmt_axis(c(0, 10000, 20000)), c("0", "10K", "20K"))

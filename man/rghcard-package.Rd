@@ -6,7 +6,7 @@
 \alias{rghcard-package}
 \title{rghcard: GitHub Statistics Cards for Your Profile}
 \description{
-Collects statistics about the GitHub repositories and the contributions of a user, page views and clones included, keeps their history in CSV files beyond the 14 days of traffic that GitHub keeps, and draws them as two cards for a GitHub profile, in the colours of GitHub's dark or light mode. A GitHub Actions workflow refreshes the cards every week.
+Collects statistics about the GitHub repositories and the contributions of a user, page views, clones and visitors included, keeps their history in CSV files beyond the 14 days of traffic that GitHub keeps, and draws them as cards for a GitHub profile, in SVG or PNG, in the colours of GitHub's dark or light mode: contributions, statistics, activity, visitors, GitHub Actions and code. A GitHub Actions workflow refreshes the cards every week.
 }
 \seealso{
 Useful links:

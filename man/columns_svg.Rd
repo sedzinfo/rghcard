@@ -7,7 +7,7 @@
 columns_svg(data, x, w, col, unit, by = "day")
 }
 \arguments{
-\item{data}{A data frame of `date` and `value`.}
+\item{data}{A data frame of `date` and `value`, or of `label` and `value` for named columns.}
 
 \item{x, w}{Where the chart starts, and its width, in pixels.}
 
@@ -15,14 +15,15 @@ columns_svg(data, x, w, col, unit, by = "day")
 
 \item{unit}{The unit of the values, for one and for several, for the tooltips.}
 
-\item{by}{`"day"` or `"month"`: what each column is.}
+\item{by}{`"day"`, `"month"` or `"label"`: what each column is.}
 }
 \value{
 SVG code, a character string.
 }
 \description{
 Draws a column chart: a hairline grid, columns with rounded tops and square feet,
-2 pixels apart, the busiest day or month labelled, and the first and the last under the axis.
+2 pixels apart, the busiest day or month labelled, and the first and the last under the axis;
+or, for named columns such as the days of the week, each name under its column.
 Each column has its day or month and its value as a tooltip, where the SVG itself is shown, not
 a PNG of it.
 }
@@ -31,5 +32,9 @@ data <- data.frame(date = as.Date("2026-12-01") + 0:6, value = c(3, 0, 5, 2, 8, 
 svg <- rghcard:::columns_svg(data, 24, 260, rghcard:::card_colors("dark"),
                              c("page view", "page views"))
 cat(substr(svg, 1, 300))
+days <- data.frame(label = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
+                   value = c(52, 61, 58, 49, 40, 12, 9))
+svg <- rghcard:::columns_svg(days, 24, 260, rghcard:::card_colors("dark"),
+                             c("contribution", "contributions"), by = "label")
 }
 \keyword{internal}

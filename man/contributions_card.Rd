@@ -22,7 +22,7 @@ the history.}
 \item{theme}{`"dark"` or `"light"`: the colours of GitHub's dark or light mode.}
 
 \item{panels}{One to three charts: `"contributions"`, `"commit_languages"` and `"languages"`,
-or those of [stats_card()]. By default `c("contributions", "commit_languages",
+or those of the other cards. By default `c("contributions", "commit_languages",
 "languages")`.}
 
 \item{title}{The title, by default the user name.}
@@ -61,6 +61,6 @@ contributions_card(example_stats(), tempfile(fileext = ".png"))
 contributions_card(example_stats(), tempfile(fileext = ".svg"), theme = "light")
 }
 \seealso{
-[stats_card()] draws the repositories and their traffic, and [use_rghcard_action()]
-  refreshes both cards on your profile every week.
+[stats_card()] draws the repositories and their traffic, [activity_card()] the kinds
+  of contributions, and [use_rghcard_action()] refreshes the cards on your profile.
 }

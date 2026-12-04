@@ -27,7 +27,8 @@ The statistics card shows how the repositories of a GitHub user are doing: their
 they were viewed and cloned, the downloads of their releases and their GitHub Actions runs. This
 article explains each of its numbers and charts, and the options that change them. [Get
 started](rghcard.html) shows how to collect your own statistics and put the cards on your profile,
-and [The contributions card](contributions-card.html) explains the other card.
+and [The contributions card](contributions-card.html) and [More cards](more-cards.html) explain
+the others.
 
 ```{r library}
 library(rghcard)
@@ -47,7 +48,8 @@ show_card(stats)
 ```
 
 In an SVG shown in a web page, as here, each column and bar tells its day or name and its value
-when you point at it. A PNG, as on a GitHub profile, shows the same card without that.
+when you point at it. A GitHub profile shows the card as an image, and so without that, as does a
+PNG.
 
 ## The key figures
 
@@ -109,7 +111,8 @@ The card has up to three charts, side by side. `panels` chooses them, from:
   Repositories without code in a language that GitHub knows are left out. [The contributions
   card](contributions-card.html#the-charts) has the same kind of ring for the commits.
 * `"contributions"` and `"commit_languages"`: the charts of [the contributions
-  card](contributions-card.html).
+  card](contributions-card.html), and those of the other cards, which [More
+  cards](more-cards.html) lists.
 
 By default the card shows the page views and the clones per day, and the most viewed
 repositories. It fits one to three charts; the fewer, the wider:

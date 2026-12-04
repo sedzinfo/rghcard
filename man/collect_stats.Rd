@@ -59,31 +59,42 @@ contributions out, which a profile can show as bare numbers. `contributions_toke
 with another token; the rghcard action reads them with the token of its workflow, which sees
 the profile as others see it.
 
-The history has seven tables:
+The history has these tables:
 
-* `repos`: stars, forks, open issues, size, main language and last push of each repository,
-  one row per repository on each day it is collected.
+* `repos`: stars, forks, watchers, open issues, size, main language and last push of each
+  repository, one row per repository on each day it is collected.
 * `views` and `clones`: page views and clones of each repository per day (UTC days, as
   GitHub counts them), with the unique visitors and cloners of the day.
+* `traffic`: the page views and clones of each repository in the 14 days that GitHub keeps,
+  with its unique visitors and cloners in them, on each day it is collected.
+* `referrers` and `pages`: the ten sites that sent each repository the most visitors, and its
+  ten most viewed pages, in those 14 days, on each day it is collected.
 * `releases`: downloads of each file of each release, on each day it is collected.
-* `actions`: GitHub Actions runs, one row per run.
+* `actions`: GitHub Actions runs, one row per run, with when it started and finished.
+* `languages`: the bytes of code of each repository in each language, as GitHub counts them.
+* `stars`: the time of each star of each repository.
+* `profile`: the followers of the user, and the users they follow, on each day it is collected.
 * `contributions`: the contributions of each day since the user joined GitHub, as the
   contribution graph of their profile counts them, private ones included as bare numbers
   when the profile shows them.
 * `commits`: the commits of the user per repository and year, in repositories of anyone.
+* `contribution_types`: the contributions of each year by type: commits, issues, pull
+  requests, reviews, repositories created, and private ones as bare numbers.
 
-Each collection reads the contributions and commits whole and replaces their tables. The
-sites that send visitors and the most viewed pages are not collected: the cards do not show
-them, and the history is usually public.
+Each collection reads the languages, the stars, the contributions, the commits and the
+contribution types whole and replaces their tables. The names of those who star, visit or
+clone are never collected: GitHub does not give them for the traffic, and the history is
+usually public.
 }
 \examples{
 \dontrun{
 stats <- collect_stats()
-stats_card(stats, "rghcard-stats.png")
-contributions_card(stats, "rghcard-contributions.png")
+contributions_card(stats, "rghcard-contributions.svg")
+stats_card(stats, "rghcard-stats.svg")
+visitors_card(stats, "rghcard-visitors.svg")
 }
 }
 \seealso{
-[stats_card()] and [contributions_card()] draw the cards, [read_stats()] reads the
-  history again.
+[contributions_card()], [stats_card()], [activity_card()], [visitors_card()],
+  [actions_card()] and [code_card()] draw the cards, [read_stats()] reads the history again.
 }

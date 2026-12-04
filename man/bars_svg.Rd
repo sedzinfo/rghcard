@@ -4,7 +4,7 @@
 \alias{bars_svg}
 \title{Ranked bars as SVG code}
 \usage{
-bars_svg(data, x, w, col, unit)
+bars_svg(data, x, w, col, unit, fmt = NULL)
 }
 \arguments{
 \item{data}{A data frame of `label` and `value`, the largest first.}
@@ -14,6 +14,8 @@ bars_svg(data, x, w, col, unit)
 \item{col}{The colours of the card, from [card_colors()].}
 
 \item{unit}{The unit of the values, for one and for several, for the tooltips.}
+
+\item{fmt}{A function that writes the values, such as [fmt_bytes()], or `NULL` for counts.}
 }
 \value{
 SVG code, a character string.

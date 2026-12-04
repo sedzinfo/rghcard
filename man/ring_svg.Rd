@@ -4,26 +4,32 @@
 \alias{ring_svg}
 \title{A ring of shares as SVG code}
 \usage{
-ring_svg(data, x, w, col, unit)
+ring_svg(data, x, w, col, unit, fill = NULL, fmt = NULL)
 }
 \arguments{
-\item{data}{A data frame of `label` and `value`, the largest first and `"Other"` last.}
+\item{data}{A data frame of `label` and `value`: for languages, the largest first and `"Other"`
+last.}
 
 \item{x, w}{Where the chart starts, and its width, in pixels.}
 
 \item{col}{The colours of the card, from [card_colors()].}
 
 \item{unit}{The unit of the values, for one and for several, for the tooltips.}
+
+\item{fill}{The colour of each part, or `NULL` for the colours of the languages.}
+
+\item{fmt}{A function that writes the values, such as [fmt_bytes()], or `NULL` for counts.}
 }
 \value{
 SVG code, a character string.
 }
 \description{
-Draws a ring split into the share of each part, the largest first, clockwise from
-the top and 2 pixels apart, each in the colour of its language, from [language_colors()], with
-the total in the middle; and beside it a legend of the colour, the name and the share of each
-part, in the same order. Each part has its name, value and share as a tooltip, where the SVG
-itself is shown, not a PNG of it.
+Draws a ring split into the share of each part, in the order of `data`, clockwise
+from the top and 2 pixels apart, each in the colour of its language, from [language_colors()],
+or in the colours given, with the total in the middle; and beside it a legend of the colour,
+the name and the share of each part, in the same order. The ring is 54 pixels in radius, or a
+little smaller and thinner when the names of the legend need the room. Each part has its name,
+value and share as a tooltip, where the SVG itself is shown, not a PNG of it.
 }
 \examples{
 data <- data.frame(label = c("R", "Python", "TeX", "Other"), value = c(1781, 267, 155, 276))

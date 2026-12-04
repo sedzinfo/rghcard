@@ -12,9 +12,12 @@ card_data(stats, days)
 \item{days}{The days of the traffic and the runs.}
 }
 \value{
-A list: `latest` (the repositories of the last collection), `views`, `clones` and
-  `actions` (their rows in the days of the card), `has_actions`, `releases`, `traffic` (whether
-  there is any), `start`, `end` and `ndays` (the days of the card), `updated` (the day of the
+A list: `user`, `latest` (the repositories of the last collection), `views`, `clones`
+  and `actions` (their rows in the days of the card; the runs with the `minutes` they took),
+  `has_actions`, `releases`, `traffic` (whether there is any), `totals`, `referrers` and
+  `pages` (the 14 days of GitHub's traffic at the last collection that read it), `languages`,
+  `stars`, `profile` (the followers at the last collection), `types` (the contributions by
+  type), `start`, `end` and `ndays` (the days of the card), `updated` (the day of the
   collection), and the elements that [contribution_data()] returns.
 }
 \description{

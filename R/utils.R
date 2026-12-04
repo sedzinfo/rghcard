@@ -99,44 +99,72 @@ num <- function(x, name) {
 }
 #' @rdname chr
 lgl <- function(x, name) vapply(x, function(i) isTRUE(i[[name]]), TRUE, USE.NAMES = FALSE)
+#' @title A single value of an API answer
+#' @description A number of an answer of GitHub, such as the followers of a user, or `NA` when the
+#' answer lacks it.
+#' @param x A value of an answer, or `NULL`.
+#' @return A number, or `NA`.
+#' @keywords internal
+#' @examples
+#' rghcard:::or_na(12)
+#' rghcard:::or_na(NULL)
+or_na <- function(x) if (length(x) == 1 && !is.null(x)) as.numeric(x) else NA_real_
 ##########################################################################################
 # HISTORY TABLES
 ##########################################################################################
 #' @title The tables of the history
-#' @description The seven tables that [collect_stats()] keeps, each in a CSV file: their columns,
-#' in order, with their types.
+#' @description The tables that [collect_stats()] keeps, each in a CSV file: their columns, in
+#' order, with their types.
 #' @noRd
 history_tables <- list(
   repos = c(date = "character", repo = "character", private = "logical", fork = "logical",
-            archived = "logical", stars = "numeric", forks = "numeric", open_issues = "numeric",
-            size_mb = "numeric", language = "character", last_push = "character"),
+            archived = "logical", stars = "numeric", forks = "numeric", watchers = "numeric",
+            open_issues = "numeric", size_mb = "numeric", language = "character",
+            last_push = "character"),
   views = c(repo = "character", date = "character", count = "numeric", uniques = "numeric"),
   clones = c(repo = "character", date = "character", count = "numeric", uniques = "numeric"),
+  traffic = c(fetched = "character", repo = "character", views = "numeric", visitors = "numeric",
+              clones = "numeric", cloners = "numeric"),
+  referrers = c(fetched = "character", repo = "character", referrer = "character",
+                count = "numeric", uniques = "numeric"),
+  pages = c(fetched = "character", repo = "character", path = "character", title = "character",
+            count = "numeric", uniques = "numeric"),
   releases = c(fetched = "character", repo = "character", release = "character",
                file = "character", downloads = "numeric"),
   actions = c(id = "character", repo = "character", workflow = "character", event = "character",
-              conclusion = "character", created = "character"),
+              conclusion = "character", created = "character", started = "character",
+              finished = "character"),
+  languages = c(repo = "character", language = "character", bytes = "numeric"),
+  stars = c(repo = "character", starred = "character"),
+  profile = c(date = "character", followers = "numeric", following = "numeric"),
   contributions = c(date = "character", count = "numeric"),
   commits = c(year = "character", owner = "character", repo = "character", private = "logical",
-              language = "character", commits = "numeric")
+              language = "character", commits = "numeric"),
+  contribution_types = c(year = "character", commits = "numeric", issues = "numeric",
+                         pull_requests = "numeric", reviews = "numeric",
+                         repositories = "numeric", private = "numeric")
 )
 #' @title The columns that identify a row of each table of the history
 #' @description A new row with the key of an older row replaces it, in [merge_history()].
 #' @noRd
 history_keys <- list(repos = c("date", "repo"), views = c("repo", "date"),
-                     clones = c("repo", "date"), releases = c("fetched", "repo", "release", "file"),
-                     actions = "id", contributions = "date", commits = c("year", "owner", "repo"))
+                     clones = c("repo", "date"), traffic = c("fetched", "repo"),
+                     referrers = c("fetched", "repo", "referrer"),
+                     pages = c("fetched", "repo", "path"),
+                     releases = c("fetched", "repo", "release", "file"), actions = "id",
+                     languages = c("repo", "language"), stars = c("repo", "starred"),
+                     profile = "date", contributions = "date",
+                     commits = c("year", "owner", "repo"), contribution_types = "year")
 #' @title The tables that each collection reads whole
 #' @description [collect_stats()] replaces these tables, instead of adding to them.
 #' @noRd
-whole_tables <- c("contributions", "commits")
+whole_tables <- c("languages", "stars", "contributions", "commits", "contribution_types")
 ##########################################################################################
 # EMPTY TABLE
 ##########################################################################################
 #' @title An empty table of the history
 #' @description A table of the history with its columns and their types, and no rows.
-#' @param name The name of the table: `"repos"`, `"views"`, `"clones"`, `"releases"`,
-#'   `"actions"`, `"contributions"` or `"commits"`.
+#' @param name The name of a table of the history, such as `"repos"` or `"views"`.
 #' @return A data frame without rows.
 #' @keywords internal
 #' @examples
@@ -270,6 +298,51 @@ fmt_compact <- function(x) {
       digits <- 1
     }
     paste0(sub("\\.0$", "", formatC(v / units[[unit]], format = "f", digits = digits)), unit)
+  }, "", USE.NAMES = FALSE)
+}
+##########################################################################################
+# BYTES
+##########################################################################################
+#' @title Sizes in bytes as text
+#' @description Sizes with the unit that keeps them short, in steps of 1,024: 512 B, 3.4 KB, 12.9 MB
+#' and 456 MB, with one decimal under 100. `NA` is a dash.
+#' @param x Sizes in bytes.
+#' @return A character vector.
+#' @keywords internal
+#' @examples
+#' rghcard:::fmt_bytes(c(512, 3500, 13.5e6, 4.6e8, NA))
+fmt_bytes <- function(x) {
+  vapply(x, function(v) {
+    if (is.na(v)) return("\u2013")
+    units <- c("B", "KB", "MB", "GB", "TB")
+    i <- max(1, min(length(units), floor(log(max(abs(v), 1), 1024)) + 1))
+    value <- v / 1024^(i - 1)
+    if (round(value, if (value < 100) 1 else 0) >= 1024 && i < length(units)) {   # 1,023.96 KB is 1 MB
+      i <- i + 1
+      value <- v / 1024^(i - 1)
+    }
+    digits <- if (i == 1 || value >= 100) 0 else 1
+    paste(sub("\\.0$", "", formatC(value, format = "f", digits = digits)), units[i])
+  }, "", USE.NAMES = FALSE)
+}
+##########################################################################################
+# DURATION
+##########################################################################################
+#' @title A length of time as text
+#' @description Minutes under an hour, such as 45 min, and hours from there, such as 1.5 h and
+#' 312 h, with one decimal under 100 hours. `NA` is a dash.
+#' @param minutes Lengths of time, in minutes.
+#' @return A character vector.
+#' @keywords internal
+#' @examples
+#' rghcard:::fmt_duration(c(0.4, 45, 90, 18720, NA))
+fmt_duration <- function(minutes) {
+  vapply(minutes, function(m) {
+    if (is.na(m)) return("\u2013")
+    if (round(m) < 60) return(paste(round(m), "min"))
+    hours <- m / 60
+    if (round(hours, 1) < 100) return(paste(sub("\\.0$", "", sprintf("%.1f", hours)), "h"))
+    paste(fmt_compact(hours), "h")
   }, "", USE.NAMES = FALSE)
 }
 ##########################################################################################

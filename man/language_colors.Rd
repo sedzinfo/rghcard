@@ -17,7 +17,7 @@ A colour for each language, as `"#RRGGBB"`.
 \description{
 GitHub's colour of each language: the one that GitHub Linguist gives it and that
 GitHub shows in the language bar of a repository, so that a language has the same colour in
-every ring and on both cards. `"Other"`, and a language without a colour, are grey.
+every ring and on every card. `"Other"`, and a language without a colour, are grey.
 [visible_color()] makes a colour that would fade into the surface of the card stand out.
 }
 \examples{

@@ -4,7 +4,7 @@
 \alias{tip_text}
 \title{The text of a tooltip}
 \usage{
-tip_text(label, value, unit)
+tip_text(label, value, unit, fmt = NULL)
 }
 \arguments{
 \item{label}{The day, month or name of a column or bar.}
@@ -12,15 +12,20 @@ tip_text(label, value, unit)
 \item{value}{Its value.}
 
 \item{unit}{The unit, for one and for several, such as `c("page view", "page views")`.}
+
+\item{fmt}{A function that writes the value, such as [fmt_bytes()], or `NULL` for a count.}
 }
 \value{
 A character string.
 }
 \description{
-The label, and the value with its unit, such as "3 Dec 2026: 45 page views".
+The label, and the value with its unit, such as "3 Dec 2026: 45 page views", or,
+for values that are no plain counts, the value as `fmt` writes it, such as "rwf: 1.2 MB of
+code".
 }
 \examples{
 rghcard:::tip_text("3 Dec 2026", 45, c("page view", "page views"))
 rghcard:::tip_text("rwf", 1, c("star", "stars"))
+rghcard:::tip_text("rwf", 1258291, c("of code", "of code"), rghcard:::fmt_bytes)
 }
 \keyword{internal}

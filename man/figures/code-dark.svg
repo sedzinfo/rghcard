@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490" role="img" aria-label="GitHub code of example-user" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>GitHub code of example-user</title>
+<desc>Code: 1.1 MB (in 8 repositories), Languages: 10 (mostly R), Stars: 101 (+38 in 12 months), Forks: 19 (total), Watchers: 18 (total), 3 Dec 2026.</desc>
+<rect x="0.5" y="0.5" width="899" height="489" rx="6" fill="#0d1117" stroke="#3d444d"/>
+<text x="24" y="46" font-size="20" fill="#e6edf3"><tspan font-weight="600">example-user</tspan><tspan dx="7" fill="#9198a1">· GitHub code</tspan></text>
+<text x="876.0" y="46.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="end">3 Dec 2026</text>
+<text x="24.0" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Code</text>
+<text x="24.0" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">1.1 MB</text>
+<text x="24.0" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">in 8 repositories</text>
+<line x1="194.4" y1="76" x2="194.4" y2="146" stroke="#3d444d" stroke-width="1"/>
+<text x="210.4" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Languages</text>
+<text x="210.4" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">10</text>
+<text x="210.4" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">mostly R</text>
+<line x1="364.8" y1="76" x2="364.8" y2="146" stroke="#3d444d" stroke-width="1"/>
+<text x="380.8" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Stars</text>
+<text x="380.8" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">101</text>
+<text x="380.8" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">+38 in 12 months</text>
+<line x1="535.2" y1="76" x2="535.2" y2="146" stroke="#3d444d" stroke-width="1"/>
+<text x="551.2" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Forks</text>
+<text x="551.2" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">19</text>
+<text x="551.2" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">total</text>
+<line x1="705.6" y1="76" x2="705.6" y2="146" stroke="#3d444d" stroke-width="1"/>
+<text x="721.6" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Watchers</text>
+<text x="721.6" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">18</text>
+<text x="721.6" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">total</text>
+<text x="24.0" y="190.0" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="start">Languages by code size</text>
+<text x="24.0" y="207.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">bytes of code per language</text>
+<path d="M233.67,264.01 A54.00,54.00 0 1 1 192.54,354.13 L205.38,342.99 A37.00,37.00 0 1 0 233.67,281.01 Z" fill="#198CE7"><title>R: 731 KB of code (63.6%)</title></path>
+<path d="M191.23,352.62 A54.00,54.00 0 0 1 187.21,288.84 L201.35,298.29 A37.00,37.00 0 0 0 204.07,341.48 Z" fill="#3D6117"><title>TeX: 238 KB of code (20.7%)</title></path>
+<path d="M188.32,287.18 A54.00,54.00 0 0 1 198.99,275.79 L209.34,289.28 A37.00,37.00 0 0 0 202.47,296.63 Z" fill="#E34C26"><title>HTML: 59.8 KB of code (5.2%)</title></path>
+<path d="M200.57,274.57 A54.00,54.00 0 0 1 209.27,269.33 L216.35,284.79 A37.00,37.00 0 0 0 210.93,288.06 Z" fill="#3572A5"><title>Python: 41.2 KB of code (3.6%)</title></path>
+<path d="M211.08,268.50 A54.00,54.00 0 0 1 219.62,265.60 L223.42,282.17 A37.00,37.00 0 0 0 218.17,283.96 Z" fill="#F34B7D"><title>C++: 37.3 KB of code (3.2%)</title></path>
+<path d="M221.57,265.15 A54.00,54.00 0 0 1 231.67,264.01 L231.67,281.01 A37.00,37.00 0 0 0 225.37,281.73 Z" fill="#9198a1"><title>Other: 41.2 KB of code (3.6%)</title></path>
+<text x="232.7" y="319.0" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">1.1 MB</text>
+<text x="232.7" y="333.0" font-size="10" font-weight="400" fill="#9198a1" text-anchor="middle">of code</text>
+<rect x="24.0" y="258.0" width="10" height="10" rx="2" fill="#198CE7"/>
+<text x="40.0" y="267.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">R</text>
+<text x="166.7" y="267.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="end">63.6%</text>
+<rect x="24.0" y="280.0" width="10" height="10" rx="2" fill="#3D6117"/>
+<text x="40.0" y="289.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">TeX</text>
+<text x="166.7" y="289.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="end">20.7%</text>
+<rect x="24.0" y="302.0" width="10" height="10" rx="2" fill="#E34C26"/>
+<text x="40.0" y="311.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">HTML</text>
+<text x="166.7" y="311.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="end">5.2%</text>
+<rect x="24.0" y="324.0" width="10" height="10" rx="2" fill="#3572A5"/>
+<text x="40.0" y="333.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">Python</text>
+<text x="166.7" y="333.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="end">3.6%</text>
+<rect x="24.0" y="346.0" width="10" height="10" rx="2" fill="#F34B7D"/>
+<text x="40.0" y="355.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">C++</text>
+<text x="166.7" y="355.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="end">3.2%</text>
+<rect x="24.0" y="368.0" width="10" height="10" rx="2" fill="#9198a1"/>
+<text x="40.0" y="377.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">Other</text>
+<text x="166.7" y="377.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="end">3.6%</text>
+<text x="318.7" y="190.0" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="start">Stars</text>
+<text x="318.7" y="207.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">total at the end of each month</text>
+<line x1="342.7" y1="420.0" x2="581.3" y2="420.0" stroke="#3d444d" stroke-width="1"/>
+<text x="336.7" y="423.5" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">0</text>
+<line x1="342.7" y1="357.3" x2="581.3" y2="357.3" stroke="#21262d" stroke-width="1"/>
+<text x="336.7" y="360.8" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">50</text>
+<line x1="342.7" y1="294.7" x2="581.3" y2="294.7" stroke="#21262d" stroke-width="1"/>
+<text x="336.7" y="298.2" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">100</text>
+<line x1="342.7" y1="232.0" x2="581.3" y2="232.0" stroke="#21262d" stroke-width="1"/>
+<text x="336.7" y="235.5" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">150</text>
+<path d="M343.67,420.00 V341.28 A4.00,4.00 0 0 1 347.67,337.28 H357.56 A4.00,4.00 0 0 1 361.56,341.28 V420.00 Z" fill="#338ced"><title>Dec 2025: 66 stars</title></path>
+<path d="M363.56,420.00 V336.27 A4.00,4.00 0 0 1 367.56,332.27 H377.44 A4.00,4.00 0 0 1 381.44,336.27 V420.00 Z" fill="#338ced"><title>Jan 2026: 70 stars</title></path>
+<path d="M383.44,420.00 V336.27 A4.00,4.00 0 0 1 387.44,332.27 H397.33 A4.00,4.00 0 0 1 401.33,336.27 V420.00 Z" fill="#338ced"><title>Feb 2026: 70 stars</title></path>
+<path d="M403.33,420.00 V333.76 A4.00,4.00 0 0 1 407.33,329.76 H417.22 A4.00,4.00 0 0 1 421.22,333.76 V420.00 Z" fill="#338ced"><title>Mar 2026: 72 stars</title></path>
+<path d="M423.22,420.00 V328.75 A4.00,4.00 0 0 1 427.22,324.75 H437.11 A4.00,4.00 0 0 1 441.11,328.75 V420.00 Z" fill="#338ced"><title>Apr 2026: 76 stars</title></path>
+<path d="M443.11,420.00 V326.24 A4.00,4.00 0 0 1 447.11,322.24 H457.00 A4.00,4.00 0 0 1 461.00,326.24 V420.00 Z" fill="#338ced"><title>May 2026: 78 stars</title></path>
+<path d="M463.00,420.00 V321.23 A4.00,4.00 0 0 1 467.00,317.23 H476.89 A4.00,4.00 0 0 1 480.89,321.23 V420.00 Z" fill="#338ced"><title>Jun 2026: 82 stars</title></path>
+<path d="M482.89,420.00 V319.97 A4.00,4.00 0 0 1 486.89,315.97 H496.78 A4.00,4.00 0 0 1 500.78,319.97 V420.00 Z" fill="#338ced"><title>Jul 2026: 83 stars</title></path>
+<path d="M502.78,420.00 V314.96 A4.00,4.00 0 0 1 506.78,310.96 H516.67 A4.00,4.00 0 0 1 520.67,314.96 V420.00 Z" fill="#338ced"><title>Aug 2026: 87 stars</title></path>
+<path d="M522.67,420.00 V312.45 A4.00,4.00 0 0 1 526.67,308.45 H536.56 A4.00,4.00 0 0 1 540.56,312.45 V420.00 Z" fill="#338ced"><title>Sep 2026: 89 stars</title></path>
+<path d="M542.56,420.00 V304.93 A4.00,4.00 0 0 1 546.56,300.93 H556.44 A4.00,4.00 0 0 1 560.44,304.93 V420.00 Z" fill="#338ced"><title>Oct 2026: 95 stars</title></path>
+<path d="M562.44,420.00 V297.41 A4.00,4.00 0 0 1 566.44,293.41 H576.33 A4.00,4.00 0 0 1 580.33,297.41 V420.00 Z" fill="#338ced"><title>Nov 2026: 101 stars</title></path>
+<text x="569.3" y="287.4" font-size="11" font-weight="400" fill="#e6edf3" text-anchor="middle">101</text>
+<text x="342.7" y="436.0" font-size="10" font-weight="400" fill="#9198a1" text-anchor="start">Dec 2025</text>
+<text x="581.3" y="436.0" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">Nov 2026</text>
+<text x="613.3" y="190.0" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="start">Largest repositories</text>
+<text x="613.3" y="207.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">bytes of code</text>
+<text x="613.3" y="238.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">tidysurvey</text>
+<path d="M613.33,245.00 H817.80 A4.00,4.00 0 0 1 821.80,249.00 V251.00 A4.00,4.00 0 0 1 817.80,255.00 H613.33 Z" fill="#338ced"><title>tidysurvey: 440 KB of code</title></path>
+<text x="827.8" y="254.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">440 KB</text>
+<text x="613.3" y="278.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">thesis</text>
+<path d="M613.33,285.00 H736.34 A4.00,4.00 0 0 1 740.34,289.00 V291.00 A4.00,4.00 0 0 1 736.34,295.00 H613.33 Z" fill="#338ced"><title>thesis: 268 KB of code</title></path>
+<text x="746.3" y="294.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">268 KB</text>
+<text x="613.3" y="318.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">plotkit</text>
+<path d="M613.33,325.00 H684.24 A4.00,4.00 0 0 1 688.24,329.00 V331.00 A4.00,4.00 0 0 1 684.24,335.00 H613.33 Z" fill="#338ced"><title>plotkit: 158 KB of code</title></path>
+<text x="694.2" y="334.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">158 KB</text>
+<text x="613.3" y="358.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">shiny-weather</text>
+<path d="M613.33,365.00 H657.86 A4.00,4.00 0 0 1 661.86,369.00 V371.00 A4.00,4.00 0 0 1 657.86,375.00 H613.33 Z" fill="#338ced"><title>shiny-weather: 102 KB of code</title></path>
+<text x="667.9" y="374.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">102 KB</text>
+<text x="613.3" y="398.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">website</text>
+<path d="M613.33,405.00 H643.87 A4.00,4.00 0 0 1 647.87,409.00 V411.00 A4.00,4.00 0 0 1 643.87,415.00 H613.33 Z" fill="#338ced"><title>website: 72.9 KB of code</title></path>
+<text x="653.9" y="414.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">72.9 KB</text>
+<text x="24.0" y="472.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">Code as GitHub's language bars count it: without documentation, vendored or generated files.</text>
+<text x="876.0" y="472.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="end">rghcard · updated 3 Dec 2026</text>
+</svg>

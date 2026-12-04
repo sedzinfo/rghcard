@@ -18,13 +18,16 @@ collect_contributions(user, token, include_private, include_forks, today)
 \value{
 A list with `contributions` (a data frame of `date` and `count`, one row per day),
   `commits` (a data frame of `year`, `owner`, `repo`, `private`, `language` and `commits`, one
-  row per repository and year) and `joined` (the day the user joined GitHub). `NULL` when the
-  API does not answer a query, as without a token: a part of the contributions would be wrong.
+  row per repository and year), `contribution_types` (a data frame of `year` and the
+  contributions of each type in it: `commits`, `issues`, `pull_requests`, `reviews`,
+  `repositories` created and `private` ones, which the token sees as bare numbers) and `joined`
+  (the day the user joined GitHub). `NULL` when the API does not answer a query, as without a
+  token: a part of the contributions would be wrong.
 }
 \description{
 Reads from GitHub's GraphQL API the contributions of `user` on each day since they
-joined GitHub, and their commits per repository and year, one year per query. The API answers
-any token but none without one.
+joined GitHub, their contributions of each type per year, and their commits per repository and
+year, one year per query. The API answers any token but none without one.
 }
 \examples{
 \dontrun{

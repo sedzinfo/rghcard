@@ -9,8 +9,7 @@ merge_history(old, new, name)
 \arguments{
 \item{old, new}{The rows the history has, and the rows of a new collection.}
 
-\item{name}{The name of the table: `"repos"`, `"views"`, `"clones"`, `"releases"`,
-`"actions"`, `"contributions"` or `"commits"`.}
+\item{name}{The name of a table of the history, such as `"repos"` or `"views"`.}
 }
 \value{
 The table, a data frame.

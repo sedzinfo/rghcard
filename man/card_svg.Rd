@@ -7,7 +7,8 @@
 card_svg(kind, stats, theme, days, panels, title, width)
 }
 \arguments{
-\item{kind}{`"stats"` or `"contributions"`.}
+\item{kind}{The card: `"stats"`, `"contributions"`, `"activity"`, `"visitors"`, `"actions"` or
+`"code"`.}
 
 \item{stats}{The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
 the history.}
@@ -17,9 +18,9 @@ the history.}
 \item{days}{Count the traffic and runs of the last `days` days, up to the last full day
 collected: the day before the collection, which GitHub was still counting.}
 
-\item{panels}{One to three charts, from `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
-`"top_cloned"`, `"top_starred"`, `"languages"`, `"contributions"` and `"commit_languages"`.
-By default `c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
+\item{panels}{One to three charts: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
+`"top_cloned"`, `"top_starred"` and `"languages"`, or those of the other cards. By default
+`c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
 "languages")` without.}
 
 \item{title}{The title, by default the user name.}
@@ -32,7 +33,7 @@ The SVG code, a character string.
 }
 \description{
 Draws the card of `kind`: the title and the days its numbers cover, a row of key
-figures, up to three charts, and a note under them.
+figures, up to three charts, and a note under them, as [card_spec()] says.
 }
 \examples{
 svg <- rghcard:::card_svg("contributions", example_stats(), "dark", 30, NULL, NULL, 900)

@@ -15,22 +15,32 @@
 #' with another token; the rghcard action reads them with the token of its workflow, which sees
 #' the profile as others see it.
 #'
-#' The history has seven tables:
+#' The history has these tables:
 #'
-#' * `repos`: stars, forks, open issues, size, main language and last push of each repository,
-#'   one row per repository on each day it is collected.
+#' * `repos`: stars, forks, watchers, open issues, size, main language and last push of each
+#'   repository, one row per repository on each day it is collected.
 #' * `views` and `clones`: page views and clones of each repository per day (UTC days, as
 #'   GitHub counts them), with the unique visitors and cloners of the day.
+#' * `traffic`: the page views and clones of each repository in the 14 days that GitHub keeps,
+#'   with its unique visitors and cloners in them, on each day it is collected.
+#' * `referrers` and `pages`: the ten sites that sent each repository the most visitors, and its
+#'   ten most viewed pages, in those 14 days, on each day it is collected.
 #' * `releases`: downloads of each file of each release, on each day it is collected.
-#' * `actions`: GitHub Actions runs, one row per run.
+#' * `actions`: GitHub Actions runs, one row per run, with when it started and finished.
+#' * `languages`: the bytes of code of each repository in each language, as GitHub counts them.
+#' * `stars`: the time of each star of each repository.
+#' * `profile`: the followers of the user, and the users they follow, on each day it is collected.
 #' * `contributions`: the contributions of each day since the user joined GitHub, as the
 #'   contribution graph of their profile counts them, private ones included as bare numbers
 #'   when the profile shows them.
 #' * `commits`: the commits of the user per repository and year, in repositories of anyone.
+#' * `contribution_types`: the contributions of each year by type: commits, issues, pull
+#'   requests, reviews, repositories created, and private ones as bare numbers.
 #'
-#' Each collection reads the contributions and commits whole and replaces their tables. The
-#' sites that send visitors and the most viewed pages are not collected: the cards do not show
-#' them, and the history is usually public.
+#' Each collection reads the languages, the stars, the contributions, the commits and the
+#' contribution types whole and replaces their tables. The names of those who star, visit or
+#' clone are never collected: GitHub does not give them for the traffic, and the history is
+#' usually public.
 #' @param user GitHub user name. By default the owner of the token or, in a GitHub Actions
 #'   workflow, the owner of the repository it runs in.
 #' @param dir Folder of the history, created if needed. `NULL` keeps nothing on disk.
@@ -50,14 +60,15 @@
 #'   `include_private`, need a token of the user that can read them.
 #' @return The whole history, invisibly: an `rghcard_stats` object, the same as [read_stats()]
 #'   returns.
-#' @seealso [stats_card()] and [contributions_card()] draw the cards, [read_stats()] reads the
-#'   history again.
+#' @seealso [contributions_card()], [stats_card()], [activity_card()], [visitors_card()],
+#'   [actions_card()] and [code_card()] draw the cards, [read_stats()] reads the history again.
 #' @export
 #' @examples
 #' \dontrun{
 #' stats <- collect_stats()
-#' stats_card(stats, "rghcard-stats.png")
-#' contributions_card(stats, "rghcard-contributions.png")
+#' contributions_card(stats, "rghcard-contributions.svg")
+#' stats_card(stats, "rghcard-stats.svg")
+#' visitors_card(stats, "rghcard-visitors.svg")
 #' }
 collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
                           include_private = FALSE, include_forks = FALSE, actions_days = 14,
@@ -97,6 +108,11 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
           " of ", user,
           if (own) "" else " (public statistics: the traffic needs a token of the user)")
   traffic_read <- 0
+  # the languages and the stars are read whole, so a repository that GitHub did not answer for
+  # would be missing from them: then the tables of the collection before are kept
+  languages_read <- TRUE
+  stars_read <- TRUE
+  watchers <- stats::setNames(rep(NA_real_, length(repo_names)), repo_names)
   for (repo in repo_names) {
     if (own) {
       views <- gh_get("/repos/{owner}/{repo}/traffic/views", owner = user, repo = repo, token = token)
@@ -106,6 +122,45 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
                          token = token)
         rows$views[[repo]] <- traffic_days(views$views, repo)
         rows$clones[[repo]] <- traffic_days(clones$clones, repo)
+        # GitHub's own totals of its 14 days: a visitor of several days counts once
+        rows$traffic[[repo]] <- data.frame(fetched = format(today), repo = repo,
+                                           views = or_na(views$count), visitors = or_na(views$uniques),
+                                           clones = or_na(clones$count), cloners = or_na(clones$uniques))
+        referrers <- gh_get("/repos/{owner}/{repo}/traffic/popular/referrers", owner = user,
+                            repo = repo, token = token)
+        if (length(referrers)) {
+          rows$referrers[[repo]] <- data.frame(fetched = format(today), repo = repo,
+                                               referrer = chr(referrers, "referrer"),
+                                               count = num(referrers, "count"),
+                                               uniques = num(referrers, "uniques"))
+        }
+        pages <- gh_get("/repos/{owner}/{repo}/traffic/popular/paths", owner = user, repo = repo,
+                        token = token)
+        if (length(pages)) {
+          rows$pages[[repo]] <- data.frame(fetched = format(today), repo = repo,
+                                           path = chr(pages, "path"), title = chr(pages, "title"),
+                                           count = num(pages, "count"), uniques = num(pages, "uniques"))
+        }
+      }
+    }
+    # the watchers, which the list of repositories gives as the stars
+    watchers[[repo]] <- or_na(gh_get("/repos/{owner}/{repo}", owner = user, repo = repo,
+                                     token = token)$subscribers_count)
+    languages <- gh_get("/repos/{owner}/{repo}/languages", owner = user, repo = repo, token = token)
+    if (is.null(languages)) {
+      languages_read <- FALSE
+    } else if (length(languages)) {
+      rows$languages[[repo]] <- data.frame(repo = repo, language = names(languages),
+                                           bytes = vapply(languages, as.numeric, 0, USE.NAMES = FALSE))
+    }
+    if (isTRUE(repos[[match(repo, repo_names)]]$stargazers_count > 0)) {
+      # the day of each star comes with GitHub's media type for it
+      stars <- gh_all("/repos/{owner}/{repo}/stargazers", owner = user, repo = repo,
+                      .accept = "application/vnd.github.star+json", token = token)
+      if (is.null(stars)) {
+        stars_read <- FALSE
+      } else if (length(stars)) {
+        rows$stars[[repo]] <- data.frame(repo = repo, starred = chr(stars, "starred_at"))
       }
     }
     for (release in gh_all("/repos/{owner}/{repo}/releases", owner = user, repo = repo,
@@ -127,7 +182,11 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
                    workflow = chr(runs$workflow_runs, "name"),
                    event = chr(runs$workflow_runs, "event"),
                    conclusion = chr(runs$workflow_runs, "conclusion"),
-                   created = chr(runs$workflow_runs, "created_at"))
+                   created = chr(runs$workflow_runs, "created_at"),
+                   started = chr(runs$workflow_runs, "run_started_at"),
+                   # a run still going, such as the one of this collection, ends at the next one
+                   finished = ifelse(chr(runs$workflow_runs, "status") == "completed",
+                                     chr(runs$workflow_runs, "updated_at"), NA_character_))
       if (page * 100 >= runs$total_count) break
       page <- page + 1
     }
@@ -141,18 +200,32 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
   if (is.null(contrib)) {
     message("The contributions were not read: GitHub's GraphQL API needs a token.")
   }
+  person <- gh_get("/users/{user}", user = user, token = token)
+  # a table read whole and found empty replaces the one before, which a table not read keeps
+  whole <- function(name, read) {
+    if (!read) return(NULL)
+    if (is.null(bind(rows[[name]]))) empty_table(name) else bind(rows[[name]])
+  }
 
   new <- list(
     repos = data.frame(date = rep(format(today), length(repos)), repo = repo_names,
                        private = lgl(repos, "private"), fork = lgl(repos, "fork"),
                        archived = lgl(repos, "archived"), stars = num(repos, "stargazers_count"),
-                       forks = num(repos, "forks_count"),
+                       forks = num(repos, "forks_count"), watchers = unname(watchers),
                        open_issues = num(repos, "open_issues_count"),
                        size_mb = round(num(repos, "size") / 1024, 1),
                        language = chr(repos, "language"),
                        last_push = substr(chr(repos, "pushed_at"), 1, 10)),
-    views = bind(rows$views), clones = bind(rows$clones), releases = bind(rows$releases),
-    actions = bind(rows$actions), contributions = contrib$contributions, commits = contrib$commits
+    views = bind(rows$views), clones = bind(rows$clones), traffic = bind(rows$traffic),
+    referrers = bind(rows$referrers), pages = bind(rows$pages), releases = bind(rows$releases),
+    actions = bind(rows$actions), languages = whole("languages", languages_read),
+    stars = whole("stars", stars_read),
+    profile = if (!is.null(person)) {
+      data.frame(date = format(today), followers = or_na(person$followers),
+                 following = or_na(person$following))
+    },
+    contributions = contrib$contributions, commits = contrib$commits,
+    contribution_types = contrib$contribution_types
   )
   stats <- list()
   for (name in names(history_tables)) {
@@ -192,16 +265,19 @@ refused_token <- paste(
 ##########################################################################################
 #' @title Collect the contributions of a user
 #' @description Reads from GitHub's GraphQL API the contributions of `user` on each day since they
-#' joined GitHub, and their commits per repository and year, one year per query. The API answers
-#' any token but none without one.
+#' joined GitHub, their contributions of each type per year, and their commits per repository and
+#' year, one year per query. The API answers any token but none without one.
 #' @param user GitHub user name.
 #' @param token GitHub token, or `NULL` for the one that gh finds.
 #' @param include_private,include_forks Keep the commits in private repositories, and in forks?
 #' @param today The day of the collection, the last day kept.
 #' @return A list with `contributions` (a data frame of `date` and `count`, one row per day),
 #'   `commits` (a data frame of `year`, `owner`, `repo`, `private`, `language` and `commits`, one
-#'   row per repository and year) and `joined` (the day the user joined GitHub). `NULL` when the
-#'   API does not answer a query, as without a token: a part of the contributions would be wrong.
+#'   row per repository and year), `contribution_types` (a data frame of `year` and the
+#'   contributions of each type in it: `commits`, `issues`, `pull_requests`, `reviews`,
+#'   `repositories` created and `private` ones, which the token sees as bare numbers) and `joined`
+#'   (the day the user joined GitHub). `NULL` when the API does not answer a query, as without a
+#'   token: a part of the contributions would be wrong.
 #' @keywords internal
 #' @examples
 #' \dontrun{
@@ -218,6 +294,8 @@ collect_contributions <- function(user, token, include_private, include_forks, t
   query <- paste(
     "query($login: String!, $from: DateTime!, $to: DateTime!) { user(login: $login) {",
     "contributionsCollection(from: $from, to: $to) {",
+    "totalCommitContributions totalIssueContributions totalPullRequestContributions",
+    "totalPullRequestReviewContributions totalRepositoryContributions restrictedContributionsCount",
     "contributionCalendar { weeks { contributionDays { date contributionCount } } }",
     "commitContributionsByRepository(maxRepositories: 100) {",
     "repository { name owner { login } isPrivate isFork primaryLanguage { name } }",
@@ -225,6 +303,7 @@ collect_contributions <- function(user, token, include_private, include_forks, t
   now <- format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
   days <- list()
   commits <- list()
+  types <- list()
   for (year in unlist(info$contributionsCollection$contributionYears)) {
     to <- min(sprintf("%d-12-31T23:59:59Z", year), now)   # GitHub refuses a time to come
     answer <- tryCatch(gh_api("POST /graphql", token = token, query = query,
@@ -237,6 +316,13 @@ collect_contributions <- function(user, token, include_private, include_forks, t
                        recursive = FALSE)
     days[[as.character(year)]] <- data.frame(date = chr(calendar, "date"),
                                              count = num(calendar, "contributionCount"))
+    types[[as.character(year)]] <- data.frame(
+      year = as.character(year), commits = or_na(found$totalCommitContributions),
+      issues = or_na(found$totalIssueContributions),
+      pull_requests = or_na(found$totalPullRequestContributions),
+      reviews = or_na(found$totalPullRequestReviewContributions),
+      repositories = or_na(found$totalRepositoryContributions),
+      private = or_na(found$restrictedContributionsCount))
     by_repo <- found$commitContributionsByRepository
     repo <- lapply(by_repo, `[[`, "repository")
     keep <- (include_private | !lgl(repo, "isPrivate")) & (include_forks | !lgl(repo, "isFork"))
@@ -257,6 +343,7 @@ collect_contributions <- function(user, token, include_private, include_forks, t
   }
   list(contributions = if (is.null(days)) empty_table("contributions") else days,
        commits = if (is.null(bind(commits))) empty_table("commits") else bind(commits),
+       contribution_types = if (is.null(bind(types))) empty_table("contribution_types") else bind(types),
        joined = joined)
 }
 ##########################################################################################
@@ -265,10 +352,9 @@ collect_contributions <- function(user, token, include_private, include_forks, t
 #' @title Read the collected statistics
 #' @description Reads the history that [collect_stats()] keeps in a folder.
 #' @param dir Folder of the history.
-#' @return An `rghcard_stats` object: a list of seven data frames (`repos`, `views`, `clones`,
-#'   `releases`, `actions`, `contributions`, `commits`; [collect_stats()] describes them), with
-#'   the user, the day of the last collection and the day the user joined GitHub as the
-#'   attributes `user`, `updated` and `joined`.
+#' @return An `rghcard_stats` object: a list of the data frames of the history, which
+#'   [collect_stats()] describes, with the user, the day of the last collection and the day the
+#'   user joined GitHub as the attributes `user`, `updated` and `joined`.
 #' @export
 #' @examples
 #' stats <- read_stats(system.file("extdata", "example", package = "rghcard"))
@@ -307,7 +393,8 @@ read_meta <- function(dir) {
 ##########################################################################################
 #' @title Example statistics
 #' @description Statistics of a made-up user, `example-user`, with 30 days of traffic and contributions since
-#' March 2019: to try [stats_card()] and [contributions_card()] without a token.
+#' March 2019: to try the cards without a token, from [contributions_card()] and [stats_card()] to
+#' [activity_card()], [visitors_card()], [actions_card()] and [code_card()].
 #' @return An `rghcard_stats` object, like [read_stats()] returns.
 #' @export
 #' @examples
@@ -349,17 +436,15 @@ print.rghcard_stats <- function(x, ...) {
 #' @title Make an rghcard_stats object
 #' @description Gives the tables of the history the class `rghcard_stats` and the attributes that
 #' the cards read.
-#' @param stats A list of the seven tables of the history.
+#' @param stats A list of the tables of the history.
 #' @param user The GitHub user name.
 #' @param updated The day of the last collection.
 #' @param joined The day the user joined GitHub, `NA` when unknown.
 #' @return An `rghcard_stats` object.
 #' @keywords internal
 #' @examples
-#' tables <- lapply(c("repos", "views", "clones", "releases", "actions", "contributions",
-#'                    "commits"), rghcard:::empty_table)
-#' names(tables) <- c("repos", "views", "clones", "releases", "actions", "contributions",
-#'                    "commits")
+#' names <- c("repos", "views", "clones", "releases", "actions", "contributions", "commits")
+#' tables <- stats::setNames(lapply(names, rghcard:::empty_table), names)
 #' rghcard:::new_stats(tables, "example-user", as.Date("2026-12-03"))
 new_stats <- function(stats, user, updated, joined = as.Date(NA)) {
   structure(stats, class = c("rghcard_stats", "list"), user = user, updated = updated,

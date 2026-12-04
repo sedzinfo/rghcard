@@ -7,7 +7,8 @@
 draw_card(kind, stats, file, theme, days, panels, title, width)
 }
 \arguments{
-\item{kind}{`"stats"` or `"contributions"`.}
+\item{kind}{The card: `"stats"`, `"contributions"`, `"activity"`, `"visitors"`, `"actions"` or
+`"code"`.}
 
 \item{stats}{The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
 the history.}
@@ -19,9 +20,9 @@ the history.}
 \item{days}{Count the traffic and runs of the last `days` days, up to the last full day
 collected: the day before the collection, which GitHub was still counting.}
 
-\item{panels}{One to three charts, from `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
-`"top_cloned"`, `"top_starred"`, `"languages"`, `"contributions"` and `"commit_languages"`.
-By default `c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
+\item{panels}{One to three charts: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
+`"top_cloned"`, `"top_starred"` and `"languages"`, or those of the other cards. By default
+`c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
 "languages")` without.}
 
 \item{title}{The title, by default the user name.}
@@ -33,9 +34,9 @@ high-resolution screens.}
 The file, invisibly, or the SVG code when `file` is `NULL`.
 }
 \description{
-The work of [stats_card()] and [contributions_card()]: checks their arguments, draws
-the card with [card_svg()] and writes it to `file`, as a PNG through rsvg or as the SVG code
-itself.
+The work of each card function, such as [stats_card()]: checks its arguments,
+draws the card with [card_svg()] and writes it to `file`, as a PNG through rsvg or as the SVG
+code itself.
 }
 \examples{
 rghcard:::draw_card("stats", example_stats(), tempfile(fileext = ".svg"), "dark", 30, NULL,

@@ -25,9 +25,9 @@ the history.}
 \item{days}{Count the traffic and runs of the last `days` days, up to the last full day
 collected: the day before the collection, which GitHub was still counting.}
 
-\item{panels}{One to three charts, from `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
-`"top_cloned"`, `"top_starred"`, `"languages"`, `"contributions"` and `"commit_languages"`.
-By default `c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
+\item{panels}{One to three charts: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
+`"top_cloned"`, `"top_starred"` and `"languages"`, or those of the other cards. By default
+`c("views", "clones", "top_viewed")` with traffic, `c("actions", "top_starred",
 "languages")` without.}
 
 \item{title}{The title, by default the user name.}
@@ -54,7 +54,9 @@ GitHub Actions runs of the last `days` days. Each chart is one of:
 * `"languages"`: the number of repositories per main language, as a ring with a legend: five
   languages at most, and the rest together as "Other", each in the colour that GitHub gives
   the language.
-* `"contributions"`, `"commit_languages"`: the charts of [contributions_card()].
+
+Each card also takes the charts of the others: [contributions_card()], [activity_card()],
+[visitors_card()], [actions_card()] and [code_card()] list theirs.
 
 Clones include automated ones (GitHub Actions runs, package builders, app deployments), and
 a card with traffic says so under the charts. Repositories that were not in the last
@@ -66,6 +68,7 @@ stats_card(example_stats(), tempfile(fileext = ".svg"), theme = "light",
            panels = c("views", "top_starred", "languages"))
 }
 \seealso{
-[contributions_card()] draws the contributions, and [use_rghcard_action()] refreshes
-  both cards on your profile every week.
+[contributions_card()], [activity_card()], [visitors_card()], [actions_card()] and
+  [code_card()] draw the other cards, and [use_rghcard_action()] refreshes them on your
+  profile.
 }

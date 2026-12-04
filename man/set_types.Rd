@@ -9,8 +9,7 @@ set_types(df, name)
 \arguments{
 \item{df}{A data frame.}
 
-\item{name}{The name of the table: `"repos"`, `"views"`, `"clones"`, `"releases"`,
-`"actions"`, `"contributions"` or `"commits"`.}
+\item{name}{The name of a table of the history, such as `"repos"` or `"views"`.}
 }
 \value{
 The data frame, with the columns of the table and without row names.

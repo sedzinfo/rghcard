@@ -18,21 +18,46 @@ fake_github <- function(own = TRUE) {
            "/repos/{owner}/{repo}/traffic/clones" =
              list(count = 2, uniques = 1,
                   clones = list(list(timestamp = "2026-12-02T00:00:00Z", count = 2, uniques = 1))),
+           "/repos/{owner}/{repo}/traffic/popular/referrers" =
+             list(list(referrer = "google.com", count = 5, uniques = 2),
+                  list(referrer = "github.com", count = 2, uniques = 1)),
+           "/repos/{owner}/{repo}/traffic/popular/paths" =
+             list(list(path = "/ann/pkg", title = "ann/pkg: a package", count = 6, uniques = 3)),
+           "/repos/{owner}/{repo}" = list(name = list(...)$repo, subscribers_count = 2),
+           "/repos/{owner}/{repo}/languages" = list(R = 3000, C = 500),
+           # the day of each star, with the media type for it, and who gave it, which is not kept
+           "/repos/{owner}/{repo}/stargazers" =
+             if (identical(list(...)$.accept, "application/vnd.github.star+json")) {
+               list(list(starred_at = "2025-03-01T10:00:00Z", user = list(login = "bob")),
+                    list(starred_at = "2026-11-20T08:30:00Z", user = list(login = "cy")))
+             } else {
+               list(list(login = "bob"), list(login = "cy"))
+             },
+           "/users/{user}" = list(login = "ann", followers = 12, following = 4),
            "/repos/{owner}/{repo}/releases" =
              list(list(tag_name = "v1", assets = list(list(name = "pkg_1.0.tar.gz",
                                                           download_count = 9)))),
            "/repos/{owner}/{repo}/actions/runs" =
-             list(total_count = 1,
+             list(total_count = 2,
                   workflow_runs = list(list(id = 123456789012, name = "R-CMD-check",
-                                            event = "push", conclusion = "success",
-                                            created_at = "2026-12-02T08:00:00Z"))),
+                                            event = "push", status = "completed",
+                                            conclusion = "success",
+                                            created_at = "2026-12-02T08:00:00Z",
+                                            run_started_at = "2026-12-02T08:00:05Z",
+                                            updated_at = "2026-12-02T08:06:35Z"),
+                                       list(id = 123456789013, name = "pkgdown",
+                                            event = "push", status = "in_progress",
+                                            conclusion = NULL,
+                                            created_at = "2026-12-02T09:00:00Z",
+                                            run_started_at = "2026-12-02T09:00:02Z",
+                                            updated_at = "2026-12-02T09:01:00Z"))),
            "POST /graphql" = fake_graphql(list(...)),
            stop("unexpected endpoint ", endpoint))
   }
 }
 
 # the GraphQL answers: ann joined on 2 June 2024, and committed to a public repository and a
-# private one in 2024 and 2025
+# private one in 2024 and 2025, and opened issues and pull requests
 fake_graphql <- function(args) {
   if (grepl("contributionYears", args$query)) {
     return(list(data = list(user = list(createdAt = "2024-06-02T10:00:00Z",
@@ -49,10 +74,15 @@ fake_graphql <- function(args) {
                            isFork = FALSE, primaryLanguage = list(name = language)),
          contributions = list(totalCount = commits))
   }
-  list(data = list(user = list(contributionsCollection = list(
+  # the contributions of each type in the year
+  totals <- if (startsWith(args$variables$from, "2025")) c(3, 1, 2, 0, 1, 4) else c(14, 0, 1, 2, 3, 0)
+  names(totals) <- c("totalCommitContributions", "totalIssueContributions",
+                     "totalPullRequestContributions", "totalPullRequestReviewContributions",
+                     "totalRepositoryContributions", "restrictedContributionsCount")
+  list(data = list(user = list(contributionsCollection = c(as.list(totals), list(
     contributionCalendar = list(weeks = list(list(contributionDays = days))),
     commitContributionsByRepository = list(by_repo("pkg", FALSE, "R", 5),
-                                           by_repo("secret", TRUE, "Go", 9))))))
+                                           by_repo("secret", TRUE, "Go", 9)))))))
 }
 
 test_that("collect_stats() keeps public repositories only, and a second run adds no rows", {
@@ -63,7 +93,7 @@ test_that("collect_stats() keeps public repositories only, and a second run adds
   expect_equal(stats$views$count, c(4, 3))
   expect_equal(stats$clones$count, 2)
   expect_equal(stats$releases$downloads, 9)
-  expect_equal(stats$actions$id, "123456789012")
+  expect_equal(stats$actions$id, c("123456789012", "123456789013"))
   expect_equal(stats$contributions$date, c("2024-06-02", "2025-12-01", "2025-12-02"))
   expect_equal(stats$contributions$count, c(2, 3, 0))
   expect_equal(stats$commits$repo, c("pkg", "pkg"))
@@ -96,6 +126,84 @@ test_that("without GraphQL, collect_stats() keeps the contributions of the run b
   unlink(dir, recursive = TRUE)
 })
 
+test_that("collect_stats() collects the traffic totals, the referring sites and the pages", {
+  local_mocked_bindings(gh_api = fake_github())
+  stats <- suppressMessages(collect_stats(dir = NULL))
+  today <- format(as.Date(Sys.time(), tz = "UTC"))
+  expect_equal(stats$traffic, data.frame(fetched = today, repo = "pkg", views = 7, visitors = 3,
+                                         clones = 2, cloners = 1))
+  expect_equal(stats$referrers$referrer, c("github.com", "google.com"))
+  expect_equal(stats$referrers$count[stats$referrers$referrer == "google.com"], 5)
+  expect_equal(stats$referrers$fetched, rep(today, 2))
+  expect_equal(stats$pages$path, "/ann/pkg")
+  expect_equal(stats$pages$title, "ann/pkg: a package")
+  expect_equal(stats$pages$uniques, 3)
+})
+
+test_that("collect_stats() collects the watchers, the code, the stars and the followers", {
+  local_mocked_bindings(gh_api = fake_github())
+  stats <- suppressMessages(collect_stats(dir = NULL))
+  expect_equal(stats$repos$watchers, 2)
+  expect_equal(stats$languages, data.frame(repo = c("pkg", "pkg"), language = c("C", "R"),
+                                           bytes = c(500, 3000)))
+  # the time of each star, without who gave it
+  expect_equal(stats$stars, data.frame(repo = c("pkg", "pkg"),
+                                       starred = c("2025-03-01T10:00:00Z", "2026-11-20T08:30:00Z")))
+  expect_equal(stats$profile$followers, 12)
+  expect_equal(stats$profile$following, 4)
+})
+
+test_that("collect_stats() collects the contributions of each type, per year", {
+  local_mocked_bindings(gh_api = fake_github())
+  types <- suppressMessages(collect_stats(dir = NULL))$contribution_types
+  expect_equal(types$year, c("2024", "2025"))
+  expect_equal(types$commits, c(14, 3))
+  expect_equal(types$issues, c(0, 1))
+  expect_equal(types$pull_requests, c(1, 2))
+  expect_equal(types$reviews, c(2, 0))
+  expect_equal(types$repositories, c(3, 1))
+  expect_equal(types$private, c(0, 4))
+})
+
+test_that("the GitHub Actions runs have their start, and their end once they are finished", {
+  local_mocked_bindings(gh_api = fake_github())
+  actions <- suppressMessages(collect_stats(dir = NULL))$actions
+  expect_equal(actions$id, c("123456789012", "123456789013"))
+  expect_equal(actions$started, c("2026-12-02T08:00:05Z", "2026-12-02T09:00:02Z"))
+  # the run still going, as the one of a collection, has no end yet
+  expect_equal(actions$finished, c("2026-12-02T08:06:35Z", NA))
+  expect_equal(actions$conclusion, c("success", NA))
+})
+
+test_that("a table read whole is kept when GitHub does not answer for it", {
+  local_mocked_bindings(gh_api = fake_github())
+  dir <- tempfile()
+  first <- suppressMessages(collect_stats(dir = dir))
+  fake <- fake_github()
+  local_mocked_bindings(gh_api = function(endpoint, ...) {
+    if (endpoint %in% c("/repos/{owner}/{repo}/languages", "/repos/{owner}/{repo}/stargazers")) {
+      stop("502 Bad Gateway")
+    }
+    fake(endpoint, ...)
+  })
+  again <- suppressMessages(collect_stats(dir = dir))
+  expect_equal(again$languages, first$languages)
+  expect_equal(again$stars, first$stars)
+  # a table read whole and found empty replaces the one before: no star left
+  local_mocked_bindings(gh_api = function(endpoint, ...) {
+    answer <- fake(endpoint, ...)
+    if (endpoint %in% c("/user/repos", "/users/{user}/repos")) {
+      answer <- lapply(answer, function(r) modifyList(r, list(stargazers_count = 0)))
+    }
+    answer
+  })
+  none <- suppressMessages(collect_stats(dir = dir))
+  expect_equal(nrow(none$stars), 0)
+  expect_equal(nrow(read_stats(dir)$stars), 0)
+  expect_equal(none$languages, first$languages)
+  unlink(dir, recursive = TRUE)
+})
+
 test_that("collect_stats() can include private repositories and forks", {
   local_mocked_bindings(gh_api = fake_github())
   stats <- suppressMessages(collect_stats(dir = NULL, include_private = TRUE, include_forks = TRUE))
@@ -113,8 +221,16 @@ test_that("for another user, collect_stats() reads the public statistics only", 
   stats <- suppressMessages(collect_stats(user = "ann", dir = NULL))
   expect_false(any(grepl("traffic", calls)))
   expect_equal(nrow(stats$views), 0)
+  expect_equal(nrow(stats$traffic), 0)
+  expect_equal(nrow(stats$referrers), 0)
+  expect_equal(nrow(stats$pages), 0)
   expect_equal(stats$repos$repo, "pkg")
   expect_equal(stats$releases$downloads, 9)
+  # the public ones of the new tables
+  expect_equal(stats$repos$watchers, 2)
+  expect_equal(nrow(stats$languages), 2)
+  expect_equal(nrow(stats$stars), 2)
+  expect_equal(stats$profile$followers, 12)
 })
 
 test_that("collect_stats() needs a user or a token", {

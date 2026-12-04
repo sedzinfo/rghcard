@@ -7,7 +7,7 @@
 new_stats(stats, user, updated, joined = as.Date(NA))
 }
 \arguments{
-\item{stats}{A list of the seven tables of the history.}
+\item{stats}{A list of the tables of the history.}
 
 \item{user}{The GitHub user name.}
 
@@ -23,10 +23,8 @@ Gives the tables of the history the class `rghcard_stats` and the attributes tha
 the cards read.
 }
 \examples{
-tables <- lapply(c("repos", "views", "clones", "releases", "actions", "contributions",
-                   "commits"), rghcard:::empty_table)
-names(tables) <- c("repos", "views", "clones", "releases", "actions", "contributions",
-                   "commits")
+names <- c("repos", "views", "clones", "releases", "actions", "contributions", "commits")
+tables <- stats::setNames(lapply(names, rghcard:::empty_table), names)
 rghcard:::new_stats(tables, "example-user", as.Date("2026-12-03"))
 }
 \keyword{internal}

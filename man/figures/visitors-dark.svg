@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490" role="img" aria-label="GitHub visitors of example-user" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>GitHub visitors of example-user</title>
+<desc>Visitors: 176 (unique, last 14 days), Page views: 554 (last 14 days), Cloners: 190 (unique, last 14 days), Referring sites: 6 (last 14 days), Visited: 8 of 8 (repositories), 19 Nov – 2 Dec 2026.</desc>
+<rect x="0.5" y="0.5" width="899" height="489" rx="6" fill="#0d1117" stroke="#3d444d"/>
+<text x="24" y="46" font-size="20" fill="#e6edf3"><tspan font-weight="600">example-user</tspan><tspan dx="7" fill="#9198a1">· GitHub visitors</tspan></text>
+<text x="876.0" y="46.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="end">19 Nov – 2 Dec 2026</text>
+<text x="24.0" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Visitors</text>
+<text x="24.0" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">176</text>
+<text x="24.0" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">unique, last 14 days</text>
+<line x1="194.4" y1="76" x2="194.4" y2="146" stroke="#3d444d" stroke-width="1"/>
+<text x="210.4" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Page views</text>
+<text x="210.4" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">554</text>
+<text x="210.4" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">last 14 days</text>
+<line x1="364.8" y1="76" x2="364.8" y2="146" stroke="#3d444d" stroke-width="1"/>
+<text x="380.8" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Cloners</text>
+<text x="380.8" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">190</text>
+<text x="380.8" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">unique, last 14 days</text>
+<line x1="535.2" y1="76" x2="535.2" y2="146" stroke="#3d444d" stroke-width="1"/>
+<text x="551.2" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Referring sites</text>
+<text x="551.2" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">6</text>
+<text x="551.2" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">last 14 days</text>
+<line x1="705.6" y1="76" x2="705.6" y2="146" stroke="#3d444d" stroke-width="1"/>
+<text x="721.6" y="92.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Visited</text>
+<text x="721.6" y="124.0" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">8 of 8</text>
+<text x="721.6" y="143.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">repositories</text>
+<text x="24.0" y="190.0" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="start">Visitors</text>
+<text x="24.0" y="207.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">unique per day, last 14 days</text>
+<line x1="42.0" y1="420.0" x2="286.7" y2="420.0" stroke="#3d444d" stroke-width="1"/>
+<text x="36.0" y="423.5" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">0</text>
+<line x1="42.0" y1="357.3" x2="286.7" y2="357.3" stroke="#21262d" stroke-width="1"/>
+<text x="36.0" y="360.8" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">20</text>
+<line x1="42.0" y1="294.7" x2="286.7" y2="294.7" stroke="#21262d" stroke-width="1"/>
+<text x="36.0" y="298.2" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">40</text>
+<line x1="42.0" y1="232.0" x2="286.7" y2="232.0" stroke="#21262d" stroke-width="1"/>
+<text x="36.0" y="235.5" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">60</text>
+<path d="M43.00,420.00 V367.60 A4.00,4.00 0 0 1 47.00,363.60 H54.48 A4.00,4.00 0 0 1 58.48,367.60 V420.00 Z" fill="#338ced"><title>19 Nov 2026: 18 visitors</title></path>
+<path d="M60.48,420.00 V261.07 A4.00,4.00 0 0 1 64.48,257.07 H71.95 A4.00,4.00 0 0 1 75.95,261.07 V420.00 Z" fill="#338ced"><title>20 Nov 2026: 52 visitors</title></path>
+<path d="M77.95,420.00 V389.53 A4.00,4.00 0 0 1 81.95,385.53 H89.43 A4.00,4.00 0 0 1 93.43,389.53 V420.00 Z" fill="#338ced"><title>21 Nov 2026: 11 visitors</title></path>
+<path d="M95.43,420.00 V392.67 A4.00,4.00 0 0 1 99.43,388.67 H106.90 A4.00,4.00 0 0 1 110.90,392.67 V420.00 Z" fill="#338ced"><title>22 Nov 2026: 10 visitors</title></path>
+<path d="M112.90,420.00 V351.93 A4.00,4.00 0 0 1 116.90,347.93 H124.38 A4.00,4.00 0 0 1 128.38,351.93 V420.00 Z" fill="#338ced"><title>23 Nov 2026: 23 visitors</title></path>
+<path d="M130.38,420.00 V345.67 A4.00,4.00 0 0 1 134.38,341.67 H141.86 A4.00,4.00 0 0 1 145.86,345.67 V420.00 Z" fill="#338ced"><title>24 Nov 2026: 25 visitors</title></path>
+<path d="M147.86,420.00 V358.20 A4.00,4.00 0 0 1 151.86,354.20 H159.33 A4.00,4.00 0 0 1 163.33,358.20 V420.00 Z" fill="#338ced"><title>25 Nov 2026: 21 visitors</title></path>
+<path d="M165.33,420.00 V361.33 A4.00,4.00 0 0 1 169.33,357.33 H176.81 A4.00,4.00 0 0 1 180.81,361.33 V420.00 Z" fill="#338ced"><title>26 Nov 2026: 20 visitors</title></path>
+<path d="M182.81,420.00 V323.73 A4.00,4.00 0 0 1 186.81,319.73 H194.29 A4.00,4.00 0 0 1 198.29,323.73 V420.00 Z" fill="#338ced"><title>27 Nov 2026: 32 visitors</title></path>
+<path d="M200.29,420.00 V395.80 A4.00,4.00 0 0 1 204.29,391.80 H211.76 A4.00,4.00 0 0 1 215.76,395.80 V420.00 Z" fill="#338ced"><title>28 Nov 2026: 9 visitors</title></path>
+<path d="M217.76,420.00 V392.67 A4.00,4.00 0 0 1 221.76,388.67 H229.24 A4.00,4.00 0 0 1 233.24,392.67 V420.00 Z" fill="#338ced"><title>29 Nov 2026: 10 visitors</title></path>
+<path d="M235.24,420.00 V370.73 A4.00,4.00 0 0 1 239.24,366.73 H246.71 A4.00,4.00 0 0 1 250.71,370.73 V420.00 Z" fill="#338ced"><title>30 Nov 2026: 17 visitors</title></path>
+<path d="M252.71,420.00 V351.93 A4.00,4.00 0 0 1 256.71,347.93 H264.19 A4.00,4.00 0 0 1 268.19,351.93 V420.00 Z" fill="#338ced"><title>1 Dec 2026: 23 visitors</title></path>
+<path d="M270.19,420.00 V355.07 A4.00,4.00 0 0 1 274.19,351.07 H281.67 A4.00,4.00 0 0 1 285.67,355.07 V420.00 Z" fill="#338ced"><title>2 Dec 2026: 22 visitors</title></path>
+<text x="68.2" y="251.1" font-size="11" font-weight="400" fill="#e6edf3" text-anchor="middle">52</text>
+<text x="42.0" y="436.0" font-size="10" font-weight="400" fill="#9198a1" text-anchor="start">19 Nov</text>
+<text x="286.7" y="436.0" font-size="10" font-weight="400" fill="#9198a1" text-anchor="end">2 Dec</text>
+<text x="318.7" y="190.0" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="start">Referring sites</text>
+<text x="318.7" y="207.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">page views, last 14 days</text>
+<text x="318.7" y="238.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">google.com</text>
+<path d="M318.67,245.00 H549.53 A4.00,4.00 0 0 1 553.53,249.00 V251.00 A4.00,4.00 0 0 1 549.53,255.00 H318.67 Z" fill="#338ced"><title>google.com: 103 page views</title></path>
+<text x="559.5" y="254.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">103</text>
+<text x="318.7" y="278.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">github.com</text>
+<path d="M318.67,285.00 H467.44 A4.00,4.00 0 0 1 471.44,289.00 V291.00 A4.00,4.00 0 0 1 467.44,295.00 H318.67 Z" fill="#338ced"><title>github.com: 67 page views</title></path>
+<text x="477.4" y="294.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">67</text>
+<text x="318.7" y="318.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">example-user.r-universe.dev</text>
+<path d="M318.67,325.00 H364.83 A4.00,4.00 0 0 1 368.83,329.00 V331.00 A4.00,4.00 0 0 1 364.83,335.00 H318.67 Z" fill="#338ced"><title>example-user.r-universe.dev: 22 page views</title></path>
+<text x="374.8" y="334.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">22</text>
+<text x="318.7" y="358.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">stackoverflow.com</text>
+<path d="M318.67,365.00 H335.19 A4.00,4.00 0 0 1 339.19,369.00 V371.00 A4.00,4.00 0 0 1 335.19,375.00 H318.67 Z" fill="#338ced"><title>stackoverflow.com: 9 page views</title></path>
+<text x="345.2" y="374.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">9</text>
+<text x="318.7" y="398.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">fosstodon.org</text>
+<path d="M318.67,405.00 H328.35 A4.00,4.00 0 0 1 332.35,409.00 V411.00 A4.00,4.00 0 0 1 328.35,415.00 H318.67 Z" fill="#338ced"><title>fosstodon.org: 6 page views</title></path>
+<text x="338.3" y="414.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">6</text>
+<text x="613.3" y="190.0" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="start">Most viewed pages</text>
+<text x="613.3" y="207.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">page views, last 14 days</text>
+<text x="613.3" y="238.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">tidysurvey</text>
+<path d="M613.33,245.00 H850.80 A4.00,4.00 0 0 1 854.80,249.00 V251.00 A4.00,4.00 0 0 1 850.80,255.00 H613.33 Z" fill="#338ced"><title>tidysurvey: 98 page views</title></path>
+<text x="860.8" y="254.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">98</text>
+<text x="613.3" y="278.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">plotkit</text>
+<path d="M613.33,285.00 H737.46 A4.00,4.00 0 0 1 741.46,289.00 V291.00 A4.00,4.00 0 0 1 737.46,295.00 H613.33 Z" fill="#338ced"><title>plotkit: 52 page views</title></path>
+<text x="747.5" y="294.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">52</text>
+<text x="613.3" y="318.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">shiny-weather</text>
+<path d="M613.33,325.00 H690.64 A4.00,4.00 0 0 1 694.64,329.00 V331.00 A4.00,4.00 0 0 1 690.64,335.00 H613.33 Z" fill="#338ced"><title>shiny-weather: 33 page views</title></path>
+<text x="700.6" y="334.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">33</text>
+<text x="613.3" y="358.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">tidysurvey/issues</text>
+<path d="M613.33,365.00 H668.47 A4.00,4.00 0 0 1 672.47,369.00 V371.00 A4.00,4.00 0 0 1 668.47,375.00 H613.33 Z" fill="#338ced"><title>tidysurvey/issues: 24 page views</title></path>
+<text x="678.5" y="374.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">24</text>
+<text x="613.3" y="398.0" font-size="12" font-weight="400" fill="#e6edf3" text-anchor="start">website</text>
+<path d="M613.33,405.00 H653.68 A4.00,4.00 0 0 1 657.68,409.00 V411.00 A4.00,4.00 0 0 1 653.68,415.00 H613.33 Z" fill="#338ced"><title>website: 18 page views</title></path>
+<text x="663.7" y="414.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">18</text>
+<text x="24.0" y="472.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">GitHub counts visitors per repository: a visitor of two counts twice.</text>
+<text x="876.0" y="472.0" font-size="11" font-weight="400" fill="#9198a1" text-anchor="end">rghcard · updated 3 Dec 2026</text>
+</svg>

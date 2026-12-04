@@ -7,20 +7,24 @@
 panel_data(kind, d)
 }
 \arguments{
-\item{kind}{The chart: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`, `"top_cloned"`,
-`"top_starred"`, `"languages"`, `"contributions"` or `"commit_languages"`.}
+\item{kind}{The chart, one of the `panels` of the card functions, such as `"views"` or
+`"contribution_types"`.}
 
 \item{d}{The numbers of the card, from [card_data()].}
 }
 \value{
 A list: `type` (`"columns"`, `"bars"` or `"ring"`), `title`, `subtitle`, `data` (a data
-  frame) and `unit`, and `by = "month"` for the contributions per month.
+  frame) and `unit`; `by`, what each column is, for columns not per day (`"month"`, or
+  `"label"` for named ones); `fmt`, a function that writes the values, for those not counted,
+  such as bytes; and `colors = "types"` for the ring of the types of contributions.
 }
 \description{
 Each chart of the cards: its form, columns, bars or a ring, its title and subtitle,
-its data, and the unit of its values, for one and for several, for the tooltips.
+its data, the unit of its values, for one and for several, for the tooltips, and how its values
+read, when they are no plain counts.
 }
 \examples{
 str(rghcard:::panel_data("top_starred", rghcard:::card_data(example_stats(), 30)))
+str(rghcard:::panel_data("weekdays", rghcard:::card_data(example_stats(), 30)))
 }
 \keyword{internal}

@@ -10,10 +10,9 @@ read_stats(dir = "rghcard-data")
 \item{dir}{Folder of the history.}
 }
 \value{
-An `rghcard_stats` object: a list of seven data frames (`repos`, `views`, `clones`,
-  `releases`, `actions`, `contributions`, `commits`; [collect_stats()] describes them), with
-  the user, the day of the last collection and the day the user joined GitHub as the
-  attributes `user`, `updated` and `joined`.
+An `rghcard_stats` object: a list of the data frames of the history, which
+  [collect_stats()] describes, with the user, the day of the last collection and the day the
+  user joined GitHub as the attributes `user`, `updated` and `joined`.
 }
 \description{
 Reads the history that [collect_stats()] keeps in a folder.

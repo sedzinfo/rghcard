@@ -1,7 +1,7 @@
 # Runs the GitHub Action of this repository, action.yml, as a profile repository would, but
 # without committing: it draws the cards of the public statistics of the repository owner, with
-# the GITHUB_TOKEN of the run, which cannot read the traffic. The cards are kept with the run, as
-# the artifact "cards".
+# the GITHUB_TOKEN of the run, which cannot read the traffic, as SVG and as PNG. The cards are
+# kept with the run, as the artifact "cards".
 name: Test the action
 
 on:
@@ -38,13 +38,16 @@ jobs:
         with:
           cards-dir: cards
           data-dir: cards/rghcard-data
+          format: svg png                         # both, for the font and rsvg of the PNG cards
           commit: false
 
       - name: Check the cards
         run: |
-          for card in stats contributions; do
+          for card in contributions stats activity visitors actions code; do
             for theme in dark light; do
-              test -s "cards/rghcard-$card-$theme.png" || { echo "::error::No $card card in the $theme theme"; exit 1; }
+              for format in svg png; do
+                test -s "cards/rghcard-$card-$theme.$format" || { echo "::error::No $card card in the $theme theme as $format"; exit 1; }
+              done
             done
           done
           ls -l cards cards/rghcard-data
