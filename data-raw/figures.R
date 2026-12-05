@@ -10,7 +10,7 @@ for (card in names(draw)) for (theme in c("dark", "light")) {
   draw[[card]](stats, file.path("man", "figures", paste0(card, "-", theme, ".svg")), theme = theme)
 }
 
-# the dark card, centred on GitHub's darkest background, in the 1200x630 of a preview card: a PNG,
+# the dark card, centered on GitHub's darkest background, in the 1200x630 of a preview card: a PNG,
 # which the sites that show previews read
 card <- plot_stats_card(stats, file = NULL, theme = "dark")
 scale <- min((1200 - 48) / 900, (630 - 48) / 490)

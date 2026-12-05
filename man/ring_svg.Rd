@@ -12,11 +12,11 @@ last.}
 
 \item{x, w}{Where the chart starts, and its width, in pixels.}
 
-\item{col}{The colours of the card, from \code{\link[=card_colors]{card_colors()}}.}
+\item{col}{The colors of the card, from \code{\link[=card_colors]{card_colors()}}.}
 
 \item{unit}{The unit of the values, for one and for several, for the tooltips.}
 
-\item{fill}{The colour of each part, or \code{NULL} for the colours of the languages.}
+\item{fill}{The color of each part, or \code{NULL} for the colors of the languages.}
 
 \item{fmt}{A function that writes the values, such as \code{\link[=fmt_bytes]{fmt_bytes()}}, or \code{NULL} for counts.}
 }
@@ -25,8 +25,8 @@ SVG code, a character string.
 }
 \description{
 Draws a ring split into the share of each part, in the order of \code{data}, clockwise
-from the top and 2 pixels apart, each in the colour of its language, from \code{\link[=language_colors]{language_colors()}},
-or in the colours given, with the total in the middle; and beside it a legend of the colour,
+from the top and 2 pixels apart, each in the color of its language, from \code{\link[=language_colors]{language_colors()}},
+or in the colors given, with the total in the middle; and beside it a legend of the color,
 the name and the share of each part, in the same order. The ring is 54 pixels in radius, or a
 little smaller and thinner when the names of the legend need the room. Each part has its name,
 value and share as a tooltip, where the SVG itself is shown, not a PNG of it.

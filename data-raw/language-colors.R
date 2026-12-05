@@ -1,9 +1,9 @@
-# GitHub's colour of each language, which the language rings of the cards take: the colours of
+# GitHub's color of each language, which the language rings of the cards take: the colors of
 # GitHub Linguist (https://github.com/github-linguist/linguist), the library with which GitHub
-# detects the languages of a repository, under the MIT licence (inst/COPYRIGHTS). Run from the
+# detects the languages of a repository, under the MIT license (inst/COPYRIGHTS). Run from the
 # root of the package; it writes inst/extdata/language-colors.csv. For a newer release of
 # Linguist, change `release` and run it again: a language that the file does not have is drawn
-# in grey.
+# in gray.
 release <- "v9.8.1"
 yml <- tempfile(fileext = ".yml")
 utils::download.file(paste0("https://raw.githubusercontent.com/github-linguist/linguist/", release,

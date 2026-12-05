@@ -11,7 +11,7 @@ columns_svg(data, x, w, col, unit, by = "day")
 
 \item{x, w}{Where the chart starts, and its width, in pixels.}
 
-\item{col}{The colours of the card, from \code{\link[=card_colors]{card_colors()}}.}
+\item{col}{The colors of the card, from \code{\link[=card_colors]{card_colors()}}.}
 
 \item{unit}{The unit of the values, for one and for several, for the tooltips.}
 
@@ -22,7 +22,7 @@ SVG code, a character string.
 }
 \description{
 Draws a column chart: a hairline grid at whole numbers, columns with rounded tops
-and square feet, 2 pixels apart, the busiest day or month labelled, and the first and the last
+and square feet, 2 pixels apart, the busiest day or month labeled, and the first and the last
 under the axis;
 or, for named columns such as the days of the week, each name under its column.
 Each column has its day or month and its value as a tooltip, where the SVG itself is shown, not

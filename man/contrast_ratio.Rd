@@ -2,19 +2,19 @@
 % Please edit documentation in R/card.R
 \name{contrast_ratio}
 \alias{contrast_ratio}
-\title{The contrast of two colours}
+\title{The contrast of two colors}
 \usage{
 contrast_ratio(a, b)
 }
 \arguments{
-\item{a, b}{The colours, as \code{"#RRGGBB"}.}
+\item{a, b}{The colors, as \code{"#RRGGBB"}.}
 }
 \value{
 The ratio, a number from 1 to 21.
 }
 \description{
-The contrast ratio of two colours, as WCAG 2 measures it: from 1:1, for the same
-colour, to 21:1, for black on white.
+The contrast ratio of two colors, as WCAG 2 measures it: from 1:1, for the same
+color, to 21:1, for black on white.
 }
 \examples{
 rghcard:::contrast_ratio("#198CE7", "#0d1117")   # R on GitHub's dark mode

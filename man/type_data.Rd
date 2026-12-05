@@ -14,7 +14,7 @@ A data frame of \code{label} and \code{value}.
 }
 \description{
 Adds up the contributions of each type over the years, in the fixed order of their
-colours, from \code{\link[=type_colors]{type_colors()}}; the types without any are left out.
+colors, from \code{\link[=type_colors]{type_colors()}}; the types without any are left out.
 }
 \examples{
 rghcard:::type_data(get_example_stats()$contribution_types)

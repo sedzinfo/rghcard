@@ -44,7 +44,7 @@ the profile repository. `use_rghcard_action()` writes the workflow that runs it,
 | `action.yml` | the GitHub Action |
 | `inst/workflow/rghcard.yml` | the workflow that `use_rghcard_action()` writes |
 | `inst/extdata/example/` | the made-up statistics of `get_example_stats()`, written by `data-raw/example.R` |
-| `inst/extdata/language-colors.csv` | GitHub's colour of each language, written by `data-raw/language-colors.R` |
+| `inst/extdata/language-colors.csv` | GitHub's color of each language, written by `data-raw/language-colors.R` |
 | `data-raw/figures.R` | the cards of the README, in `man/figures/`, and the preview picture of the website |
 | `tests/testthat/` | the tests |
 | `vignettes/` | the articles of the [website](https://sedzinfo.github.io/rghcard/) |
@@ -87,7 +87,7 @@ built package leaves the file out.
   `plot_stats_card()`, `generate_card_snippet()`.
 * Each function comes after a comment banner with its name in capitals, and the comments say why
   the code does what it does.
-* British spelling: colour, licence.
+* American spelling: color, license.
 * Each change that users would notice gets a bullet in `NEWS.md`, under the development version.
 
 ### Keep these promises
@@ -100,7 +100,7 @@ built package leaves the file out.
 * **No one's name is collected.** The history is usually public, so it never holds who starred,
   visited or cloned a repository. Private repositories and forks stay out unless the user asks
   for them.
-* **The cards stay readable.** Their colours come from `card_colors()` and `language_colors()`,
+* **The cards stay readable.** Their colors come from `card_colors()` and `language_colors()`,
   which keep them apart from the surface of both themes. A card has no `id`, so that two cards can
   share a web page, and every text in it goes through `esc()`.
 * **The inputs of the action stay data.** `action.yml` gives its inputs to R in environment

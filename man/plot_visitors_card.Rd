@@ -19,7 +19,7 @@ the history.}
 
 \item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colors of GitHub's dark or light mode.}
 
 \item{panels}{One to three charts: \code{"visitors"}, \code{"referrers"} and \code{"top_pages"}, or those of
 the other cards. By default all three, in that order.}

@@ -7,7 +7,7 @@ template:
     # cookie banner and Google Analytics, shared by every site under sedzinfo.github.io (consent.js in that repository)
     after_body: '<script src="/consent.js" defer></script>'
   # end of the meta description of the pages pkgdown leaves without one (reference, article and
-  # news indexes, authors, licence, 404): "<page title> – <package>: <tagline>", written by
+  # news indexes, authors, license, 404): "<page title> – <package>: <tagline>", written by
   # pkgdown/templates/in-header.html; the other pages keep their own description
   params:
     tagline: "GitHub statistics cards for your profile"

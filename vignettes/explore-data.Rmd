@@ -76,7 +76,7 @@ repos <- repos[order(repos$stars, decreasing = TRUE), ]
 repos[, c("repo", "stars", "forks", "watchers", "open_issues", "language")]
 ```
 
-The ten with the most stars, as bars. The first `par()` sets quieter axes, grey and without a
+The ten with the most stars, as bars. The first `par()` sets quieter axes, gray and without a
 box, which stay for the other charts of this article, and the second leaves room on the left for
 the longest name:
 

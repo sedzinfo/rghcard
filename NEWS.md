@@ -45,7 +45,7 @@
 * The documentation was checked against the package: the README asks for R 4.1 or newer, which gh
   needs, and the description of the action names all six cards.
 * The axis of a column chart counts in whole numbers: up to 2, it had lines at the halves, which
-  it labelled 0, 1, 1, 1, 2, as on the stars of a code card with 2 stars.
+  it labeled 0, 1, 1, 1, 2, as on the stars of a code card with 2 stars.
 
 # rghcard 0.4.0
 
@@ -86,10 +86,10 @@
 # rghcard 0.3.0
 
 * The languages, by commits (`"commit_languages"`) and by repositories (`"languages"`), are rings:
-  each language in the colour that GitHub gives it, as in the language bar of a repository, with
-  a legend of the colour, the name and the share of each, and the total in the middle. A ring has
-  five languages at most, and the rest together as "Other". The colours come from GitHub
-  Linguist, MIT licence (`inst/COPYRIGHTS`); `data-raw/language-colors.R` updates them.
+  each language in the color that GitHub gives it, as in the language bar of a repository, with
+  a legend of the color, the name and the share of each, and the total in the middle. A ring has
+  five languages at most, and the rest together as "Other". The colors come from GitHub
+  Linguist, MIT license (`inst/COPYRIGHTS`); `data-raw/language-colors.R` updates them.
 * The rghcard action reads the contributions with the token of its workflow, which sees the
   profile as others see it. With the token of the user, a fine-grained one that reads only the
   traffic, GitHub left the private contributions out: on a profile that shows them, the card had
@@ -120,7 +120,7 @@ First version.
   for. A token that GitHub refuses, because it expired or was revoked, stops it with a message on
   how to replace it.
 * `stats_card()` draws the statistics as a card for a GitHub profile, a PNG or an SVG file, in the
-  colours of GitHub's dark or light mode: a row of key figures and up to three charts, from page
+  colors of GitHub's dark or light mode: a row of key figures and up to three charts, from page
   views, clones and GitHub Actions runs per day, the most viewed, cloned and starred repositories,
   and the languages.
 * `contributions_card()` draws the contributions of the user, the numbers of the contribution

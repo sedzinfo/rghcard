@@ -19,7 +19,7 @@ the history.}
 
 \item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colors of GitHub's dark or light mode.}
 
 \item{panels}{One to three charts: \code{"contribution_types"}, \code{"weekdays"} and \code{"top_committed"},
 or those of the other cards. By default all three, in that order.}
@@ -45,7 +45,7 @@ followers. By default the charts are:
 \itemize{
 \item \code{"contribution_types"}: the contributions since the user joined GitHub by type, as a ring
 with a legend: commits, pull requests, issues, reviews, new repositories, and the private
-contributions that the profile shows as bare numbers. Each type has a colour of its own.
+contributions that the profile shows as bare numbers. Each type has a color of its own.
 \item \code{"weekdays"}: the contributions of each day of the week in the 12 full months before the
 collection, as columns.
 \item \code{"top_committed"}: the five repositories with the most commits of the user since they joined

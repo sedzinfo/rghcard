@@ -19,7 +19,7 @@ the history.}
 
 \item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colors of GitHub's dark or light mode.}
 
 \item{panels}{One to three charts: \code{"contributions"}, \code{"commit_languages"} and \code{"languages"},
 or those of the other cards. By default \code{c("contributions", "commit_languages", "languages")}.}
@@ -44,9 +44,9 @@ contributions. A streak still runs on the day of the collection when that day ha
 contribution yet. By default the charts are:
 \itemize{
 \item \code{"contributions"}: the contributions per month in the 12 full months before the
-collection, with the busiest month labelled.
+collection, with the busiest month labeled.
 \item \code{"commit_languages"}: the commits per main language of their repositories, as a ring with a
-legend: five languages at most, and the rest together as "Other", each in the colour that
+legend: five languages at most, and the rest together as "Other", each in the color that
 GitHub gives the language.
 \item \code{"languages"}: the repositories per main language, as the same kind of ring.
 }

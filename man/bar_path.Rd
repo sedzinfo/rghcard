@@ -11,7 +11,7 @@ bar_path(x, y, len, h, fill, tip)
 
 \item{len, h}{The length and the height, in pixels.}
 
-\item{fill}{The colour.}
+\item{fill}{The color.}
 
 \item{tip}{The text of the tooltip.}
 }

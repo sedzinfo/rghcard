@@ -15,7 +15,7 @@ the history.}
 
 \item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colors of GitHub's dark or light mode.}
 
 \item{days}{Count the traffic and runs of the last \code{days} days, up to the last full day
 collected: the day before the collection, which GitHub was still counting.}

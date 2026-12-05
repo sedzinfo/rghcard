@@ -338,7 +338,7 @@ plot_stats_card(stats, "rghcard-stats.svg", panels = "view")
 
 These options change a card:
 
-* `theme = "light"` plots the card in the colours of GitHub's light mode, and `"dark"`, the
+* `theme = "light"` plots the card in the colors of GitHub's light mode, and `"dark"`, the
   default, in those of its dark mode.
 * `days` sets the days of the page views, clones and runs of `plot_stats_card()` and of the runs
   of `plot_actions_card()`: the last 30 by default, up to the day before the collection, the

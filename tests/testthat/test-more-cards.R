@@ -32,7 +32,7 @@ test_that("each kind of contribution has its own colour, whatever the others", {
     col <- card_colors(theme)
     types <- c("Commits", "Pull requests", "Issues", "Reviews", "New repos", "Private")
     expect_equal(type_colors(types, col), c(col$categorical, col$muted))
-    # the colour follows the kind, not its place: without commits, issues stay aqua
+    # the color follows the kind, not its place: without commits, issues stay aqua
     expect_equal(type_colors(c("Issues", "Private"), col), c(col$categorical[3], col$muted))
   }
   svg <- plot_activity_card(get_example_stats(), file = NULL, theme = "light")

@@ -1,8 +1,8 @@
 rghcard is licensed under the GNU General Public License, version 3.
 
-The colours of the languages, in extdata/language-colors.csv, come from GitHub Linguist
+The colors of the languages, in extdata/language-colors.csv, come from GitHub Linguist
 (https://github.com/github-linguist/linguist), the file lib/linguist/languages.yml of its release
-v9.8.1, under this licence:
+v9.8.1, under this license:
 
 Copyright (c) 2017 GitHub, Inc.
 

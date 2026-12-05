@@ -6,11 +6,11 @@ Authors@R: person("Dimitrios", "Zacharatos", , "dzacharatos@yahoo.com", role = c
 Description: Collects statistics about the GitHub repositories and the contributions of a user,
     page views, clones and visitors included, keeps their history in CSV files beyond the 14 days
     of traffic that GitHub keeps, and draws them as cards for a GitHub profile, in SVG or PNG, in
-    the colours of GitHub's dark or light mode: contributions, statistics, activity, visitors,
+    the colors of GitHub's dark or light mode: contributions, statistics, activity, visitors,
     GitHub Actions and code. A GitHub Actions workflow refreshes the cards every week.
 License: GPL-3
-Copyright: The colours of the languages come from GitHub Linguist, Copyright (c) 2017 GitHub,
-    Inc., under the MIT licence: see the file COPYRIGHTS.
+Copyright: The colors of the languages come from GitHub Linguist, Copyright (c) 2017 GitHub,
+    Inc., under the MIT license: see the file COPYRIGHTS.
 URL: https://sedzinfo.github.io/rghcard/, https://github.com/sedzinfo/rghcard
 BugReports: https://github.com/sedzinfo/rghcard/issues
 Imports: gh (>= 1.4.0), grDevices, grid, rsvg, utils

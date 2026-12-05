@@ -2,18 +2,18 @@
 % Please edit documentation in R/card.R
 \name{linear_rgb}
 \alias{linear_rgb}
-\title{The linear RGB of a colour}
+\title{The linear RGB of a color}
 \usage{
 linear_rgb(hex)
 }
 \arguments{
-\item{hex}{A colour, as \code{"#RRGGBB"}.}
+\item{hex}{A color, as \code{"#RRGGBB"}.}
 }
 \value{
 Three numbers from 0 to 1.
 }
 \description{
-The red, green and blue of a colour, from 0 to 1, without the gamma of sRGB: in
+The red, green and blue of a color, from 0 to 1, without the gamma of sRGB: in
 proportion to the light that each gives, which \code{\link[=contrast_ratio]{contrast_ratio()}} and \code{\link[=visible_color]{visible_color()}} need.
 }
 \examples{

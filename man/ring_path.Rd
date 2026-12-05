@@ -7,13 +7,13 @@
 ring_path(cx, cy, r_out, r_in, from, to, fill, tip)
 }
 \arguments{
-\item{cx, cy}{The centre of the ring, in pixels.}
+\item{cx, cy}{The center of the ring, in pixels.}
 
 \item{r_out, r_in}{The outer and the inner radius, in pixels.}
 
 \item{from, to}{Where the part starts and ends: angles in radians, clockwise from the top.}
 
-\item{fill}{The colour.}
+\item{fill}{The color.}
 
 \item{tip}{The text of the tooltip.}
 }

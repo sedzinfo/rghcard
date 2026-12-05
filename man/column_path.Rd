@@ -11,7 +11,7 @@ column_path(x, y, w, h, fill, tip)
 
 \item{w, h}{The width and the height, in pixels.}
 
-\item{fill}{The colour.}
+\item{fill}{The color.}
 
 \item{tip}{The text of the tooltip.}
 }

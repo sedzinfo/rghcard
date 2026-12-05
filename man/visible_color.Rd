@@ -2,25 +2,25 @@
 % Please edit documentation in R/card.R
 \name{visible_color}
 \alias{visible_color}
-\title{A colour that stands out from the surface}
+\title{A color that stands out from the surface}
 \usage{
 visible_color(hex, surface, ratio = 2)
 }
 \arguments{
-\item{hex}{The colour, as \code{"#RRGGBB"}.}
+\item{hex}{The color, as \code{"#RRGGBB"}.}
 
-\item{surface}{The colour of the surface.}
+\item{surface}{The color of the surface.}
 
 \item{ratio}{The contrast to reach.}
 }
 \value{
-The colour, as \code{"#RRGGBB"}: \code{hex} itself when it stands out enough already.
+The color, as \code{"#RRGGBB"}: \code{hex} itself when it stands out enough already.
 }
 \description{
-Makes a colour lighter on a dark surface, or darker on a light one, until its
+Makes a color lighter on a dark surface, or darker on a light one, until its
 contrast with the surface, as \code{\link[=contrast_ratio]{contrast_ratio()}} measures it, reaches \code{ratio}: by default 2:1,
 enough to see a part of a ring whose name and share the legend gives in words. It steps the
-lightness of the colour in OKLab, a colour space whose lightness follows the eye, and keeps its
+lightness of the color in OKLab, a color space whose lightness follows the eye, and keeps its
 hue.
 }
 \examples{

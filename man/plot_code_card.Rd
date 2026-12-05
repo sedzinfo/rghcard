@@ -19,7 +19,7 @@ the history.}
 
 \item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colors of GitHub's dark or light mode.}
 
 \item{panels}{One to three charts: \code{"code_languages"}, \code{"stars_history"}, \code{"largest"},
 \code{"top_forked"} and \code{"top_watched"}, or those of the other cards. By default
@@ -46,7 +46,7 @@ the bytes of each language as in the language bar of a repository: without docum
 vendored and generated files. By default the charts are:
 \itemize{
 \item \code{"code_languages"}: the bytes of code per language, as a ring with a legend: five
-languages at most, and the rest together as "Other", each in the colour that GitHub gives
+languages at most, and the rest together as "Other", each in the color that GitHub gives
 the language. The rings of the other cards count repositories or commits instead.
 \item \code{"stars_history"}: the stars at the end of each of the 12 full months before the
 collection, as columns. A star taken back is gone from every month: GitHub keeps only those

@@ -2,7 +2,7 @@
 % Please edit documentation in R/card.R
 \name{card_colors}
 \alias{card_colors}
-\title{The colours of a card}
+\title{The colors of a card}
 \usage{
 card_colors(theme)
 }
@@ -10,14 +10,14 @@ card_colors(theme)
 \item{theme}{\code{"dark"} or \code{"light"}.}
 }
 \value{
-A list of colours: \code{surface}, \code{border}, \code{grid}, \code{axis}, \code{text}, \code{muted}, \code{series} and
-\code{categorical}, five colours in a fixed order.
+A list of colors: \code{surface}, \code{border}, \code{grid}, \code{axis}, \code{text}, \code{muted}, \code{series} and
+\code{categorical}, five colors in a fixed order.
 }
 \description{
 GitHub's surfaces, borders and inks, in its dark or light mode. The columns and bars
-take slot 1, the blue, of a palette checked for contrast and colour vision deficiency against
+take slot 1, the blue, of a palette checked for contrast and color vision deficiency against
 each surface; the types of contributions take its first five slots, from \code{\link[=type_colors]{type_colors()}}; the
-rings of languages take the colours of the languages, from \code{\link[=language_colors]{language_colors()}}.
+rings of languages take the colors of the languages, from \code{\link[=language_colors]{language_colors()}}.
 }
 \examples{
 rghcard:::card_colors("dark")

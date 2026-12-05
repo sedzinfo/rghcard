@@ -13,11 +13,11 @@ Draws cards for your GitHub profile, as SVG files that stay sharp on any screen:
 - **GitHub Actions**: your runs of the last 30 days, how many succeeded and failed, how long they took and your busiest workflows.
 - **Code**: the size of your code in each language, your largest repositories, your stars month by month, and your forks and watchers.
 
-rghcard is also a GitHub Action: a workflow in your profile repository refreshes the cards every week and keeps the history of your page views and clones, which GitHub itself keeps for 14 days only. The cards come in the colours of GitHub's dark and light modes, and your profile shows each reader those of their mode.
+rghcard is also a GitHub Action: a workflow in your profile repository refreshes the cards every week and keeps the history of your page views and clones, which GitHub itself keeps for 14 days only. The cards come in the colors of GitHub's dark and light modes, and your profile shows each reader those of their mode.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/contributions-dark.svg">
-  <img src="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/contributions-light.svg" width="100%" alt="A GitHub contributions card of a made-up user: 4.1K contributions since March 2019, 1.2K in the last 12 months, 2.5K commits, a current streak of 23 days and a longest one of 41 days, with the contributions per month as columns, and the languages by commits and by repositories as two rings in GitHub's colours of the languages, each with a legend of their shares">
+  <img src="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/contributions-light.svg" width="100%" alt="A GitHub contributions card of a made-up user: 4.1K contributions since March 2019, 1.2K in the last 12 months, 2.5K commits, a current streak of 23 days and a longest one of 41 days, with the contributions per month as columns, and the languages by commits and by repositories as two rings in GitHub's colors of the languages, each with a legend of their shares">
 </picture>
 
 <picture>
@@ -42,7 +42,7 @@ rghcard is also a GitHub Action: a workflow in your profile repository refreshes
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/code-dark.svg">
-  <img src="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/code-light.svg" width="100%" alt="A GitHub code card of a made-up user: 1.1 MB of code in 8 repositories, in 10 languages, mostly R, 101 stars, 38 of them in the last 12 months, 19 forks and 18 watchers, with the code per language as a ring in GitHub's colours of the languages, the stars at the end of each month as columns, and the largest repositories as bars">
+  <img src="https://raw.githubusercontent.com/sedzinfo/rghcard/main/man/figures/code-light.svg" width="100%" alt="A GitHub code card of a made-up user: 1.1 MB of code in 8 repositories, in 10 languages, mostly R, 101 stars, 38 of them in the last 12 months, 19 forks and 18 watchers, with the code per language as a ring in GitHub's colors of the languages, the stars at the end of each month as columns, and the largest repositories as bars">
 </picture>
 
 ## The cards on your GitHub profile

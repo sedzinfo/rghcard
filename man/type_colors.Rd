@@ -2,23 +2,23 @@
 % Please edit documentation in R/card.R
 \name{type_colors}
 \alias{type_colors}
-\title{The colours of the types of contributions}
+\title{The colors of the types of contributions}
 \usage{
 type_colors(types, col)
 }
 \arguments{
 \item{types}{The names of the types, as the ring of the activity card shows them.}
 
-\item{col}{The colours of the card, from \code{\link[=card_colors]{card_colors()}}.}
+\item{col}{The colors of the card, from \code{\link[=card_colors]{card_colors()}}.}
 }
 \value{
-A colour for each type, as \code{"#RRGGBB"}.
+A color for each type, as \code{"#RRGGBB"}.
 }
 \description{
-Each type of contribution has a colour of its own, in a fixed order, so that it
-keeps its colour whichever types a user has: commits blue, pull requests orange, issues aqua,
+Each type of contribution has a color of its own, in a fixed order, so that it
+keeps its color whichever types a user has: commits blue, pull requests orange, issues aqua,
 reviews yellow and new repositories ("New repos") magenta, the first five slots of the palette of
-\code{\link[=card_colors]{card_colors()}}. Private contributions, whose types GitHub does not give, are grey.
+\code{\link[=card_colors]{card_colors()}}. Private contributions, whose types GitHub does not give, are gray.
 }
 \examples{
 rghcard:::type_colors(c("Commits", "Issues", "Private"), rghcard:::card_colors("dark"))

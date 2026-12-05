@@ -20,7 +20,7 @@ the history.}
 
 \item{file}{The card: a \code{.png} or an \code{.svg} file. \code{NULL} returns the SVG code instead.}
 
-\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colors of GitHub's dark or light mode.}
 
 \item{days}{Count the traffic and runs of the last \code{days} days, up to the last full day
 collected: the day before the collection, which GitHub was still counting.}
@@ -47,11 +47,11 @@ The key figures are the repositories and their stars; the page views and clones 
 GitHub Actions runs of the last \code{days} days. Each chart is one of:
 \itemize{
 \item \code{"views"}, \code{"clones"}, \code{"actions"}: page views, clones or GitHub Actions runs per day, with
-the busiest day labelled.
+the busiest day labeled.
 \item \code{"top_viewed"}, \code{"top_cloned"}: the five repositories with the most page views or clones.
 \item \code{"top_starred"}: the five repositories with the most stars.
 \item \code{"languages"}: the number of repositories per main language, as a ring with a legend: five
-languages at most, and the rest together as "Other", each in the colour that GitHub gives
+languages at most, and the rest together as "Other", each in the color that GitHub gives
 the language.
 }
 

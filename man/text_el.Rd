@@ -13,7 +13,7 @@ text_el(x, y, label, size, fill, weight = 400, anchor = "start")
 
 \item{size}{The font size, in pixels.}
 
-\item{fill}{The colour.}
+\item{fill}{The color.}
 
 \item{weight}{The font weight: 400, or 600 for bold.}
 

@@ -9,11 +9,11 @@
 #' GitHub Actions runs of the last `days` days. Each chart is one of:
 #'
 #' * `"views"`, `"clones"`, `"actions"`: page views, clones or GitHub Actions runs per day, with
-#'   the busiest day labelled.
+#'   the busiest day labeled.
 #' * `"top_viewed"`, `"top_cloned"`: the five repositories with the most page views or clones.
 #' * `"top_starred"`: the five repositories with the most stars.
 #' * `"languages"`: the number of repositories per main language, as a ring with a legend: five
-#'   languages at most, and the rest together as "Other", each in the colour that GitHub gives
+#'   languages at most, and the rest together as "Other", each in the color that GitHub gives
 #'   the language.
 #'
 #' Each card also takes the charts of the others: [plot_contributions_card()],
@@ -26,7 +26,7 @@
 #' @param stats The statistics: what [collect_stats()] or [read_stats()] return, or the folder of
 #'   the history.
 #' @param file The card: a `.png` or an `.svg` file. `NULL` returns the SVG code instead.
-#' @param theme `"dark"` or `"light"`: the colours of GitHub's dark or light mode.
+#' @param theme `"dark"` or `"light"`: the colors of GitHub's dark or light mode.
 #' @param days Count the traffic and runs of the last `days` days, up to the last full day
 #'   collected: the day before the collection, which GitHub was still counting.
 #' @param panels One to three charts: `"views"`, `"clones"`, `"actions"`, `"top_viewed"`,
@@ -65,9 +65,9 @@ plot_stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
 #' contribution yet. By default the charts are:
 #'
 #' * `"contributions"`: the contributions per month in the 12 full months before the
-#'   collection, with the busiest month labelled.
+#'   collection, with the busiest month labeled.
 #' * `"commit_languages"`: the commits per main language of their repositories, as a ring with a
-#'   legend: five languages at most, and the rest together as "Other", each in the colour that
+#'   legend: five languages at most, and the rest together as "Other", each in the color that
 #'   GitHub gives the language.
 #' * `"languages"`: the repositories per main language, as the same kind of ring.
 #'
@@ -107,7 +107,7 @@ plot_contributions_card <- function(stats = "rghcard-data", file = "rghcard-cont
 #'
 #' * `"contribution_types"`: the contributions since the user joined GitHub by type, as a ring
 #'   with a legend: commits, pull requests, issues, reviews, new repositories, and the private
-#'   contributions that the profile shows as bare numbers. Each type has a colour of its own.
+#'   contributions that the profile shows as bare numbers. Each type has a color of its own.
 #' * `"weekdays"`: the contributions of each day of the week in the 12 full months before the
 #'   collection, as columns.
 #' * `"top_committed"`: the five repositories with the most commits of the user since they joined
@@ -227,7 +227,7 @@ plot_actions_card <- function(stats = "rghcard-data", file = "rghcard-actions.pn
 #' vendored and generated files. By default the charts are:
 #'
 #' * `"code_languages"`: the bytes of code per language, as a ring with a legend: five
-#'   languages at most, and the rest together as "Other", each in the colour that GitHub gives
+#'   languages at most, and the rest together as "Other", each in the color that GitHub gives
 #'   the language. The rings of the other cards count repositories or commits instead.
 #' * `"stars_history"`: the stars at the end of each of the 12 full months before the
 #'   collection, as columns. A star taken back is gone from every month: GitHub keeps only those
@@ -317,19 +317,19 @@ card_font <- "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvet
 ##########################################################################################
 # CARD COLORS
 ##########################################################################################
-#' @title The colours of a card
+#' @title The colors of a card
 #' @description GitHub's surfaces, borders and inks, in its dark or light mode. The columns and bars
-#' take slot 1, the blue, of a palette checked for contrast and colour vision deficiency against
+#' take slot 1, the blue, of a palette checked for contrast and color vision deficiency against
 #' each surface; the types of contributions take its first five slots, from [type_colors()]; the
-#' rings of languages take the colours of the languages, from [language_colors()].
+#' rings of languages take the colors of the languages, from [language_colors()].
 #' @param theme `"dark"` or `"light"`.
-#' @return A list of colours: `surface`, `border`, `grid`, `axis`, `text`, `muted`, `series` and
-#'   `categorical`, five colours in a fixed order.
+#' @return A list of colors: `surface`, `border`, `grid`, `axis`, `text`, `muted`, `series` and
+#'   `categorical`, five colors in a fixed order.
 #' @keywords internal
 #' @examples
 #' rghcard:::card_colors("dark")
 card_colors <- function(theme) {
-  # blue, orange, aqua, yellow and magenta: neighbours stay apart for colour vision deficiency
+  # blue, orange, aqua, yellow and magenta: neighbors stay apart for color vision deficiency
   switch(theme,
          dark = list(surface = "#0d1117", border = "#3d444d", grid = "#21262d", axis = "#3d444d",
                      text = "#e6edf3", muted = "#9198a1", series = "#338ced",
@@ -341,14 +341,14 @@ card_colors <- function(theme) {
 ##########################################################################################
 # CONTRIBUTION TYPE COLORS
 ##########################################################################################
-#' @title The colours of the types of contributions
-#' @description Each type of contribution has a colour of its own, in a fixed order, so that it
-#' keeps its colour whichever types a user has: commits blue, pull requests orange, issues aqua,
+#' @title The colors of the types of contributions
+#' @description Each type of contribution has a color of its own, in a fixed order, so that it
+#' keeps its color whichever types a user has: commits blue, pull requests orange, issues aqua,
 #' reviews yellow and new repositories ("New repos") magenta, the first five slots of the palette of
-#' [card_colors()]. Private contributions, whose types GitHub does not give, are grey.
+#' [card_colors()]. Private contributions, whose types GitHub does not give, are gray.
 #' @param types The names of the types, as the ring of the activity card shows them.
 #' @inheritParams columns_svg
-#' @return A colour for each type, as `"#RRGGBB"`.
+#' @return A color for each type, as `"#RRGGBB"`.
 #' @keywords internal
 #' @examples
 #' rghcard:::type_colors(c("Commits", "Issues", "Private"), rghcard:::card_colors("dark"))
@@ -361,14 +361,14 @@ type_colors <- function(types, col) {
 ##########################################################################################
 # LANGUAGE COLORS
 ##########################################################################################
-#' @title The colours of languages
-#' @description GitHub's colour of each language: the one that GitHub Linguist gives it and that
-#' GitHub shows in the language bar of a repository, so that a language has the same colour in
-#' every ring and on every card. `"Other"`, and a language without a colour, are grey.
-#' [visible_color()] makes a colour that would fade into the surface of the card stand out.
+#' @title The colors of languages
+#' @description GitHub's color of each language: the one that GitHub Linguist gives it and that
+#' GitHub shows in the language bar of a repository, so that a language has the same color in
+#' every ring and on every card. `"Other"`, and a language without a color, are gray.
+#' [visible_color()] makes a color that would fade into the surface of the card stand out.
 #' @param languages The names of the languages, as GitHub gives them.
 #' @inheritParams columns_svg
-#' @return A colour for each language, as `"#RRGGBB"`.
+#' @return A color for each language, as `"#RRGGBB"`.
 #' @keywords internal
 #' @examples
 #' rghcard:::language_colors(c("R", "Python", "PowerShell", "Other"), rghcard:::card_colors("dark"))
@@ -382,16 +382,16 @@ language_colors <- function(languages, col) {
 ##########################################################################################
 # VISIBLE COLOR
 ##########################################################################################
-#' @title A colour that stands out from the surface
-#' @description Makes a colour lighter on a dark surface, or darker on a light one, until its
+#' @title A color that stands out from the surface
+#' @description Makes a color lighter on a dark surface, or darker on a light one, until its
 #' contrast with the surface, as [contrast_ratio()] measures it, reaches `ratio`: by default 2:1,
 #' enough to see a part of a ring whose name and share the legend gives in words. It steps the
-#' lightness of the colour in OKLab, a colour space whose lightness follows the eye, and keeps its
+#' lightness of the color in OKLab, a color space whose lightness follows the eye, and keeps its
 #' hue.
-#' @param hex The colour, as `"#RRGGBB"`.
-#' @param surface The colour of the surface.
+#' @param hex The color, as `"#RRGGBB"`.
+#' @param surface The color of the surface.
 #' @param ratio The contrast to reach.
-#' @return The colour, as `"#RRGGBB"`: `hex` itself when it stands out enough already.
+#' @return The color, as `"#RRGGBB"`: `hex` itself when it stands out enough already.
 #' @keywords internal
 #' @examples
 #' rghcard:::visible_color("#012456", "#0d1117")   # PowerShell on GitHub's dark mode: lighter
@@ -424,10 +424,10 @@ visible_color <- function(hex, surface, ratio = 2) {
 ##########################################################################################
 # CONTRAST RATIO
 ##########################################################################################
-#' @title The contrast of two colours
-#' @description The contrast ratio of two colours, as WCAG 2 measures it: from 1:1, for the same
-#' colour, to 21:1, for black on white.
-#' @param a,b The colours, as `"#RRGGBB"`.
+#' @title The contrast of two colors
+#' @description The contrast ratio of two colors, as WCAG 2 measures it: from 1:1, for the same
+#' color, to 21:1, for black on white.
+#' @param a,b The colors, as `"#RRGGBB"`.
 #' @return The ratio, a number from 1 to 21.
 #' @keywords internal
 #' @examples
@@ -439,10 +439,10 @@ contrast_ratio <- function(a, b) {
 ##########################################################################################
 # LINEAR RGB
 ##########################################################################################
-#' @title The linear RGB of a colour
-#' @description The red, green and blue of a colour, from 0 to 1, without the gamma of sRGB: in
+#' @title The linear RGB of a color
+#' @description The red, green and blue of a color, from 0 to 1, without the gamma of sRGB: in
 #' proportion to the light that each gives, which [contrast_ratio()] and [visible_color()] need.
-#' @param hex A colour, as `"#RRGGBB"`.
+#' @param hex A color, as `"#RRGGBB"`.
 #' @return Three numbers from 0 to 1.
 #' @keywords internal
 #' @examples
@@ -753,7 +753,7 @@ visitors_tiles <- function(d) {
 #' @description The runs of the days of the card; the share of the finished runs that succeeded,
 #' those that ended in success or failure; the failed runs; the time the runs took, from their
 #' start to their end; and the workflows that ran, with their repositories. A run still going,
-#' cancelled or skipped is not finished. A share just under 100% shows as 99%, so that a failure
+#' canceled or skipped is not finished. A share just under 100% shows as 99%, so that a failure
 #' never hides, and one just over 0% as 1%, so that a success never does. Runs collected before
 #' rghcard 0.4.0 have no times: the run time then counts the runs that have them, and says how
 #' many.
@@ -974,7 +974,7 @@ panel_data <- function(kind, d) {
 ##########################################################################################
 #' @title The contributions of each type
 #' @description Adds up the contributions of each type over the years, in the fixed order of their
-#' colours, from [type_colors()]; the types without any are left out.
+#' colors, from [type_colors()]; the types without any are left out.
 #' @param types The contributions by type: the `contribution_types` table of the history.
 #' @return A data frame of `label` and `value`.
 #' @keywords internal
@@ -1213,7 +1213,7 @@ card_svg <- function(kind, stats, theme, days, panels, title, width) {
 #' @param x,y Where the text is anchored, in pixels.
 #' @param label The text.
 #' @param size The font size, in pixels.
-#' @param fill The colour.
+#' @param fill The color.
 #' @param weight The font weight: 400, or 600 for bold.
 #' @param anchor `"start"`, `"middle"` or `"end"`: the part of the text that is at `x`.
 #' @return A `<text>` element, as a character string.
@@ -1229,14 +1229,14 @@ text_el <- function(x, y, label, size, fill, weight = 400, anchor = "start") {
 ##########################################################################################
 #' @title Columns per day or month as SVG code
 #' @description Draws a column chart: a hairline grid at whole numbers, columns with rounded tops
-#' and square feet, 2 pixels apart, the busiest day or month labelled, and the first and the last
+#' and square feet, 2 pixels apart, the busiest day or month labeled, and the first and the last
 #' under the axis;
 #' or, for named columns such as the days of the week, each name under its column.
 #' Each column has its day or month and its value as a tooltip, where the SVG itself is shown, not
 #' a PNG of it.
 #' @param data A data frame of `date` and `value`, or of `label` and `value` for named columns.
 #' @param x,w Where the chart starts, and its width, in pixels.
-#' @param col The colours of the card, from [card_colors()].
+#' @param col The colors of the card, from [card_colors()].
 #' @param unit The unit of the values, for one and for several, for the tooltips.
 #' @param by `"day"`, `"month"` or `"label"`: what each column is.
 #' @return SVG code, a character string.
@@ -1282,7 +1282,7 @@ columns_svg <- function(data, x, w, col, unit, by = "day") {
   }
   n <- length(v)
   slot <- (x1 - x0) / n
-  bar_w <- max(1, min(24, slot - 2))   # thin bars with a 2 px gap between neighbours
+  bar_w <- max(1, min(24, slot - 2))   # thin bars with a 2 px gap between neighbors
   for (i in which(v > 0)) {
     out <- c(out, column_path(x0 + (i - 1) * slot + (slot - bar_w) / 2, y_of(v[i]), bar_w,
                               base_y - y_of(v[i]), col$series,
@@ -1337,7 +1337,7 @@ bars_svg <- function(data, x, w, col, unit, fmt = NULL) {
 #' square foot, with its tooltip.
 #' @param x,y The top left corner, in pixels.
 #' @param w,h The width and the height, in pixels.
-#' @param fill The colour.
+#' @param fill The color.
 #' @param tip The text of the tooltip.
 #' @return A `<path>` element, as a character string.
 #' @keywords internal
@@ -1356,7 +1356,7 @@ column_path <- function(x, y, w, h, fill, tip) {
 #' start, with its tooltip.
 #' @param x,y The top left corner, in pixels.
 #' @param len,h The length and the height, in pixels.
-#' @param fill The colour.
+#' @param fill The color.
 #' @param tip The text of the tooltip.
 #' @return A `<path>` element, as a character string.
 #' @keywords internal
@@ -1373,15 +1373,15 @@ bar_path <- function(x, y, len, h, fill, tip) {
 ##########################################################################################
 #' @title A ring of shares as SVG code
 #' @description Draws a ring split into the share of each part, in the order of `data`, clockwise
-#' from the top and 2 pixels apart, each in the colour of its language, from [language_colors()],
-#' or in the colours given, with the total in the middle; and beside it a legend of the colour,
+#' from the top and 2 pixels apart, each in the color of its language, from [language_colors()],
+#' or in the colors given, with the total in the middle; and beside it a legend of the color,
 #' the name and the share of each part, in the same order. The ring is 54 pixels in radius, or a
 #' little smaller and thinner when the names of the legend need the room. Each part has its name,
 #' value and share as a tooltip, where the SVG itself is shown, not a PNG of it.
 #' @param data A data frame of `label` and `value`: for languages, the largest first and `"Other"`
 #'   last.
 #' @inheritParams columns_svg
-#' @param fill The colour of each part, or `NULL` for the colours of the languages.
+#' @param fill The color of each part, or `NULL` for the colors of the languages.
 #' @param fmt A function that writes the values, such as [fmt_bytes()], or `NULL` for counts.
 #' @return SVG code, a character string.
 #' @keywords internal
@@ -1441,10 +1441,10 @@ ring_svg <- function(data, x, w, col, unit, fill = NULL, fmt = NULL) {
 #' @description The part of a ring between two angles, clockwise from the top, with its tooltip. It
 #' stops 1 pixel short of each end, so that two parts side by side are 2 pixels apart, as far at
 #' the inner edge as at the outer. A part too small for its gaps draws nothing.
-#' @param cx,cy The centre of the ring, in pixels.
+#' @param cx,cy The center of the ring, in pixels.
 #' @param r_out,r_in The outer and the inner radius, in pixels.
 #' @param from,to Where the part starts and ends: angles in radians, clockwise from the top.
-#' @param fill The colour.
+#' @param fill The color.
 #' @param tip The text of the tooltip.
 #' @return A `<path>` element, as a character string, or `""`.
 #' @keywords internal

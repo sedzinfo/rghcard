@@ -11,7 +11,7 @@ bars_svg(data, x, w, col, unit, fmt = NULL)
 
 \item{x, w}{Where the chart starts, and its width, in pixels.}
 
-\item{col}{The colours of the card, from \code{\link[=card_colors]{card_colors()}}.}
+\item{col}{The colors of the card, from \code{\link[=card_colors]{card_colors()}}.}
 
 \item{unit}{The unit of the values, for one and for several, for the tooltips.}
 

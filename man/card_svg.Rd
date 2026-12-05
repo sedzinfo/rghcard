@@ -13,7 +13,7 @@ card_svg(kind, stats, theme, days, panels, title, width)
 \item{stats}{The statistics: what \code{\link[=collect_stats]{collect_stats()}} or \code{\link[=read_stats]{read_stats()}} return, or the folder of
 the history.}
 
-\item{theme}{\code{"dark"} or \code{"light"}: the colours of GitHub's dark or light mode.}
+\item{theme}{\code{"dark"} or \code{"light"}: the colors of GitHub's dark or light mode.}
 
 \item{days}{Count the traffic and runs of the last \code{days} days, up to the last full day
 collected: the day before the collection, which GitHub was still counting.}
