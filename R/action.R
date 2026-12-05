@@ -36,9 +36,9 @@
 #'   Run it at least once a week, since GitHub keeps the traffic for 14 days.
 #' @param overwrite Replace a workflow written before?
 #' @return The workflow file, invisibly.
-#' @seealso [collect_stats()] collects the statistics, as the action does, and
-#'   [contributions_card()], [stats_card()], [activity_card()], [visitors_card()],
-#'   [actions_card()] and [code_card()] draw the cards in R.
+#' @seealso [card_snippet()] gives the README code of the cards again, [collect_stats()] collects
+#'   the statistics, as the action does, and [contributions_card()], [stats_card()],
+#'   [activity_card()], [visitors_card()], [actions_card()] and [code_card()] draw the cards in R.
 #' @export
 #' @examples
 #' profile <- tempfile()
@@ -94,18 +94,33 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
 # CARD SNIPPET
 ##########################################################################################
 #' @title The README code that shows the cards
-#' @description The HTML that shows the cards in a README, one after the other. With both themes, a
-#' `<picture>` element shows each reader the card of their GitHub mode; with one theme, an `<img>`
-#' element shows its card. Cards drawn in both formats are shown as SVG.
-#' @param themes `"dark"`, `"light"` or both.
-#' @param cards The cards, such as `c("contributions", "stats")`, in the order to show them.
-#' @param format `"svg"`, `"png"` or both.
-#' @return A character string of HTML.
+#' @description Returns the HTML that shows the cards in the README of your profile repository, one
+#' after the other, to copy into it. [use_rghcard_action()] prints it for the cards its workflow
+#' draws; `card_snippet()` gives it again, for the cards you choose.
+#' @details The code names the cards as the rghcard action draws them, next to the README:
+#' `rghcard-<card>-<theme>.<format>`, such as `rghcard-stats-dark.svg`. With both themes, a
+#' `<picture>` element shows each reader the card of their GitHub mode, dark or light; with one
+#' theme, an `<img>` element shows its card. Cards drawn in both formats are shown as SVG. Each
+#' card has a text, such as "GitHub statistics", that screen readers read in its place.
+#' @param themes The themes the cards are drawn in: `"dark"`, `"light"` or both.
+#' @param cards The cards to show, in the order to show them: `"contributions"`, `"stats"`,
+#'   `"activity"`, `"visitors"`, `"actions"` or `"code"`. By default all six.
+#' @param format The format the cards are drawn in: `"svg"`, `"png"` or both.
+#' @return A character string of HTML, which [cat()] prints as it is.
+#' @seealso [use_rghcard_action()] writes the workflow that draws the cards on your profile, and
+#'   [contributions_card()], [stats_card()] and the other card functions draw them in R.
 #' @export
 #' @examples
-#' cat(rghcard:::card_snippet(c("dark", "light"), c("contributions", "stats"), "svg"))
-#' cat(rghcard:::card_snippet("dark", "activity", "png"))
-card_snippet <- function(themes, cards, format) {
+#' cat(card_snippet())
+#' cat(card_snippet(cards = c("contributions", "stats")))
+#' cat(card_snippet("dark", "activity", "png"))
+card_snippet <- function(themes = c("dark", "light"),
+                         cards = c("contributions", "stats", "activity", "visitors", "actions",
+                                   "code"),
+                         format = "svg") {
+  themes <- unique(match.arg(themes, several.ok = TRUE))
+  cards <- unique(match.arg(cards, several.ok = TRUE))
+  format <- unique(match.arg(format, c("svg", "png"), several.ok = TRUE))
   # the alternative text of each card, which screen readers read for it
   alt <- c(contributions = "GitHub contributions", stats = "GitHub statistics",
            activity = "GitHub activity", visitors = "GitHub visitors",

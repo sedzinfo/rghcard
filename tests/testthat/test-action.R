@@ -63,6 +63,15 @@ test_that("the README code shows the cards, in the reader's mode", {
                fixed = TRUE)
 })
 
+test_that("by default the README code shows the six cards in both themes, as SVG", {
+  cards <- c("contributions", "stats", "activity", "visitors", "actions", "code")
+  expect_identical(card_snippet(), card_snippet(c("dark", "light"), cards, "svg"))
+  expect_match(card_snippet(cards = "stats"), 'srcset="rghcard-stats-dark.svg"', fixed = TRUE)
+  expect_error(card_snippet(cards = "streaks"), "should be one of")
+  expect_error(card_snippet(themes = "blue"), "should be one of")
+  expect_error(card_snippet(format = "jpg"), "should be one of")
+})
+
 test_that("the workflow runs the action of the latest release 0.x, with the token", {
   workflow <- readLines(system.file("workflow", "rghcard.yml", package = "rghcard"))
   expect_true(any(grepl("uses: sedzinfo/rghcard@v0", workflow, fixed = TRUE)))

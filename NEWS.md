@@ -5,6 +5,9 @@
   again to the size of the pane when it is resized. It takes what the card functions return: the
   file of a card, SVG or PNG, or its SVG code. The examples of the card functions show their
   cards with it, so the help pages on the website show them too.
+* `card_snippet()` is exported: it returns the README code that shows the cards, which
+  `use_rghcard_action()` prints, for the cards, themes and formats you choose. By default it shows
+  all six cards, in both themes, as SVG.
 * A new article, [Cards from a user name](https://sedzinfo.github.io/rghcard/articles/user-cards.html),
   draws the cards of any GitHub user from their user name: in a few lines of R, in a function of
   your own and in a Shiny app where anyone types a user name and sees the card, with what a user

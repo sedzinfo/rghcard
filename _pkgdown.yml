@@ -43,6 +43,7 @@ reference:
   - title: Refresh the cards on your profile
     contents:
       - use_rghcard_action
+      - card_snippet
 
 articles:
   - title: The cards

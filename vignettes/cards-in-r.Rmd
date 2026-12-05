@@ -355,7 +355,12 @@ for (theme in c("dark", "light")) {
 }
 ```
 
-Add them to its `README.md`, each in a `<picture>` that shows each reader the card of their mode,
-as [Get started](rghcard.html#on-your-github-profile) shows, then commit and push. The cards are
-then public, while the history can stay on your computer. They change only when you collect and
-draw them again; the rghcard action does both every week.
+`card_snippet()` gives the code that shows them in its `README.md`:
+
+```{r snippet}
+cat(card_snippet(cards = c("contributions", "stats")))
+```
+
+Add it to the README, then commit and push. The cards are then public, while the history can stay
+on your computer. They change only when you collect and draw them again; the rghcard action does
+both every week.

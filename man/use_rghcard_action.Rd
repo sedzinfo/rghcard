@@ -65,7 +65,7 @@ profile <- tempfile()
 use_rghcard_action(profile, themes = "dark", cards = c("contributions", "stats"))
 }
 \seealso{
-\code{\link[=collect_stats]{collect_stats()}} collects the statistics, as the action does, and
-\code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}}, \code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}},
-\code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}} draw the cards in R.
+\code{\link[=card_snippet]{card_snippet()}} gives the README code of the cards again, \code{\link[=collect_stats]{collect_stats()}} collects
+the statistics, as the action does, and \code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}},
+\code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}}, \code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}} draw the cards in R.
 }

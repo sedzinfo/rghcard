@@ -4,25 +4,41 @@
 \alias{card_snippet}
 \title{The README code that shows the cards}
 \usage{
-card_snippet(themes, cards, format)
+card_snippet(
+  themes = c("dark", "light"),
+  cards = c("contributions", "stats", "activity", "visitors", "actions", "code"),
+  format = "svg"
+)
 }
 \arguments{
-\item{themes}{\code{"dark"}, \code{"light"} or both.}
+\item{themes}{The themes the cards are drawn in: \code{"dark"}, \code{"light"} or both.}
 
-\item{cards}{The cards, such as \code{c("contributions", "stats")}, in the order to show them.}
+\item{cards}{The cards to show, in the order to show them: \code{"contributions"}, \code{"stats"},
+\code{"activity"}, \code{"visitors"}, \code{"actions"} or \code{"code"}. By default all six.}
 
-\item{format}{\code{"svg"}, \code{"png"} or both.}
+\item{format}{The format the cards are drawn in: \code{"svg"}, \code{"png"} or both.}
 }
 \value{
-A character string of HTML.
+A character string of HTML, which \code{\link[=cat]{cat()}} prints as it is.
 }
 \description{
-The HTML that shows the cards in a README, one after the other. With both themes, a
-\verb{<picture>} element shows each reader the card of their GitHub mode; with one theme, an \verb{<img>}
-element shows its card. Cards drawn in both formats are shown as SVG.
+Returns the HTML that shows the cards in the README of your profile repository, one
+after the other, to copy into it. \code{\link[=use_rghcard_action]{use_rghcard_action()}} prints it for the cards its workflow
+draws; \code{card_snippet()} gives it again, for the cards you choose.
+}
+\details{
+The code names the cards as the rghcard action draws them, next to the README:
+\verb{rghcard-<card>-<theme>.<format>}, such as \code{rghcard-stats-dark.svg}. With both themes, a
+\verb{<picture>} element shows each reader the card of their GitHub mode, dark or light; with one
+theme, an \verb{<img>} element shows its card. Cards drawn in both formats are shown as SVG. Each
+card has a text, such as "GitHub statistics", that screen readers read in its place.
 }
 \examples{
-cat(rghcard:::card_snippet(c("dark", "light"), c("contributions", "stats"), "svg"))
-cat(rghcard:::card_snippet("dark", "activity", "png"))
+cat(card_snippet())
+cat(card_snippet(cards = c("contributions", "stats")))
+cat(card_snippet("dark", "activity", "png"))
 }
-\keyword{internal}
+\seealso{
+\code{\link[=use_rghcard_action]{use_rghcard_action()}} writes the workflow that draws the cards on your profile, and
+\code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}} and the other card functions draw them in R.
+}

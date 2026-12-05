@@ -131,7 +131,8 @@ use_rghcard_action("path/to/your/profile/repository")
 3. Commit and push the workflow, then run it once: *Actions > rghcard > Run workflow*.
 4. Add the cards you want to `README.md`, each in a `<picture>` like these two, which shows each
    reader the card of their mode, dark or light; the other cards are `activity`, `visitors`,
-   `actions` and `code`, and `use_rghcard_action()` prints the code of every card it draws:
+   `actions` and `code`. `use_rghcard_action()` prints the code of every card it draws, and
+   `card_snippet()` of the cards you choose:
 
    ```html
    <picture>
