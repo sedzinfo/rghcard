@@ -148,14 +148,15 @@ write(data.frame(repo = c("tidysurvey", "tidysurvey", "plotkit", "shiny-weather"
                  bytes = c(412380, 38212, 161904, 88310, 12455, 4120, 243980, 30544, 55230,
                            61210, 8344, 5102, 9120, 3080, 42167)), "languages")
 
-# the time of each star, more in the last years
+# the stars of each repository per day, more in the last years
 stars <- c(48, 23, 12, 3, 7, 2, 1, 5)
 created <- as.Date(c("2021-02-10", "2022-06-01", "2023-03-15", "2020-09-01", "2025-11-20",
                      "2021-05-05", "2019-04-02", "2022-01-12"))
 write(do.call(rbind, lapply(seq_along(repo), function(j) {
   span <- as.numeric(today - 1 - created[j])
   at <- as.POSIXct(created[j]) + sort(span * stats::rbeta(stars[j], 2, 1)) * 86400
-  data.frame(repo = repo[j], starred = format(at, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"))
+  per_day <- table(format(at, "%Y-%m-%d", tz = "UTC"))
+  data.frame(repo = repo[j], date = names(per_day), count = as.vector(per_day))
 })), "stars")
 
 write(data.frame(date = format(today), followers = 87, following = 41), "profile")

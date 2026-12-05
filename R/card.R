@@ -801,7 +801,8 @@ code_tiles <- function(d) {
   code <- d$languages[d$languages$bytes > 0, , drop = FALSE]
   repos <- length(unique(code$repo))
   most <- group_top(code$language, code$bytes, n = 1)
-  starred <- as.Date(substr(d$stars$starred, 1, 10))
+  # the stars given in the 12 months before the collection
+  recent <- sum(d$stars$count[as.Date(d$stars$date) > d$updated - 365])
   watchers <- d$latest$watchers
   list(
     list("Code", if (nrow(code)) fmt_bytes(sum(code$bytes)) else "\u2013",
@@ -809,7 +810,7 @@ code_tiles <- function(d) {
     list("Languages", fmt_compact(if (nrow(code)) length(unique(code$language)) else NA),
          if (nrow(most)) paste("mostly", most$label) else "none yet"),
     list("Stars", fmt_compact(sum(d$latest$stars)),
-         if (nrow(d$stars)) paste0("+", fmt_compact(sum(starred > d$updated - 365)), " in 12 months") else "total"),
+         if (nrow(d$stars)) paste0("+", fmt_compact(recent), " in 12 months") else "total"),
     list("Forks", fmt_compact(sum(d$latest$forks)), "total"),
     list("Watchers", fmt_compact(if (all(is.na(watchers))) NA else sum(watchers, na.rm = TRUE)), "total")
   )
@@ -1012,16 +1013,17 @@ weekday_data <- function(d) {
 ##########################################################################################
 #' @title The stars at the end of each month
 #' @description Counts the stars given up to the end of each of the 12 full months of the
-#' contributions card, from the time of each star.
+#' contributions card, from the stars of each day.
 #' @inheritParams card_tiles
 #' @return A data frame of `date`, the first day of each month, and `value`.
 #' @keywords internal
 #' @examples
 #' rghcard:::star_months(rghcard:::card_data(get_example_stats(), 30))
 star_months <- function(d) {
-  starred <- as.Date(substr(d$stars$starred, 1, 10))
+  days <- as.Date(d$stars$date)
   ends <- seq(d$months$date[1], by = "1 month", length.out = 13)[-1]
-  data.frame(date = d$months$date, value = vapply(ends, function(e) sum(starred < e), 0))
+  given <- vapply(ends, function(e) sum(d$stars$count[days < e]), 0)
+  data.frame(date = d$months$date, value = given)
 }
 ##########################################################################################
 # REPOSITORY LABEL

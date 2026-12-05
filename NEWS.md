@@ -5,6 +5,16 @@
   `plot_visitors_card()`, `plot_actions_card()` and `plot_code_card()`, and `example_stats()` is
   `get_example_stats()`. The old names are gone, so R code that calls them needs the new ones.
   Workflows that use the GitHub Action need no change.
+* The code card shows the stars again. GitHub now gives the time of each star only to the owners
+  of a repository, and not to every token of theirs: with the fine-grained token of the rghcard
+  workflow, and for another user, the chart of the stars at the end of each month said "Nothing in
+  these months", and the key figures left out the stars of the last 12 months. `collect_stats()`
+  now reads GitHub's history of the stars of each day, which it gives to any token, or none.
+
+  The table `stars` has a row for each repository and day with stars, with `date` and `count`, in
+  place of a row for each star with its time in `starred`, and the stars of an older history are
+  counted per day as it is read. When GitHub does not give the history of the stars,
+  `collect_stats()` warns, and keeps those of the collection before.
 * `view_card()` shows a card in the Viewer pane of RStudio or Positron, as a web page that tells
   the value of each column and bar when you point at it, or in the Plots pane, as a picture drawn
   again to the size of the pane when it is resized. It takes what the card functions return: the

@@ -166,12 +166,12 @@ test_that("the code card shows the code, the languages, the stars, the forks and
 test_that("the stars of each month count those given up to its end", {
   stats <- get_example_stats()
   stats$stars <- data.frame(repo = "plotkit",
-                            starred = c("2024-05-01T10:00:00Z", "2025-12-31T23:59:59Z",
-                                        "2026-01-01T00:00:00Z", "2026-11-30T12:00:00Z",
-                                        "2026-12-02T12:00:00Z"))
+                            date = c("2024-05-01", "2025-12-31", "2026-01-01", "2026-11-30",
+                                     "2026-12-02"),
+                            count = c(2, 1, 3, 1, 4))
   months <- star_months(card_data(stats, 30))
   expect_equal(format(months$date[c(1, 2, 12)], "%Y-%m"), c("2025-12", "2026-01", "2026-11"))
-  expect_equal(months$value[c(1, 2, 11, 12)], c(2, 3, 3, 4))
+  expect_equal(months$value[c(1, 2, 11, 12)], c(3, 6, 6, 7))
 })
 
 test_that("an empty history draws each new card without charts", {

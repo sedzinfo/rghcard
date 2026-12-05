@@ -135,7 +135,7 @@ history_tables <- list(
               conclusion = "character", created = "character", started = "character",
               finished = "character"),
   languages = c(repo = "character", language = "character", bytes = "numeric"),
-  stars = c(repo = "character", starred = "character"),
+  stars = c(repo = "character", date = "character", count = "numeric"),
   profile = c(date = "character", followers = "numeric", following = "numeric"),
   contributions = c(date = "character", count = "numeric"),
   commits = c(year = "character", owner = "character", repo = "character", private = "logical",
@@ -152,7 +152,7 @@ history_keys <- list(repos = c("date", "repo"), views = c("repo", "date"),
                      referrers = c("fetched", "repo", "referrer"),
                      pages = c("fetched", "repo", "path"),
                      releases = c("fetched", "repo", "release", "file"), actions = "id",
-                     languages = c("repo", "language"), stars = c("repo", "starred"),
+                     languages = c("repo", "language"), stars = c("repo", "date"),
                      profile = "date", contributions = "date",
                      commits = c("year", "owner", "repo"), contribution_types = "year")
 #' @title The tables that each collection reads whole
@@ -227,7 +227,8 @@ merge_history <- function(old, new, name) {
 ##########################################################################################
 #' @title Read a table of the history
 #' @description Reads a table of the history from its CSV file in `dir`, with the columns and the
-#' types of the table.
+#' types of the table. The stars of a history from before rghcard 0.5.0, a row for each star, are
+#' counted per day, as [count_stars_per_day()] does.
 #' @param dir The folder of the history.
 #' @inheritParams empty_table
 #' @return A data frame, without rows when the file does not exist.
@@ -237,7 +238,31 @@ merge_history <- function(old, new, name) {
 read_table <- function(dir, name) {
   path <- file.path(dir, paste0(name, ".csv"))
   if (!file.exists(path)) return(empty_table(name))
-  set_types(utils::read.csv(path, colClasses = "character", check.names = FALSE), name)
+  df <- utils::read.csv(path, colClasses = "character", check.names = FALSE)
+  if (name == "stars" && "starred" %in% names(df)) df <- count_stars_per_day(df)
+  set_types(df, name)
+}
+##########################################################################################
+# STARS OF AN OLDER HISTORY
+##########################################################################################
+#' @title Count the stars of an older history per day
+#' @description Before rghcard 0.5.0, the table `stars` of the history had a row for each star,
+#' with its time in `starred`, as GitHub gave them then. This counts them per repository and day,
+#' as the table has them since: GitHub now gives the time of each star only to the owners of a
+#' repository, and not to every token of theirs, but the stars of each day to anyone.
+#' @param df The table as rghcard 0.4.0 wrote it: a data frame of `repo` and `starred`.
+#' @return A data frame of `repo`, `date` and `count`, one row per repository and day with stars.
+#' @keywords internal
+#' @examples
+#' old <- data.frame(repo = c("rwf", "snp", "snp"),
+#'                   starred = c("2025-01-10T02:38:04Z", "2020-01-02T11:25:23Z",
+#'                               "2020-01-02T19:40:00Z"))
+#' rghcard:::count_stars_per_day(old)
+count_stars_per_day <- function(df) {
+  if (!nrow(df)) return(empty_table("stars"))
+  counted <- stats::aggregate(list(count = rep(1, nrow(df))),
+                              list(repo = df$repo, date = substr(df$starred, 1, 10)), sum)
+  counted[order(counted$repo, counted$date), , drop = FALSE]
 }
 ##########################################################################################
 # WRITE TABLE

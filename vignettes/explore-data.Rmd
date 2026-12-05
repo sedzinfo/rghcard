@@ -49,7 +49,7 @@ names(stats)
 | `releases` | a file of a release, with its downloads |
 | `actions` | a GitHub Actions run |
 | `languages` | the code of a repository in a language |
-| `stars` | a star, with its time |
+| `stars` | the stars of a repository on a day |
 | `profile` | the followers of the user, on a day of collection |
 | `contributions` | the contributions of the user on a day |
 | `commits` | the commits of the user in a repository in a year |
@@ -212,13 +212,14 @@ commits[order(commits$commits, decreasing = TRUE), ]
 
 ## Stars over time
 
-`stars` has the time of each star, so the stars can be counted on any day. Their number over
-time, a step for each star:
+`stars` has the stars of each repository on each day it got any, since the repository was
+created, so they can be counted up to any day. Their number over time, of all the repositories
+together:
 
 ```{r stars-time, fig.alt = "A line of the number of stars of example-user over time, from the first star in September 2020 to 38 at the end of 2024, 66 at the end of 2025 and 101 at the end of November 2026."}
-starred <- sort(as.Date(stats$stars$starred))
+per_day <- aggregate(count ~ date, data = stats$stars, FUN = sum)
 par(mar = c(2.5, 3.5, 2, 1))
-plot(starred, seq_along(starred), type = "s", lwd = 2, col = "#257de0",
+plot(as.Date(per_day$date), cumsum(per_day$count), type = "s", lwd = 2, col = "#257de0",
      xlab = "", ylab = "", main = "Stars over time")
 ```
 

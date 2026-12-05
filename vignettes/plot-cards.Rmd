@@ -364,8 +364,9 @@ octocat <- collect_stats(user = "octocat", dir = NULL)
 plot_contributions_card(octocat, "octocat-contributions.svg")
 ```
 
-GitHub shows the traffic of a repository, and when each star came, only to its owner, so the
-cards of another user have no page views, clones or visitors, and the statistics card shows other
-figures and charts in their place. Without a token, GitHub answers 60 requests an hour, enough
-for the public statistics of about a dozen repositories; a token of yours allows 5,000 and adds
-the contributions, which GitHub gives only to requests with a token.
+GitHub shows the traffic of a repository only to its owner, so the cards of another user have no
+page views, clones or visitors, and the statistics card shows other figures and charts in their
+place. Without a token, GitHub answers 60 requests an hour, enough for the public statistics of a
+few repositories: each takes about four, and one with stars one more for every 30 weeks since it
+was created. A token of yours allows 5,000, and adds the contributions, which GitHub gives only to
+requests with a token.

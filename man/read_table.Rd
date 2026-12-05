@@ -16,7 +16,8 @@ A data frame, without rows when the file does not exist.
 }
 \description{
 Reads a table of the history from its CSV file in \code{dir}, with the columns and the
-types of the table.
+types of the table. The stars of a history from before rghcard 0.5.0, a row for each star, are
+counted per day, as \code{\link[=count_stars_per_day]{count_stars_per_day()}} does.
 }
 \examples{
 head(rghcard:::read_table(system.file("extdata", "example", package = "rghcard"), "views"))

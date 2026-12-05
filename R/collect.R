@@ -134,13 +134,14 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
                                            bytes = vapply(languages, as.numeric, 0, USE.NAMES = FALSE))
     }
     if (isTRUE(repos[[match(repo, repo_names)]]$stargazers_count > 0)) {
-      # the day of each star comes with GitHub's media type for it
-      stars <- gh_all("/repos/{owner}/{repo}/stargazers", owner = user, repo = repo,
-                      .accept = "application/vnd.github.star+json", token = token)
-      if (is.null(stars)) {
+      # the stars of each day, from GitHub's weekly history of them, which it gives to anyone: the
+      # time of each star it gives only to the owners, and not to every token of theirs
+      weeks <- gh_all("/repos/{owner}/{repo}/stargazers/history", owner = user, repo = repo,
+                      token = token)
+      if (is.null(weeks)) {
         stars_read <- FALSE
-      } else if (length(stars)) {
-        rows$stars[[repo]] <- data.frame(repo = repo, starred = chr(stars, "starred_at"))
+      } else {
+        rows$stars[[repo]] <- split_star_weeks(weeks, repo)
       }
     }
     for (release in gh_all("/repos/{owner}/{repo}/releases", owner = user, repo = repo,
@@ -175,6 +176,10 @@ collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
     warning("The token could not read the traffic of any repository: a fine-grained token needs ",
             "the permission Administration: Read-only, a classic one the repo scope.",
             call. = FALSE)
+  }
+  if (!stars_read) {
+    warning("GitHub did not give the star history of every repository, so the history keeps the ",
+            "stars of the collection before.", call. = FALSE)
   }
   contrib <- collect_contributions(user, contributions_token, include_private, include_forks, today)
   if (is.null(contrib)) {
@@ -548,13 +553,16 @@ get_example_stats <- function() {
 #'
 #' ## stars
 #'
-#' Each star of the repositories, identified by `repo` and `starred`. Replaced at each collection,
-#' and empty for another user, whose stars GitHub does not date.
+#' The stars of each repository per day, from GitHub's weekly history of them, which goes back to
+#' the day the repository was created: a row for each day with stars, identified by `repo` and
+#' `date`. Replaced at each collection. GitHub keeps only the stars still given, and counts these
+#' days a few hours behind UTC, so a star given early in a day in UTC can be on the day before.
 #'
 #' | Column | Type | What it holds |
 #' |---|---|---|
 #' | `repo` | text | The repository. |
-#' | `starred` | text | The time of the star. |
+#' | `date` | text | The day. |
+#' | `count` | number | The stars given that day. |
 #'
 #' ## profile
 #'
@@ -691,4 +699,33 @@ traffic_days <- function(days, repo) {
   if (!length(days)) return(NULL)
   data.frame(repo = repo, date = substr(chr(days, "timestamp"), 1, 10), count = num(days, "count"),
              uniques = num(days, "uniques"))
+}
+##########################################################################################
+# STAR DAYS
+##########################################################################################
+#' @title Split GitHub's weekly star history of a repository into days
+#' @description GitHub's star history of a repository has a record for each week since the
+#' repository was created: the time its Sunday begins, in UTC, and the stars of each of its days,
+#' from Sunday to Saturday. This turns the days with stars into rows of the history.
+#' @param weeks The answer of GitHub: a list of records with `week`, in seconds since 1970, and
+#'   `days`, seven numbers.
+#' @param repo The name of the repository.
+#' @return A data frame of `repo`, `date` and `count`, one row per day with stars, or `NULL` when
+#'   there are none.
+#' @keywords internal
+#' @examples
+#' weeks <- list(list(week = 1736035200, total = 1, days = list(0, 0, 0, 0, 1, 0, 0)),
+#'               list(week = 1735430400, total = 0, days = list(0, 0, 0, 0, 0, 0, 0)))
+#' rghcard:::split_star_weeks(weeks, "rwf")
+split_star_weeks <- function(weeks, repo) {
+  days <- bind(lapply(weeks, function(week) {
+    count <- as.numeric(unlist(week$days))
+    sunday <- as.Date(floor(as.numeric(week$week) / 86400), origin = "1970-01-01")
+    data.frame(date = format(sunday + seq_along(count) - 1), count = count)
+  }))
+  if (is.null(days)) return(NULL)
+  days <- days[days$count > 0, , drop = FALSE]
+  if (!nrow(days)) return(NULL)
+  days <- days[order(days$date), , drop = FALSE]
+  data.frame(repo = repo, date = days$date, count = days$count)
 }

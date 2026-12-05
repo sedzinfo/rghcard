@@ -14,7 +14,7 @@ A data frame of \code{date}, the first day of each month, and \code{value}.
 }
 \description{
 Counts the stars given up to the end of each of the 12 full months of the
-contributions card, from the time of each star.
+contributions card, from the stars of each day.
 }
 \examples{
 rghcard:::star_months(rghcard:::card_data(get_example_stats(), 30))

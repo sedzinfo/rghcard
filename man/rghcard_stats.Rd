@@ -171,11 +171,14 @@ identified by \code{repo} and \code{language}. Replaced at each collection.\tabu
 
 \subsection{stars}{
 
-Each star of the repositories, identified by \code{repo} and \code{starred}. Replaced at each collection,
-and empty for another user, whose stars GitHub does not date.\tabular{lll}{
+The stars of each repository per day, from GitHub's weekly history of them, which goes back to
+the day the repository was created: a row for each day with stars, identified by \code{repo} and
+\code{date}. Replaced at each collection. GitHub keeps only the stars still given, and counts these
+days a few hours behind UTC, so a star given early in a day in UTC can be on the day before.\tabular{lll}{
    Column \tab Type \tab What it holds \cr
    \code{repo} \tab text \tab The repository. \cr
-   \code{starred} \tab text \tab The time of the star. \cr
+   \code{date} \tab text \tab The day. \cr
+   \code{count} \tab number \tab The stars given that day. \cr
 }
 
 }

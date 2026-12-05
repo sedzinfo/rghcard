@@ -29,6 +29,23 @@ test_that("the history keeps its types through a CSV file", {
   unlink(dir, recursive = TRUE)
 })
 
+test_that("the stars of a history from before rghcard 0.5.0, a row each, are counted per day", {
+  dir <- tempfile()
+  dir.create(dir)
+  utils::write.csv(data.frame(repo = c("pkg", "web", "pkg", "pkg"),
+                              starred = c("2026-11-20T09:00:00Z", "2026-11-20T10:00:00Z",
+                                          "2025-03-01T10:00:00Z", "2025-03-01T22:00:00Z")),
+                   file.path(dir, "stars.csv"), row.names = FALSE)
+  expect_equal(read_table(dir, "stars"),
+               data.frame(repo = c("pkg", "pkg", "web"),
+                          date = c("2025-03-01", "2026-11-20", "2026-11-20"), count = c(2, 1, 1)))
+  # the empty one of a token that could not read the time of the stars
+  utils::write.csv(data.frame(repo = character(), starred = character()),
+                   file.path(dir, "stars.csv"), row.names = FALSE)
+  expect_equal(read_table(dir, "stars"), empty_table("stars"))
+  unlink(dir, recursive = TRUE)
+})
+
 test_that("read_stats() says where the statistics are missing", {
   expect_error(read_stats(file.path(tempdir(), "no-such-folder")), "collect_stats")
 })
