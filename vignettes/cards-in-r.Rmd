@@ -26,21 +26,9 @@ svg[role="img"] {
 The rghcard action draws the cards on GitHub's machines, with no R on your computer: [Get
 started](rghcard.html) sets it up. rghcard draws the same cards in R, on your computer, one
 function at a time, and you choose what goes into them and where they go. This article goes
-through it step by step, from installing rghcard to the cards on your profile. Its code runs as
-it is: copy it into the console of RStudio, Positron or R.
-
-## Install rghcard
-
-```{r install, eval = FALSE}
-install.packages("rghcard", repos = c(
-  "https://sedzinfo.r-universe.dev",
-  "https://cloud.r-project.org"
-))
-```
-
-This also installs the packages that rghcard needs: gh, which reads from GitHub, and rsvg, which
-turns a card into a PNG. The [README](https://github.com/sedzinfo/rghcard#installation) has the
-other ways to install it, and how to install R.
+through it step by step, from made-up statistics to the cards on your profile, once rghcard is
+installed as [Get started](rghcard.html#install-and-load-the-package) shows. Its code runs as it
+is: copy it into the console of RStudio, Positron or R.
 
 ## Try it with made-up statistics
 
@@ -76,7 +64,8 @@ view_card("rghcard-stats.svg")
 
 The Viewer shows it as a web page: sharp at any size, shrunk to fit the pane, and telling the
 value of each column and bar when you point at it. In R on its own, `view_card()` opens your web
-browser instead. The Plots pane shows the card as a picture, as a GitHub profile does:
+browser instead. The Plots pane shows the card as a picture, as a GitHub profile does, without
+the values:
 
 ```{r view-plots, eval = FALSE}
 view_card("rghcard-stats.svg", "plots")
@@ -92,16 +81,8 @@ view_card(stats_card(stats, file = NULL), "plots")
 
 ## The six cards
 
-Each card has its function, with its own key figures and charts:
-
-| Function | What the card shows |
-|-----|---------------|
-| `contributions_card()` | The contributions, commits and streaks of the user, and the languages they commit in. |
-| `stats_card()` | The stars, page views, clones, release downloads and GitHub Actions runs of their repositories. |
-| `activity_card()` | Their pull requests, issues, reviews and followers, and their contributions by type and by day of the week. |
-| `visitors_card()` | The unique visitors and cloners of the last 14 days, the sites that sent them and the pages they viewed. |
-| `actions_card()` | Their GitHub Actions runs: how many succeeded and failed, how long they took, and the busiest workflows. |
-| `code_card()` | The size of their code in each language, their largest repositories, their stars month by month, and their forks and watchers. |
+Each card has its function, which [Get started](rghcard.html#the-cards) lists with what the card
+shows:
 
 ```{r six, eval = FALSE}
 contributions_card(stats, "rghcard-contributions.svg")
@@ -118,7 +99,8 @@ code_card(stats, "rghcard-code.svg")
 ## Choose the charts
 
 Under its key figures, a card has one to three charts, which `panels` chooses. Any card can show
-any of the 23 charts, whichever card they come from. One chart takes the whole width of the card:
+any of the 23 charts, whichever card they come from; its key figures stay its own. One chart takes
+the whole width of the card:
 
 ```{r one, eval = FALSE}
 stats_card(stats, "rghcard-views.svg", panels = "views")
@@ -201,7 +183,8 @@ These options change a card:
 * `theme = "light"` draws the card in the colours of GitHub's light mode, and `"dark"`, the
   default, in those of its dark mode.
 * `days` sets the days of the page views, clones and runs of `stats_card()` and of the runs of
-  `actions_card()`: the last 30 by default.
+  `actions_card()`: the last 30 by default. [The days of the card](stats-card.html#the-days-of-the-card)
+  says which days those are.
 * `title` replaces the user name and the name of the card at the top left.
 * `width` is the width of the card in pixels, 900 by default; its height follows.
 
@@ -272,9 +255,10 @@ expires, create another the same way.
 
 A fine-grained token, such as the one of [the rghcard action](rghcard.html#on-your-github-profile),
 works too, with the permission *Administration: Read-only*, but GitHub then leaves out your
-private contributions, so the cards can count fewer contributions than your profile. The action
-keeps them: it reads the contributions with the token GitHub gives each workflow, which your
-computer does not have.
+private contributions, so the cards can count fewer contributions than your profile;
+`contributions_token` of `collect_stats()` then reads them with another token, such as a classic
+one. The action keeps them: it reads the contributions with the token GitHub gives each workflow,
+which your computer does not have.
 
 ### Collect your statistics
 
@@ -313,24 +297,11 @@ stats <- read_stats("rghcard-data")
 stats_card(stats, "rghcard-stats.svg", days = 90)
 ```
 
-Until the history has 90 days, the card covers the days it has, and says so. The rghcard action
-collects every week on GitHub's machines, so that no week is missed: [Get
-started](rghcard.html#on-your-github-profile) sets it up.
-
 ### Another user
 
-For another user, `collect_stats()` collects what GitHub shows to everyone with a token:
-repositories, stars, forks, languages, release downloads, GitHub Actions runs and contributions,
-but no page views, clones or visitors, nor when each star came. `dir = NULL` keeps nothing on
-disk:
-
-```{r octocat, eval = FALSE}
-octocat <- collect_stats(user = "octocat", dir = NULL)
-view_card(stats_card(octocat, file = NULL))
-```
-
-[Cards from a user name](user-cards.html) goes through it, with what a user name brings without
-a token, and a Shiny app that draws the card of any user name.
+`collect_stats(user = "octocat")` collects the statistics of another user, without their page
+views and clones. [Cards from a user name](user-cards.html) goes through it, with what a user
+name brings without a token, and a Shiny app that draws the card of any user name.
 
 ## Charts of your own
 

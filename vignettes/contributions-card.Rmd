@@ -48,10 +48,6 @@ contributions_card(stats, "rghcard-contributions.svg")
 show_card(stats)
 ```
 
-In an SVG shown in a web page, as here, each column and bar tells its month or name and its value
-when you point at it. A GitHub profile shows the card as an image, and so without that, as does a
-PNG.
-
 ## What counts as a contribution
 
 GitHub counts each of these as a contribution, on the day it happened in UTC time:
@@ -82,7 +78,7 @@ covers under it:
 | Current streak | The days in a row with at least one contribution, up to the day of the collection. |
 | Longest streak | The most days in a row with at least one contribution, since the user joined GitHub. |
 
-Numbers from 1,000 on are rounded: 4.1K is about 4,100.
+Numbers from 1,000 on are rounded, on this card and the others: 4.1K is about 4,100.
 
 **Last 12 months.** For statistics collected on 3 December 2026, the 12 months are December 2025
 to November 2026, the months of the chart under it. The number differs from the contributions
@@ -111,8 +107,7 @@ longest, both show the same days.
 The card has up to three charts, side by side. By default:
 
 * `"contributions"`: the contributions of each of the 12 full months before the month of the
-  collection, as columns. The busiest month has its number over its column, and the first and the
-  last month are under the axis.
+  collection, as columns like those of [the statistics card](stats-card.html#the-charts).
 * `"commit_languages"`: the commits per language, as a ring. The commits in a repository count for
   its main language, the language that GitHub detects for most of its code: a commit to an R
   package counts for R, even when it changed only the README. The ring has five languages at
@@ -122,11 +117,9 @@ The card has up to three charts, side by side. By default:
   the colour, the name and the share of each language, in the order of the ring, and the middle
   of the ring the total.
 * `"languages"`: how many repositories of the user have each main language, in the same kind of
-  ring, as on the statistics card.
+  ring.
 
-`panels` chooses one to three charts, from these and those of [the statistics
-card](stats-card.html#the-charts) and [the other cards](more-cards.html), which [Draw the cards in
-R](cards-in-r.html#choose-the-charts) lists in one table. The fewer, the wider:
+`panels` chooses others, from these and [those of every card](cards-in-r.html#choose-the-charts):
 
 ```{r panels, eval = FALSE}
 contributions_card(stats, "rghcard-contributions.svg",
@@ -139,8 +132,8 @@ show_card(stats, panels = c("contributions", "top_starred"))
 
 ## Theme, title and size
 
-`theme`, `title`, `width` and `file` work as on [the statistics
-card](stats-card.html#theme-title-and-size):
+`theme`, `title` and `width` work as on [every card](cards-in-r.html#theme-days-title-and-size),
+and so does `file`, which [chooses the format](cards-in-r.html#svg-png-or-svg-code):
 
 ```{r light, eval = FALSE}
 contributions_card(stats, "rghcard-contributions-light.svg",
@@ -158,11 +151,8 @@ the contribution graph of the profile, so the two show the same numbers. The API
 token but none without one: without a token, `collect_stats()` keeps the contributions, the
 commits and their types of the last collection that had one.
 
-The API gives the contributions as the token sees them. The token of a GitHub Actions workflow,
-with which the rghcard action reads them, sees the profile as others see it: the private
-contributions as bare numbers, when the profile shows them. A fine-grained token of the user
-that reads only the traffic leaves the private contributions out, and `contributions_token` of
-`collect_stats()` chooses another token.
+The API gives the contributions as the token sees them, so the private ones depend on [the
+token](cards-in-r.html#a-token).
 
 Each collection reads them whole, since the user joined GitHub, and replaces three tables of the
 history: `contributions`, one row per day,

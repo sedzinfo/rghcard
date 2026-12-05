@@ -21,8 +21,9 @@ columns_svg(data, x, w, col, unit, by = "day")
 SVG code, a character string.
 }
 \description{
-Draws a column chart: a hairline grid, columns with rounded tops and square feet,
-2 pixels apart, the busiest day or month labelled, and the first and the last under the axis;
+Draws a column chart: a hairline grid at whole numbers, columns with rounded tops
+and square feet, 2 pixels apart, the busiest day or month labelled, and the first and the last
+under the axis;
 or, for named columns such as the days of the week, each name under its column.
 Each column has its day or month and its value as a tooltip, where the SVG itself is shown, not
 a PNG of it.

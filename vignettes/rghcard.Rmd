@@ -23,10 +23,7 @@ svg[role="img"] {
 }
 ```
 
-rghcard draws cards for a GitHub profile: the contributions card, with the contributions,
-commits and streaks of a user, and the statistics card, with the stars, page views, clones,
-release downloads and GitHub Actions runs of their repositories; and four cards that take a
-closer look, at their activity, their visitors, their GitHub Actions runs and their code. This
+rghcard draws six cards of a GitHub user and their repositories, for their GitHub profile. This
 article starts from made-up statistics, so that everything in it runs without a token, and ends
 with the cards on your own profile. [Draw the cards in R](cards-in-r.html) goes through drawing
 them on your computer, step by step. [The contributions card](contributions-card.html), [The
@@ -42,6 +39,10 @@ install.packages("rghcard", repos = c(
 ))
 ```
 
+This also installs the packages that rghcard needs: gh, which reads from GitHub, and rsvg, which
+turns a card into a PNG. The [README](https://github.com/sedzinfo/rghcard#installation) has the
+other ways to install it, and how to install R.
+
 ```{r library}
 library(rghcard)
 ```
@@ -56,7 +57,19 @@ stats <- example_stats()
 stats
 ```
 
-`contributions_card()` draws their contributions, as an SVG or a PNG file:
+Each card has its function, with its own key figures and charts:
+
+| Function | What the card shows |
+|-----|---------------|
+| `contributions_card()` | The contributions, commits and streaks of the user, and the languages they commit in. |
+| `stats_card()` | The stars, page views, clones, release downloads and GitHub Actions runs of their repositories. |
+| `activity_card()` | Their pull requests, issues, reviews and followers, and their contributions by type and by day of the week. |
+| `visitors_card()` | The unique visitors and cloners of the last 14 days, the sites that sent them and the pages they viewed. |
+| `actions_card()` | Their GitHub Actions runs: how many succeeded and failed, how long they took, and the busiest workflows. |
+| `code_card()` | The size of their code in each language, their largest repositories, their stars month by month, and their forks and watchers. |
+
+`contributions_card()` draws their contributions, as an SVG or a PNG file, and [The contributions
+card](contributions-card.html) explains each of its numbers and charts:
 
 ```{r contributions, eval = FALSE}
 contributions_card(stats, "contributions.svg")
@@ -66,12 +79,8 @@ contributions_card(stats, "contributions.svg")
 show_card(contributions_card, stats)
 ```
 
-Its key figures are the contributions since joining GitHub and in the last 12 months, the
-commits, and the current and the longest streak of days with contributions. Under them are the
-contributions per month and the languages by commits and by repositories. [The contributions
-card](contributions-card.html) explains each of them.
-
-`stats_card()` draws the statistics of their repositories:
+`stats_card()` draws the statistics of their repositories, and [The statistics
+card](stats-card.html) explains them:
 
 ```{r stats, eval = FALSE}
 stats_card(stats, "stats.svg")
@@ -81,63 +90,13 @@ stats_card(stats, "stats.svg")
 show_card(stats_card, stats)
 ```
 
-Its key figures are the repositories and their stars, the page views and clones of the last 30
-days, the downloads of release files and the GitHub Actions runs. Under them are the page views
-and clones per day, with the busiest day labelled, and the most viewed repositories. [The
-statistics card](stats-card.html) explains each of them, and how to choose other charts and
-another period.
-
-In an SVG shown in a web page, as here, each column and bar tells its value when you point at
-it. `view_card()` shows a card that way in the Viewer pane of RStudio or Positron, and as a
-picture in the Plots pane:
-
-```{r view, eval = FALSE}
-view_card("stats.svg")
-view_card("stats.svg", "plots")
-```
-
-Four more cards take a closer look, each with its own key figures and charts:
-
-* `activity_card()`: the pull requests, issues, reviews and new repositories of the user, their
-  followers, their contributions by type and by day of the week, and the repositories they commit
-  to most.
-* `visitors_card()`: the unique visitors and cloners of their repositories in the last 14 days,
-  the sites that sent them and the pages they viewed.
-* `actions_card()`: their GitHub Actions runs, how many succeeded and failed, how long they took
-  and the busiest workflows.
-* `code_card()`: the size of their code in each language, their largest repositories, their stars
-  month by month, and their forks and watchers.
-
-```{r activity, eval = FALSE}
-activity_card(stats, "activity.svg")
-```
-
-```{r activity-show, echo = FALSE}
-show_card(activity_card, stats)
-```
-
-[More cards](more-cards.html) shows the four and explains each of their numbers and charts. Any
-card can also show the charts of any other.
-
-## Dark or light
-
-`theme = "light"` draws a card in the colours of GitHub's light mode:
-
-```{r light, eval = FALSE}
-contributions_card(stats, "contributions-light.svg", theme = "light")
-```
-
-```{r light-show, echo = FALSE}
-show_card(contributions_card, stats, theme = "light")
-```
-
-On a GitHub profile, a `<picture>` element shows each reader the card of their mode (see
-[On your GitHub profile](#on-your-github-profile)).
+[More cards](more-cards.html) shows the other four, and [Draw the cards in
+R](cards-in-r.html#see-the-card) how `view_card()` shows a card in RStudio or Positron.
 
 ## Your own statistics
 
-`collect_stats()` reads the statistics of the repositories you own and your contributions, and
-adds them to a history of CSV files, in `rghcard-data/` by default:
+`collect_stats()` reads the statistics of the repositories you own and your contributions, with a
+token of yours, and keeps them as a history of CSV files, in `rghcard-data/` by default:
 
 ```{r collect, eval = FALSE}
 stats <- collect_stats()
@@ -145,50 +104,9 @@ contributions_card(stats, "rghcard-contributions.svg")
 stats_card(stats, "rghcard-stats.svg")
 ```
 
-GitHub shows the page views and clones of a repository only to those who can push to it, so
-`collect_stats()` reads them with a token of yours, which the gh package finds in the `GITHUB_PAT`
-environment variable or in the git credential store; [Draw the cards in
-R](cards-in-r.html#a-token) shows how to put one there. A fine-grained token needs the permission
-*Administration: Read-only*, a classic one the `repo` scope. A fine-grained token, though, leaves
-out your private contributions, which your profile may show as bare numbers: `contributions_token`
-reads them with another token, such as a classic one. The rghcard action reads them with the token
-of its workflow, which sees your profile as others see it.
-
-GitHub keeps the traffic for 14 days, so run `collect_stats()` at least once a week: each run adds
-the new days to the history, and the card can then cover more than 14 days. `read_stats()` reads
-the history again, without asking GitHub:
-
-```{r read, eval = FALSE}
-stats <- read_stats("rghcard-data")
-```
-
-The history has a table for each kind of statistic, each a CSV file: `repos` (stars, forks,
-watchers, open issues, size, language and last push of each repository on each day of
-collection), `views` and `clones` (per repository and day), `traffic`, `referrers` and `pages`
-(the totals, the referring sites and the most viewed pages of the 14 days that GitHub gives, on
-each day of collection), `releases` (downloads of each release file), `actions` (one row per
-run), `languages` (the bytes of code of each repository in each language), `stars` (the time of
-each star), `profile` (the followers, and the users followed, on each day of collection),
-`contributions` (per day since joining GitHub), `commits` (per repository and year) and
-`contribution_types` (per year and type). The help page of `collect_stats()` describes each.
-Each collection reads the contributions, the commits and their types whole, from GitHub's
-GraphQL API, which answers any token but none without one.
-
-Private repositories and forks are left out, since the cards and their history are usually
-public; `include_private = TRUE` and `include_forks = TRUE` bring them in.
-
-For another user, `collect_stats()` collects the public statistics only: repositories, stars,
-forks, languages, release downloads, GitHub Actions runs and contributions. Their statistics card
-then shows other figures and charts, which [The statistics card](stats-card.html#without-traffic)
-shows, and [Cards from a user name](user-cards.html) draws the cards of any user from their user
-name, in R or in a Shiny app.
-
-```{r octocat, eval = FALSE}
-# dir = NULL keeps nothing on disk
-octocat <- collect_stats(user = "octocat", dir = NULL)
-contributions_card(octocat, "octocat-contributions.svg")
-stats_card(octocat, "octocat-stats.svg")
-```
+[Draw the cards in R](cards-in-r.html#your-own-statistics) goes through it: the token, the
+history that keeps the traffic beyond the 14 days that GitHub keeps, and charts of your own from
+it. [Cards from a user name](user-cards.html) draws the cards of any other user.
 
 ## On your GitHub profile
 
@@ -211,9 +129,9 @@ use_rghcard_action("path/to/your/profile/repository")
 2. In the profile repository, *Settings > Secrets and variables > Actions > New repository
    secret*: name it `RGHCARD_TOKEN` and paste the token.
 3. Commit and push the workflow, then run it once: *Actions > rghcard > Run workflow*.
-4. Add the cards you want to `README.md`, each in a `<picture>` like these two; the other cards
-   are `activity`, `visitors`, `actions` and `code`, and `use_rghcard_action()` prints the code
-   of every card it draws:
+4. Add the cards you want to `README.md`, each in a `<picture>` like these two, which shows each
+   reader the card of their mode, dark or light; the other cards are `activity`, `visitors`,
+   `actions` and `code`, and `use_rghcard_action()` prints the code of every card it draws:
 
    ```html
    <picture>

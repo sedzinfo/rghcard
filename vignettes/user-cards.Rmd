@@ -34,7 +34,7 @@ from GitHub and draws them, in a few lines of R. This article shows how, for you
 anyone's: in the console, in a function of your own and in a Shiny app, where anyone can type a
 user name and see the card.
 
-[Draw the cards in R](cards-in-r.html#install-rghcard) installs rghcard. The cards in this
+[Get started](rghcard.html#install-and-load-the-package) installs rghcard. The cards in this
 article are those of `example-user`, the made-up user of `example_stats()`, so that the article
 runs without asking GitHub; a user name brings cards like them.
 
@@ -53,14 +53,12 @@ show_card(stats_card)
 
 `collect_stats()` reads the statistics of the user from GitHub, and `dir = NULL` keeps nothing on
 disk. `stats_card()` draws the statistics card, and `file = NULL` returns it as SVG code instead
-of a file. `view_card()` shows it in the Viewer pane of RStudio or Positron, or in your web
-browser elsewhere, and `view_card(..., "plots")` in the Plots pane. To ask for the user name as
+of a file, which `view_card()` [shows](cards-in-r.html#see-the-card). To ask for the user name as
 the code runs, write `user <- readline("GitHub user name: ")` instead.
 
-The card shows the repositories of the user, their stars and forks, the downloads of their
-release files and their GitHub Actions runs, with the runs per day, the most starred repositories
-and the languages. The page views and the clones are missing: GitHub shows them only to the
-owner of the repositories, which the next section explains.
+The page views and the clones are missing, and the card shows [other figures and
+charts](stats-card.html#without-traffic) in their place: GitHub shows them only to the owner of
+the repositories, which the next section explains.
 
 ## What a user name brings
 
@@ -111,8 +109,9 @@ for (card in list(stats_card, contributions_card, activity_card,
 }
 ```
 
-The visitors card is left out: it draws the traffic, which only the user's own token reads.
-[More cards](more-cards.html) explains each card.
+The visitors card is left out: it draws the traffic, which only the user's own token reads. For
+your own user name, add `visitors_card` to the list. [More cards](more-cards.html) explains each
+card.
 
 ## A function of your own
 

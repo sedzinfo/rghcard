@@ -10,10 +10,14 @@
   your own and in a Shiny app where anyone types a user name and sees the card, with what a user
   name brings without a token, with one, and with the user's own.
 * A new article, [Draw the cards in R](https://sedzinfo.github.io/rghcard/articles/cards-in-r.html),
-  goes through drawing the cards on your own computer, step by step: installing rghcard, trying
-  the cards on made-up statistics, seeing them in the Viewer or the Plots pane, a token for
-  your own statistics, choosing the charts from all 23, the formats, keeping the history, charts
-  of your own from it with base R, and the cards on your profile without the GitHub Action.
+  goes through drawing the cards on your own computer, step by step: trying the cards on
+  made-up statistics, seeing them in the Viewer or the Plots pane, a token for your own
+  statistics, choosing the charts from all 23, the formats, keeping the history, charts of your
+  own from it with base R, and the cards on your profile without the GitHub Action.
+* The articles say each thing once and link to it from the others: installing rghcard and the
+  table of the six cards are in Get started; seeing a card, the token, the options, the formats
+  and the history in Draw the cards in R; what a token brings in Cards from a user name; and the
+  language rings in The contributions card.
 * The help pages show their links, code and lists, where they showed the Markdown they are
   written in, such as `[collect_stats()]` and backticks.
 * When GitHub refuses a token, `collect_stats()` gives the pages of both kinds of token,

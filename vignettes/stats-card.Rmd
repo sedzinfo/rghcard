@@ -47,10 +47,6 @@ stats_card(stats, "rghcard-stats.svg")
 show_card(stats)
 ```
 
-In an SVG shown in a web page, as here, each column and bar tells its day or name and its value
-when you point at it. A GitHub profile shows the card as an image, and so without that, as does a
-PNG.
-
 ## The key figures
 
 The row under the title has the key figures, each with its name above the number and what it
@@ -65,11 +61,12 @@ covers under it:
 | Release downloads | The downloads of the files of their releases, since each was published. |
 | Actions runs | The GitHub Actions runs of their workflows, in the days of the card. |
 
-Release downloads and Actions runs appear only when the user has releases or runs. Numbers from
-1,000 on are rounded: 1.4K is about 1,400, and 12K about 12,000. Private repositories and forks
-are left out unless `collect_stats()` was asked for them, with `include_private = TRUE` and
-`include_forks = TRUE`; the line under Repositories then says "public and private". A repository
-that was deleted or made private since is left out of every figure and chart.
+Release downloads and Actions runs appear only when the user has releases or runs, and numbers
+from 1,000 on are rounded, as on [every card](contributions-card.html#the-key-figures). Private
+repositories and forks are left out unless [`collect_stats()` was asked for
+them](cards-in-r.html#collect-your-statistics); the line under Repositories then says "public and
+private". A repository that was deleted or made private since is left out of every figure and
+chart.
 
 ## The days of the card
 
@@ -78,10 +75,9 @@ on the last full day, the day before the collection: GitHub is still counting th
 collection, so its numbers would look low. The dates at the top right of the card are the first
 and the last day.
 
-GitHub keeps the page views and clones for 14 days only. The card covers more days because
-`collect_stats()` keeps them in its history: run at least once a week, it misses no day. Until the
-history is as long as `days`, the card covers the days it has, and says so: "last 14 days" after
-the first collection.
+GitHub keeps the page views and clones for 14 days only, so the card covers more days only from
+[the history](cards-in-r.html#keep-the-history). Until the history is as long as `days`, the card
+covers the days it has, and says so: "last 14 days" after the first collection.
 
 GitHub counts the traffic in UTC days, and for some repositories it is a day behind the others. A
 day at either end of the history with the traffic of half as many repositories as the day next
@@ -97,7 +93,7 @@ show_card(stats, days = 14)
 
 ## The charts
 
-The card has up to three charts, side by side. `panels` chooses them, from:
+The charts of the statistics card are:
 
 * `"views"`, `"clones"` and `"actions"`: the page views, clones or GitHub Actions runs of each
   day, as columns. The busiest day has its number over its column, and the first and the last day
@@ -105,18 +101,13 @@ The card has up to three charts, side by side. `panels` chooses them, from:
 * `"top_viewed"` and `"top_cloned"`: the five repositories with the most page views or clones in
   the days of the card, as bars, the largest first, with the number at the end of each bar.
 * `"top_starred"`: the five repositories with the most stars.
-* `"languages"`: how many repositories have each main language, the language that GitHub detects
-  for most of the code of a repository, as a ring with a legend of the shares: five languages at
-  most, and the rest together as "Other", each in the colour that GitHub gives the language.
-  Repositories without code in a language that GitHub knows are left out. [The contributions
-  card](contributions-card.html#the-charts) has the same kind of ring for the commits.
-* `"contributions"` and `"commit_languages"`: the charts of [the contributions
-  card](contributions-card.html), and those of the other cards, which [More
-  cards](more-cards.html) lists. [Draw the cards in R](cards-in-r.html#choose-the-charts) has all
-  23 in one table.
+* `"languages"`: how many repositories have each main language, as a ring like the one of [the
+  contributions card](contributions-card.html#the-charts) for the commits. Repositories without
+  code in a language that GitHub knows are left out.
 
 By default the card shows the page views and the clones per day, and the most viewed
-repositories. It fits one to three charts; the fewer, the wider:
+repositories. `panels` chooses others, from these and [those of every
+card](cards-in-r.html#choose-the-charts):
 
 ```{r panels, eval = FALSE}
 stats_card(stats, "rghcard-stats.svg",
@@ -143,10 +134,9 @@ head(stats$clones)
 
 ## Without traffic
 
-GitHub shows the page views and clones of a repository only to those who can push to it, so
-`collect_stats()` reads them only with a token of the user. For another user, or without such a
-token, the card shows the forks instead of the page views and clones, and the GitHub Actions
-runs, the most starred repositories and the languages as its charts:
+Without the page views and clones, which only [a token of the
+user](user-cards.html#what-a-user-name-brings) reads, the card shows the forks in their place, and
+the GitHub Actions runs, the most starred repositories and the languages as its charts:
 
 ```{r public, eval = FALSE}
 # dir = NULL keeps nothing on disk
@@ -166,15 +156,8 @@ runs is shorter: one collection reads the runs of the last 14 days.
 
 ## Theme, title and size
 
-* `theme = "light"` draws the card in the colours of GitHub's light mode, and `"dark"`, the
-  default, in those of its dark mode. On a GitHub profile, a `<picture>` element shows each reader
-  the card of their mode (see [Get started](rghcard.html#on-your-github-profile)).
-* `title` replaces the user name and the name of the card at the top left.
-* `width` is the width of the card in pixels, 900 by default; its height follows. A PNG has twice
-  as many pixels, so that it stays sharp on high-resolution screens.
-* `file` names the file: an `.svg`, sharp at any size and with the tooltips where a web page shows
-  it, or a `.png`, for places that take no SVG files. `file = NULL` returns the SVG code, which is
-  how this article puts the cards in the page.
+`theme`, `title` and `width` work as on [every card](cards-in-r.html#theme-days-title-and-size),
+and so does `file`, which [chooses the format](cards-in-r.html#svg-png-or-svg-code):
 
 ```{r light, eval = FALSE}
 stats_card(stats, "rghcard-stats-light.svg", theme = "light",

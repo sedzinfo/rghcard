@@ -111,8 +111,7 @@ card says under its charts. The charts are:
 
 The history keeps the referring sites and the pages of each collection, in the `referrers` and
 `pages` tables, so it can show how they change beyond the 14 days. Like the page views, all of
-this needs a token of the user, and the names of the visitors are never collected: GitHub does
-not give them.
+this needs [a token of the user](user-cards.html#what-a-user-name-brings).
 
 ## The GitHub Actions card
 
@@ -182,9 +181,8 @@ show_card(code_card, stats)
 GitHub counts the code of each language as in the language bar of a repository: without
 documentation, vendored and generated files. The charts are:
 
-* `"code_languages"`: the bytes of code per language, as a ring with a legend of the shares, five
-  languages at most and the rest together as "Other", each in the colour that GitHub gives the
-  language. The rings of the contributions card count repositories and commits; this one counts
+* `"code_languages"`: the bytes of code per language, as a ring like those of [the contributions
+  card](contributions-card.html#the-charts). Those count repositories and commits; this one counts
   the code itself, so a large repository counts more than a small one.
 * `"stars_history"`: the stars at the end of each of the 12 full months before the collection, as
   columns. GitHub keeps the time of the stars still given, so a star taken back is gone from every
@@ -193,24 +191,12 @@ documentation, vendored and generated files. The charts are:
 * `"top_forked"` and `"top_watched"`: the five repositories with the most forks or watchers, which
   can take the place of one of the others.
 
-## Charts of other cards
+## Other charts, theme and size
 
-Any card can show the charts of any other: `panels` chooses one to three of all of them. The
-statistics card lists [its charts](stats-card.html#the-charts), the contributions card
-[its own](contributions-card.html#the-charts), and [Draw the cards in
-R](cards-in-r.html#choose-the-charts) all 23 in one table:
-
-```{r mixed, eval = FALSE}
-activity_card(stats, "rghcard-activity.svg",
-              panels = c("contribution_types", "code_languages"))
-```
-
-```{r mixed-show, echo = FALSE}
-show_card(activity_card, stats, panels = c("contribution_types", "code_languages"))
-```
-
-The key figures stay those of the card. `theme`, `title` and `width` work as for the statistics
-card, which [explains them](stats-card.html#theme-title-and-size):
+`panels` gives these cards other charts, from [those of every
+card](cards-in-r.html#choose-the-charts). `theme`, `title` and `width` work as on [every
+card](cards-in-r.html#theme-days-title-and-size), and so does `file`, which [chooses the
+format](cards-in-r.html#svg-png-or-svg-code):
 
 ```{r light, eval = FALSE}
 code_card(stats, "rghcard-code-light.svg", theme = "light",
