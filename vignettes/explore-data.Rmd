@@ -76,12 +76,15 @@ repos <- repos[order(repos$stars, decreasing = TRUE), ]
 repos[, c("repo", "stars", "forks", "watchers", "open_issues", "language")]
 ```
 
-The first `par()` sets quieter axes, grey and without a box, which stay for the other charts of
-this article:
+The ten with the most stars, as bars. The first `par()` sets quieter axes, grey and without a
+box, which stay for the other charts of this article, and the second leaves room on the left for
+the longest name:
 
 ```{r stars-chart, fig.height = 3.2, fig.alt = "Bars of the stars of each repository of example-user: tidysurvey 48, plotkit 23, shiny-weather 12, workshop-2026 7, pyscripts 5, thesis 3, website 2 and dotfiles 1."}
-par(las = 1, bty = "n", fg = "#c2c2c2", col.axis = "#666666", mar = c(2.5, 8, 2, 1))
-barplot(rev(repos$stars), names.arg = rev(repos$repo), horiz = TRUE, space = 0.5,
+top <- head(repos, 10)
+par(las = 1, bty = "n", fg = "#c2c2c2", col.axis = "#666666")
+par(mar = c(2.5, max(nchar(top$repo)) / 2 + 1, 2, 1))
+barplot(rev(top$stars), names.arg = rev(top$repo), horiz = TRUE, space = 0.5,
         col = "#257de0", border = NA, main = "Stars per repository")
 ```
 
@@ -120,7 +123,7 @@ stats$traffic[, c("repo", "views", "visitors", "clones", "cloners")]
 
 `referrers` has the ten sites that sent the most visitors to each repository in the 14 days that
 GitHub keeps, on each day of collection. The sites of the last collection, summed over the
-repositories:
+repositories, and the ten that sent the most as bars:
 
 ```{r referrers}
 latest <- stats$referrers[stats$referrers$fetched == max(stats$referrers$fetched), ]
@@ -130,8 +133,9 @@ sites
 ```
 
 ```{r referrers-chart, fig.height = 2.8, fig.alt = "Bars of the page views that each site sent in the last 14 days: google.com 103, github.com 67, example-user.r-universe.dev 22, stackoverflow.com 9, fosstodon.org 6 and duckduckgo.com 5."}
-par(mar = c(2.5, 13, 2, 1))
-barplot(rev(sites$count), names.arg = rev(sites$referrer), horiz = TRUE, space = 0.5,
+top <- head(sites, 10)
+par(mar = c(2.5, max(nchar(top$referrer)) / 2 + 1, 2, 1))
+barplot(rev(top$count), names.arg = rev(top$referrer), horiz = TRUE, space = 0.5,
         col = "#257de0", border = NA, main = "Page views per referring site")
 ```
 
@@ -182,7 +186,7 @@ stats$contribution_types
 ## Code and commits
 
 `languages` has the bytes of code of each repository in each language, as the language bar of a
-repository counts them. Their sum per language, in kilobytes:
+repository counts them. Their sum per language, in kilobytes, and the ten largest as bars:
 
 ```{r languages}
 code <- aggregate(bytes ~ language, data = stats$languages, FUN = sum)
@@ -192,8 +196,9 @@ code
 ```
 
 ```{r languages-chart, fig.height = 3.6, fig.alt = "Bars of the code of example-user per language, in kilobytes: R 748, TeX 244, HTML 61, Python 42, C++ 38, JavaScript 18, Shell 9, SCSS 8, CSS 4 and Vim Script 3."}
-par(mar = c(2.5, 7, 2, 1))
-barplot(rev(code$kilobytes), names.arg = rev(code$language), horiz = TRUE, space = 0.5,
+top <- head(code, 10)
+par(mar = c(2.5, max(nchar(top$language)) / 2 + 1, 2, 1))
+barplot(rev(top$kilobytes), names.arg = rev(top$language), horiz = TRUE, space = 0.5,
         col = "#257de0", border = NA, main = "Code per language, in kilobytes")
 ```
 

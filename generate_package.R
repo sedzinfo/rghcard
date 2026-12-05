@@ -26,7 +26,7 @@ install()
 library(rghcard)
 
 test()
-pkgdown::build_site(getwd())
+pkgdown::build_site(getwd(), lazy = TRUE)
 system("R CMD Rd2pdf . --force --no-preview --output=rghcard.pdf")
 if (.Platform$OS.type == "windows") shell.exec("rghcard.pdf") else system("evince rghcard.pdf")
 system("R CMD build .")
