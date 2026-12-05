@@ -10,8 +10,8 @@ vignette: >
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%")
-# a card in the page, as an SVG that scales with it: what contributions_card() writes to a file
-show_card <- function(...) knitr::raw_html(rghcard::contributions_card(..., file = NULL))
+# a card in the page, as an SVG that scales with it: what plot_contributions_card() writes to a file
+show_card <- function(...) knitr::raw_html(rghcard::plot_contributions_card(..., file = NULL))
 ```
 
 ```{css, echo = FALSE}
@@ -33,15 +33,15 @@ explain the others.
 
 ```{r library}
 library(rghcard)
-stats <- example_stats()
+stats <- get_example_stats()
 ```
 
-`example_stats()` returns the made-up statistics of a user named `example-user`, who joined
+`get_example_stats()` returns the made-up statistics of a user named `example-user`, who joined
 GitHub on 14 March 2019 and whose statistics were collected on 3 December 2026, so that this
-article runs without a token. `contributions_card()` draws their card, as an SVG or a PNG file:
+article runs without a token. `plot_contributions_card()` draws their card, as an SVG or a PNG file:
 
 ```{r card, eval = FALSE}
-contributions_card(stats, "rghcard-contributions.svg")
+plot_contributions_card(stats, "rghcard-contributions.svg")
 ```
 
 ```{r card-show, echo = FALSE}
@@ -122,8 +122,8 @@ The card has up to three charts, side by side. By default:
 `panels` chooses others, from these and [those of every card](cards-in-r.html#choose-the-charts):
 
 ```{r panels, eval = FALSE}
-contributions_card(stats, "rghcard-contributions.svg",
-                   panels = c("contributions", "top_starred"))
+plot_contributions_card(stats, "rghcard-contributions.svg",
+                        panels = c("contributions", "top_starred"))
 ```
 
 ```{r panels-show, echo = FALSE}
@@ -136,8 +136,8 @@ show_card(stats, panels = c("contributions", "top_starred"))
 and so does `file`, which [chooses the format](cards-in-r.html#svg-png-or-svg-code):
 
 ```{r light, eval = FALSE}
-contributions_card(stats, "rghcard-contributions-light.svg",
-                   theme = "light")
+plot_contributions_card(stats, "rghcard-contributions-light.svg",
+                        theme = "light")
 ```
 
 ```{r light-show, echo = FALSE}

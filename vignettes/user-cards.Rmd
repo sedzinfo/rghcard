@@ -11,9 +11,9 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%")
 library(rghcard)
-# the cards of this article: those of the made-up user of example_stats(), as a user name brings
+# the cards of this article: those of the made-up user of get_example_stats(), as a user name brings
 # them, without the traffic and the time of each star, which GitHub gives only to the owner
-stats <- example_stats()
+stats <- get_example_stats()
 for (name in c("views", "clones", "traffic", "referrers", "pages", "stars")) {
   stats[[name]] <- stats[[name]][0, ]
 }
@@ -35,7 +35,7 @@ anyone's: in the console, in a function of your own and in a Shiny app, where an
 user name and see the card.
 
 [Get started](rghcard.html#install-and-load-the-package) installs rghcard. The cards in this
-article are those of `example-user`, the made-up user of `example_stats()`, so that the article
+article are those of `example-user`, the made-up user of `get_example_stats()`, so that the article
 runs without asking GitHub; a user name brings cards like them.
 
 ## A user name in, a card out
@@ -44,17 +44,17 @@ runs without asking GitHub; a user name brings cards like them.
 library(rghcard)
 user <- "octocat"   # your GitHub user name
 stats <- collect_stats(user = user, dir = NULL)
-view_card(stats_card(stats, file = NULL))
+view_card(plot_stats_card(stats, file = NULL))
 ```
 
 ```{r first-show, echo = FALSE}
-show_card(stats_card)
+show_card(plot_stats_card)
 ```
 
 `collect_stats()` reads the statistics of the user from GitHub, and `dir = NULL` keeps nothing on
-disk. `stats_card()` draws the statistics card, and `file = NULL` returns it as SVG code instead
-of a file, which `view_card()` [shows](cards-in-r.html#see-the-card). To ask for the user name as
-the code runs, write `user <- readline("GitHub user name: ")` instead.
+disk. `plot_stats_card()` draws the statistics card, and `file = NULL` returns it as SVG code
+instead of a file, which `view_card()` [shows](cards-in-r.html#see-the-card). To ask for the
+user name as the code runs, write `user <- readline("GitHub user name: ")` instead.
 
 The page views and the clones are missing, and the card shows [other figures and
 charts](stats-card.html#without-traffic) in their place: GitHub shows them only to the owner of
@@ -85,11 +85,11 @@ out. [A token](cards-in-r.html#a-token) takes a minute to make and save, once, a
 package finds it by itself after that. With it, the contributions card draws too:
 
 ```{r contributions, eval = FALSE}
-view_card(contributions_card(stats, file = NULL))
+view_card(plot_contributions_card(stats, file = NULL))
 ```
 
 ```{r contributions-show, echo = FALSE}
-show_card(contributions_card)
+show_card(plot_contributions_card)
 ```
 
 For your own user name, your own token brings everything: `collect_stats()` without `user` reads
@@ -103,28 +103,28 @@ One collection is enough for every card. In the Plots pane, its arrows go from o
 next:
 
 ```{r every, eval = FALSE}
-for (card in list(stats_card, contributions_card, activity_card,
-                  actions_card, code_card)) {
+for (card in list(plot_stats_card, plot_contributions_card, plot_activity_card,
+                  plot_actions_card, plot_code_card)) {
   view_card(card(stats, file = NULL), "plots")
 }
 ```
 
 The visitors card is left out: it draws the traffic, which only the user's own token reads. For
-your own user name, add `visitors_card` to the list. [More cards](more-cards.html) explains each
-card.
+your own user name, add `plot_visitors_card` to the list. [More cards](more-cards.html) explains
+each card.
 
 ## A function of your own
 
 A function of a few lines turns a user name into a card:
 
 ```{r function, eval = FALSE}
-user_card <- function(user, card = stats_card, ...) {
+user_card <- function(user, card = plot_stats_card, ...) {
   stats <- collect_stats(user = user, dir = NULL)
   view_card(card(stats, file = NULL, ...))
 }
 
 user_card("octocat")
-user_card("octocat", contributions_card, theme = "light")
+user_card("octocat", plot_contributions_card, theme = "light")
 ```
 
 `...` passes the options of the card on, such as `theme`, `panels` and `title`. Each call reads
@@ -148,7 +148,7 @@ ui <- fluidPage(
 server <- function(input, output, session) {
   card <- eventReactive(input$draw, {
     stats <- collect_stats(user = input$user, dir = NULL)
-    stats_card(stats, file = NULL)
+    plot_stats_card(stats, file = NULL)
   })
   output$card <- renderUI(HTML(card()))
 }
@@ -167,8 +167,8 @@ app, which others may read.
 A file name instead of `NULL` saves the card, and its end chooses the format:
 
 ```{r save, eval = FALSE}
-stats_card(stats, "octocat-stats.svg")
-stats_card(stats, "octocat-stats.png")
+plot_stats_card(stats, "octocat-stats.svg")
+plot_stats_card(stats, "octocat-stats.png")
 ```
 
 [Draw the cards in R](cards-in-r.html#svg-png-or-svg-code) compares the formats, and [Get

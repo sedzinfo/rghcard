@@ -19,6 +19,6 @@ as large as the device allows: a grob of class \code{rghcard_card}, whose pictur
 png package.
 }
 \examples{
-rghcard:::card_plot(rghcard:::card_source(stats_card(example_stats(), file = NULL)))
+rghcard:::card_plot(rghcard:::card_source(plot_stats_card(get_example_stats(), file = NULL)))
 }
 \keyword{internal}

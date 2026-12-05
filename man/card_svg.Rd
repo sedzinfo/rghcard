@@ -35,7 +35,7 @@ Draws the card of \code{kind}: the title and the days its numbers cover, a row o
 figures, up to three charts, and a note under them, as \code{\link[=card_spec]{card_spec()}} says.
 }
 \examples{
-svg <- rghcard:::card_svg("contributions", example_stats(), "dark", 30, NULL, NULL, 900)
+svg <- rghcard:::card_svg("contributions", get_example_stats(), "dark", 30, NULL, NULL, 900)
 cat(substr(svg, 1, 400))
 }
 \keyword{internal}

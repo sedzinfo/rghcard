@@ -6,9 +6,9 @@
 #' repository: the repository named after your user name, whose README GitHub shows on your
 #' profile. Every week, and whenever you run it from the Actions tab, the workflow runs the
 #' rghcard GitHub Action, `sedzinfo/rghcard@v0`, which collects your statistics with
-#' [collect_stats()], draws the cards with [contributions_card()], [stats_card()],
-#' [activity_card()], [visitors_card()], [actions_card()] and [code_card()], and commits them,
-#' with the history in `rghcard-data/`, to the repository.
+#' [collect_stats()], draws the cards with [plot_contributions_card()], [plot_stats_card()],
+#' [plot_activity_card()], [plot_visitors_card()], [plot_actions_card()] and [plot_code_card()],
+#' and commits them, with the history in `rghcard-data/`, to the repository.
 #' @details The workflow needs a token that can read the traffic of your repositories, as the repository
 #' secret `RGHCARD_TOKEN`; the steps are printed when the workflow is written, with the code that
 #' shows the cards in your README. Without it, the cards show the public statistics only. When
@@ -28,17 +28,18 @@
 #' @param themes The themes to draw the cards in: `"dark"`, `"light"` or both, as
 #'   `rghcard-<card>-dark.svg` and `rghcard-<card>-light.svg`, such as `rghcard-stats-dark.svg`.
 #' @param cards The cards to draw: `"contributions"`, `"stats"`, `"activity"`, `"visitors"`,
-#'   `"actions"` or `"code"`, which [contributions_card()], [stats_card()] and the other card
-#'   functions draw. By default all six, and your README shows those you choose.
+#'   `"actions"` or `"code"`, which [plot_contributions_card()], [plot_stats_card()] and the
+#'   other card functions draw. By default all six, and your README shows those you choose.
 #' @param format `"svg"`, `"png"` or both: the format of the cards. A README shows an SVG card
 #'   sharp on any screen, in the fonts of GitHub's own pages.
 #' @param schedule When to run, as a cron schedule in UTC: by default every Monday at 05:17.
 #'   Run it at least once a week, since GitHub keeps the traffic for 14 days.
 #' @param overwrite Replace a workflow written before?
 #' @return The workflow file, invisibly.
-#' @seealso [card_snippet()] gives the README code of the cards again, [collect_stats()] collects
-#'   the statistics, as the action does, and [contributions_card()], [stats_card()],
-#'   [activity_card()], [visitors_card()], [actions_card()] and [code_card()] draw the cards in R.
+#' @seealso [generate_card_snippet()] gives the README code of the cards again, [collect_stats()]
+#'   collects the statistics, as the action does, and [plot_contributions_card()],
+#'   [plot_stats_card()], [plot_activity_card()], [plot_visitors_card()], [plot_actions_card()]
+#'   and [plot_code_card()] draw the cards in R.
 #' @export
 #' @examples
 #' profile <- tempfile()
@@ -86,7 +87,7 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
     "   New repository secret, named RGHCARD_TOKEN.\n",
     "3. Commit and push the workflow, then run it once: Actions > rghcard > Run workflow.\n",
     "4. Show the cards in README.md, all of them or those you choose:\n\n",
-    card_snippet(themes, cards, format)
+    generate_card_snippet(themes, cards, format)
   )
   invisible(file)
 }
@@ -96,7 +97,7 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
 #' @title The README code that shows the cards
 #' @description Returns the HTML that shows the cards in the README of your profile repository, one
 #' after the other, to copy into it. [use_rghcard_action()] prints it for the cards its workflow
-#' draws; `card_snippet()` gives it again, for the cards you choose.
+#' draws; `generate_card_snippet()` gives it again, for the cards you choose.
 #' @details The code names the cards as the rghcard action draws them, next to the README:
 #' `rghcard-<card>-<theme>.<format>`, such as `rghcard-stats-dark.svg`. With both themes, a
 #' `<picture>` element shows each reader the card of their GitHub mode, dark or light; with one
@@ -108,16 +109,16 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
 #' @param format The format the cards are drawn in: `"svg"`, `"png"` or both.
 #' @return A character string of HTML, which [cat()] prints as it is.
 #' @seealso [use_rghcard_action()] writes the workflow that draws the cards on your profile, and
-#'   [contributions_card()], [stats_card()] and the other card functions draw them in R.
+#'   [plot_contributions_card()], [plot_stats_card()] and the other card functions draw them in R.
 #' @export
 #' @examples
-#' cat(card_snippet())
-#' cat(card_snippet(cards = c("contributions", "stats")))
-#' cat(card_snippet("dark", "activity", "png"))
-card_snippet <- function(themes = c("dark", "light"),
-                         cards = c("contributions", "stats", "activity", "visitors", "actions",
-                                   "code"),
-                         format = "svg") {
+#' cat(generate_card_snippet())
+#' cat(generate_card_snippet(cards = c("contributions", "stats")))
+#' cat(generate_card_snippet("dark", "activity", "png"))
+generate_card_snippet <- function(themes = c("dark", "light"),
+                                  cards = c("contributions", "stats", "activity", "visitors",
+                                            "actions", "code"),
+                                  format = "svg") {
   themes <- unique(match.arg(themes, several.ok = TRUE))
   cards <- unique(match.arg(cards, several.ok = TRUE))
   format <- unique(match.arg(format, c("svg", "png"), several.ok = TRUE))

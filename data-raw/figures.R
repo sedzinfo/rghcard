@@ -2,16 +2,17 @@
 # preview card of the pkgdown site (pkgdown/assets/card.png, 1200x630). Run from the root of the
 # package, after data-raw/example.R.
 devtools::load_all(quiet = TRUE)
-stats <- example_stats()
-draw <- list(contributions = contributions_card, stats = stats_card, activity = activity_card,
-             visitors = visitors_card, actions = actions_card, code = code_card)
+stats <- get_example_stats()
+draw <- list(contributions = plot_contributions_card, stats = plot_stats_card,
+             activity = plot_activity_card, visitors = plot_visitors_card,
+             actions = plot_actions_card, code = plot_code_card)
 for (card in names(draw)) for (theme in c("dark", "light")) {
   draw[[card]](stats, file.path("man", "figures", paste0(card, "-", theme, ".svg")), theme = theme)
 }
 
 # the dark card, centred on GitHub's darkest background, in the 1200x630 of a preview card: a PNG,
 # which the sites that show previews read
-card <- stats_card(stats, file = NULL, theme = "dark")
+card <- plot_stats_card(stats, file = NULL, theme = "dark")
 scale <- min((1200 - 48) / 900, (630 - 48) / 490)
 card <- sub('width="900" height="490"',
             sprintf('x="%.1f" y="%.1f" width="%.1f" height="%.1f"', (1200 - 900 * scale) / 2,

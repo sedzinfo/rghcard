@@ -24,26 +24,33 @@ code:
 
 destination: docs
 
+# the old address of a page: card_snippet() was renamed generate_card_snippet() before a release.
+# The pages of the functions renamed after a release, aliases of ?rghcard-deprecated, go to its
+# page by themselves
+redirects:
+  - ["reference/card_snippet.html", "reference/generate_card_snippet.html"]
+
 reference:
   - title: Collect the statistics
     contents:
       - collect_stats
       - read_stats
-      - example_stats
+      - get_example_stats
+      - rghcard_stats
       - print.rghcard_stats
   - title: Draw the cards
     contents:
-      - contributions_card
-      - stats_card
-      - activity_card
-      - visitors_card
-      - actions_card
-      - code_card
+      - plot_contributions_card
+      - plot_stats_card
+      - plot_activity_card
+      - plot_visitors_card
+      - plot_actions_card
+      - plot_code_card
       - view_card
   - title: Refresh the cards on your profile
     contents:
       - use_rghcard_action
-      - card_snippet
+      - generate_card_snippet
 
 articles:
   - title: The cards

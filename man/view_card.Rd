@@ -16,8 +16,8 @@ function returns it, or the SVG code that it returns with \code{file = NULL}.}
 \code{card}, invisibly.
 }
 \description{
-Shows a card that \code{\link[=stats_card]{stats_card()}} or another card function drew: in the Viewer
-pane of RStudio or Positron, as a web page, or in the Plots pane, as a picture.
+Shows a card that \code{\link[=plot_stats_card]{plot_stats_card()}} or another card function drew: in the
+Viewer pane of RStudio or Positron, as a web page, or in the Plots pane, as a picture.
 }
 \details{
 The Viewer shows the card as a web page: an SVG card stays sharp at any size and tells
@@ -31,15 +31,15 @@ goes to the current graphics device, such as a window, a file that \code{\link[g
 a figure of an R Markdown or Quarto document. There, a PNG card needs the png package.
 }
 \examples{
-card <- stats_card(example_stats(), file = NULL)
+card <- plot_stats_card(get_example_stats(), file = NULL)
 view_card(card, "plots")
 if (interactive()) view_card(card)
 
 # the file that a card function drew, as it returns it
-file <- code_card(example_stats(), tempfile(fileext = ".svg"), theme = "light")
+file <- plot_code_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light")
 if (interactive()) view_card(file)
 }
 \seealso{
-\code{\link[=stats_card]{stats_card()}}, \code{\link[=contributions_card]{contributions_card()}}, \code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}},
-\code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}} draw the cards.
+\code{\link[=plot_stats_card]{plot_stats_card()}}, \code{\link[=plot_contributions_card]{plot_contributions_card()}}, \code{\link[=plot_activity_card]{plot_activity_card()}},
+\code{\link[=plot_visitors_card]{plot_visitors_card()}}, \code{\link[=plot_actions_card]{plot_actions_card()}} and \code{\link[=plot_code_card]{plot_code_card()}} draw the cards.
 }

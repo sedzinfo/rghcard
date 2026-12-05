@@ -221,34 +221,36 @@ pak::local_install("path/to/rghcard")
 library(rghcard)
 
 # try it with made-up statistics, without a token
-stats_card(example_stats(), "card.svg")
+plot_stats_card(get_example_stats(), "card.svg")
 view_card("card.svg")                                     # in the Viewer pane
 view_card("card.svg", "plots")                            # in the Plots pane
 
 # your own statistics: the traffic needs a token of yours, which the gh package finds in the
 # GITHUB_PAT environment variable or the git credential store
 stats <- collect_stats()                                  # adds to the history in rghcard-data/
-contributions_card(stats, "rghcard-contributions.svg")
-stats_card(stats, "rghcard-stats.svg")
-stats_card(stats, "rghcard-stats-light.svg", theme = "light")
+plot_contributions_card(stats, "rghcard-contributions.svg")
+plot_stats_card(stats, "rghcard-stats.svg")
+plot_stats_card(stats, "rghcard-stats-light.svg", theme = "light")
 
 # the other cards
-activity_card(stats, "rghcard-activity.svg")
-visitors_card(stats, "rghcard-visitors.svg")
-actions_card(stats, "rghcard-actions.svg")
-code_card(stats, "rghcard-code.svg")
+plot_activity_card(stats, "rghcard-activity.svg")
+plot_visitors_card(stats, "rghcard-visitors.svg")
+plot_actions_card(stats, "rghcard-actions.svg")
+plot_code_card(stats, "rghcard-code.svg")
 
 # other charts, another period, a PNG
-stats_card(stats, "card.png", days = 14, panels = c("views", "top_cloned", "languages"))
+plot_stats_card(stats, "card.png", days = 14, panels = c("views", "top_cloned", "languages"))
 
 # the public statistics and the contributions of another user
 octocat <- collect_stats(user = "octocat", dir = "octocat-data")
-contributions_card(octocat, "octocat.svg")
-view_card(stats_card(octocat, file = NULL))               # a card without a file
+plot_contributions_card(octocat, "octocat.svg")
+view_card(plot_stats_card(octocat, file = NULL))          # a card without a file
 
 # the workflow, from R: writes .github/workflows/rghcard.yml into your profile repository
 use_rghcard_action("path/to/your/profile/repository")
-cat(card_snippet(cards = c("contributions", "stats")))    # the README code of two cards
+
+# the README code that shows two of the cards
+cat(generate_card_snippet(cards = c("contributions", "stats")))
 ```
 
 The [Get started](https://sedzinfo.github.io/rghcard/articles/rghcard.html) article shows the cards and how to put them on your profile, and [Draw the cards in R](https://sedzinfo.github.io/rghcard/articles/cards-in-r.html) goes through doing it in R, step by step: the token, the charts, the history and charts of your own from it. [Cards from a user name](https://sedzinfo.github.io/rghcard/articles/user-cards.html) draws the cards of any user from their user name, in R or in a Shiny app. [The contributions card](https://sedzinfo.github.io/rghcard/articles/contributions-card.html), [The statistics card](https://sedzinfo.github.io/rghcard/articles/stats-card.html) and [More cards](https://sedzinfo.github.io/rghcard/articles/more-cards.html) explain each number and chart, and the [help pages](https://sedzinfo.github.io/rghcard/reference/) every option.

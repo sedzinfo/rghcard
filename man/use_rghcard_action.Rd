@@ -20,8 +20,8 @@ use_rghcard_action(
 \verb{rghcard-<card>-dark.svg} and \verb{rghcard-<card>-light.svg}, such as \code{rghcard-stats-dark.svg}.}
 
 \item{cards}{The cards to draw: \code{"contributions"}, \code{"stats"}, \code{"activity"}, \code{"visitors"},
-\code{"actions"} or \code{"code"}, which \code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}} and the other card
-functions draw. By default all six, and your README shows those you choose.}
+\code{"actions"} or \code{"code"}, which \code{\link[=plot_contributions_card]{plot_contributions_card()}}, \code{\link[=plot_stats_card]{plot_stats_card()}} and the
+other card functions draw. By default all six, and your README shows those you choose.}
 
 \item{format}{\code{"svg"}, \code{"png"} or both: the format of the cards. A README shows an SVG card
 sharp on any screen, in the fonts of GitHub's own pages.}
@@ -39,9 +39,9 @@ Writes a GitHub Actions workflow, \code{.github/workflows/rghcard.yml}, into you
 repository: the repository named after your user name, whose README GitHub shows on your
 profile. Every week, and whenever you run it from the Actions tab, the workflow runs the
 rghcard GitHub Action, \code{sedzinfo/rghcard@v0}, which collects your statistics with
-\code{\link[=collect_stats]{collect_stats()}}, draws the cards with \code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}},
-\code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}}, \code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}}, and commits them,
-with the history in \verb{rghcard-data/}, to the repository.
+\code{\link[=collect_stats]{collect_stats()}}, draws the cards with \code{\link[=plot_contributions_card]{plot_contributions_card()}}, \code{\link[=plot_stats_card]{plot_stats_card()}},
+\code{\link[=plot_activity_card]{plot_activity_card()}}, \code{\link[=plot_visitors_card]{plot_visitors_card()}}, \code{\link[=plot_actions_card]{plot_actions_card()}} and \code{\link[=plot_code_card]{plot_code_card()}},
+and commits them, with the history in \verb{rghcard-data/}, to the repository.
 }
 \details{
 The workflow needs a token that can read the traffic of your repositories, as the repository
@@ -65,7 +65,8 @@ profile <- tempfile()
 use_rghcard_action(profile, themes = "dark", cards = c("contributions", "stats"))
 }
 \seealso{
-\code{\link[=card_snippet]{card_snippet()}} gives the README code of the cards again, \code{\link[=collect_stats]{collect_stats()}} collects
-the statistics, as the action does, and \code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}},
-\code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}}, \code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}} draw the cards in R.
+\code{\link[=generate_card_snippet]{generate_card_snippet()}} gives the README code of the cards again, \code{\link[=collect_stats]{collect_stats()}}
+collects the statistics, as the action does, and \code{\link[=plot_contributions_card]{plot_contributions_card()}},
+\code{\link[=plot_stats_card]{plot_stats_card()}}, \code{\link[=plot_activity_card]{plot_activity_card()}}, \code{\link[=plot_visitors_card]{plot_visitors_card()}}, \code{\link[=plot_actions_card]{plot_actions_card()}}
+and \code{\link[=plot_code_card]{plot_code_card()}} draw the cards in R.
 }

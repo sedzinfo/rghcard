@@ -5,7 +5,7 @@ card_texts <- function(svg) {
 }
 
 test_that("the activity card shows the kinds of contributions, the weekdays and the repositories", {
-  svg <- activity_card(example_stats(), file = NULL)
+  svg <- plot_activity_card(get_example_stats(), file = NULL)
   texts <- card_texts(svg)
   for (text in c("GitHub activity of example-user", "14 Mar 2019 – 3 Dec 2026",
                  "Pull requests", "654", "Issues", "474", "Reviews", "356", "New repositories",
@@ -35,17 +35,17 @@ test_that("each kind of contribution has its own colour, whatever the others", {
     # the colour follows the kind, not its place: without commits, issues stay aqua
     expect_equal(type_colors(c("Issues", "Private"), col), c(col$categorical[3], col$muted))
   }
-  svg <- activity_card(example_stats(), file = NULL, theme = "light")
+  svg <- plot_activity_card(get_example_stats(), file = NULL, theme = "light")
   expect_match(svg, sprintf('fill="%s"', card_colors("light")$categorical[2]), fixed = TRUE)
   # the kinds without contributions are left out of the ring
-  types <- example_stats()$contribution_types
+  types <- get_example_stats()$contribution_types
   types$reviews <- 0
   expect_equal(type_data(types)$label, c("Commits", "Pull requests", "Issues", "New repos",
                                          "Private"))
 })
 
 test_that("the weekdays add up the contributions of the 12 months, in UTC days", {
-  stats <- example_stats()
+  stats <- get_example_stats()
   d <- card_data(stats, 30)
   expect_equal(sum(weekday_data(d)$value), sum(d$months$value))
   # 1 December 2025 was a Monday and 7 December a Sunday
@@ -59,13 +59,13 @@ test_that("repositories of others are named with their owner", {
   commits <- data.frame(owner = c("example-user", "Example-User", "r-lib"),
                         repo = c("plotkit", "website", "gh"))
   expect_equal(repo_label(commits, "example-user"), c("plotkit", "website", "r-lib/gh"))
-  stats <- example_stats()
+  stats <- get_example_stats()
   stats$commits$owner[stats$commits$repo == "tidysurvey"] <- "someone"
-  expect_match(activity_card(stats, file = NULL), ">someone/tidysurvey</text>", fixed = TRUE)
+  expect_match(plot_activity_card(stats, file = NULL), ">someone/tidysurvey</text>", fixed = TRUE)
 })
 
 test_that("the visitors card shows the visitors, the sites and the pages of the last 14 days", {
-  svg <- visitors_card(example_stats(), file = NULL)
+  svg <- plot_visitors_card(get_example_stats(), file = NULL)
   texts <- card_texts(svg)
   for (text in c("GitHub visitors of example-user", "19 Nov – 2 Dec 2026", "Visitors", "176",
                  "unique, last 14 days", "Page views", "554", "Cloners", "190", "Referring sites",
@@ -78,7 +78,7 @@ test_that("the visitors card shows the visitors, the sites and the pages of the 
 })
 
 test_that("the visitors card counts the traffic of the last collection only", {
-  stats <- example_stats()
+  stats <- get_example_stats()
   # an older collection, with its own 14 days, is not added to the last one
   older <- stats$traffic
   older$fetched <- "2026-11-20"
@@ -86,7 +86,7 @@ test_that("the visitors card counts the traffic of the last collection only", {
   stats$traffic <- rbind(older, stats$traffic)
   stats$referrers <- rbind(transform(stats$referrers, fetched = "2026-11-20", referrer = "old.example"),
                            stats$referrers)
-  texts <- card_texts(visitors_card(stats, file = NULL))
+  texts <- card_texts(plot_visitors_card(stats, file = NULL))
   expect_true("176" %in% texts)
   expect_false(any(grepl("old.example", texts, fixed = TRUE)))
 })
@@ -98,7 +98,7 @@ test_that("pages are named by their path, without the user name", {
 })
 
 test_that("the GitHub Actions card shows the runs, their success and their time", {
-  svg <- actions_card(example_stats(), file = NULL)
+  svg <- plot_actions_card(get_example_stats(), file = NULL)
   texts <- card_texts(svg)
   for (text in c("GitHub Actions of example-user", "3 Nov – 2 Dec 2026", "Runs", "86",
                  "last 30 days", "Succeeded", "90%", "of 86 finished", "Failed", "9", "Run time",
@@ -108,7 +108,7 @@ test_that("the GitHub Actions card shows the runs, their success and their time"
                  "Run time: from the start of each run to its end, not the minutes GitHub bills.")) {
     expect_true(text %in% texts, info = text)
   }
-  svg <- actions_card(example_stats(), file = NULL, days = 7, panels = "top_failed")
+  svg <- plot_actions_card(get_example_stats(), file = NULL, days = 7, panels = "top_failed")
   expect_match(svg, ">Most failed workflows</text>", fixed = TRUE)
   expect_match(svg, ">failed runs, last 7 days</text>", fixed = TRUE)
 })
@@ -136,7 +136,7 @@ test_that("runs without times, collected before rghcard 0.4.0, are counted as su
   tiles <- actions_tiles(list(ndays = 30, actions = runs))
   expect_equal(tiles[[4]], list("Run time", "–", "no timed runs"))
   # a run takes the time from its start to its end
-  stats <- example_stats()
+  stats <- get_example_stats()
   d <- card_data(stats, 30)
   run <- d$actions[!is.na(d$actions$minutes), ][1, ]
   expect_equal(run$minutes, as.numeric(difftime(as.POSIXct(run$finished, "UTC", format = "%Y-%m-%dT%H:%M:%SZ"),
@@ -145,7 +145,7 @@ test_that("runs without times, collected before rghcard 0.4.0, are counted as su
 })
 
 test_that("the code card shows the code, the languages, the stars, the forks and the watchers", {
-  svg <- code_card(example_stats(), file = NULL)
+  svg <- plot_code_card(get_example_stats(), file = NULL)
   texts <- card_texts(svg)
   for (text in c("GitHub code of example-user", "3 Dec 2026", "Code", "1.1 MB",
                  "in 8 repositories", "Languages", "10", "mostly R", "Stars", "101",
@@ -158,13 +158,13 @@ test_that("the code card shows the code, the languages, the stars, the forks and
   }
   # the total in the middle of the ring, as a size
   expect_equal(sum(texts == "1.1 MB"), 2)
-  svg <- code_card(example_stats(), file = NULL, panels = c("top_forked", "top_watched"))
+  svg <- plot_code_card(get_example_stats(), file = NULL, panels = c("top_forked", "top_watched"))
   expect_match(svg, ">Most forked repositories</text>", fixed = TRUE)
   expect_match(svg, ">Most watched repositories</text>", fixed = TRUE)
 })
 
 test_that("the stars of each month count those given up to its end", {
-  stats <- example_stats()
+  stats <- get_example_stats()
   stats$stars <- data.frame(repo = "plotkit",
                             starred = c("2024-05-01T10:00:00Z", "2025-12-31T23:59:59Z",
                                         "2026-01-01T00:00:00Z", "2026-11-30T12:00:00Z",
@@ -179,7 +179,7 @@ test_that("an empty history draws each new card without charts", {
   dir.create(dir)
   stats <- read_stats(dir)
   for (card in c("activity", "visitors", "actions", "code")) {
-    svg <- get(paste0(card, "_card"))(stats, file = NULL)
+    svg <- get(paste0("plot_", card, "_card"))(stats, file = NULL)
     expect_match(svg, "No data yet|Nothing yet", info = card)
   }
   unlink(dir, recursive = TRUE)
@@ -203,26 +203,27 @@ test_that("a history of rghcard 0.3.0, without the new tables and columns, draws
   expect_true(all(is.na(stats$actions$finished)))
   expect_equal(nrow(stats$languages), 0)
   for (card in c("stats", "contributions", "activity", "visitors", "actions", "code")) {
-    expect_no_error(get(paste0(card, "_card"))(stats, file = NULL))
+    expect_no_error(get(paste0("plot_", card, "_card"))(stats, file = NULL))
   }
   # what is missing shows as such, not as a zero
-  texts <- card_texts(actions_card(stats, file = NULL))
+  texts <- card_texts(plot_actions_card(stats, file = NULL))
   expect_true("no timed runs" %in% texts)
-  texts <- card_texts(code_card(stats, file = NULL))
+  texts <- card_texts(plot_code_card(stats, file = NULL))
   expect_equal(texts[which(texts == "Watchers") + 1], "–")
   expect_equal(texts[which(texts == "Code") + 1], "–")
-  texts <- card_texts(activity_card(stats, file = NULL))
+  texts <- card_texts(plot_activity_card(stats, file = NULL))
   expect_equal(texts[which(texts == "Followers") + 1:2], c("–", "on GitHub"))
   unlink(old, recursive = TRUE)
 })
 
 test_that("each new card is a valid SVG and PNG, with escaped names", {
-  stats <- example_stats()
+  stats <- get_example_stats()
   stats$referrers$referrer[stats$referrers$referrer == "google.com"] <- "a<b>&c"
-  expect_match(visitors_card(stats, file = NULL), "a&lt;b&gt;&amp;c", fixed = TRUE)
+  expect_match(plot_visitors_card(stats, file = NULL), "a&lt;b&gt;&amp;c", fixed = TRUE)
   for (card in c("activity", "visitors", "actions", "code")) {
     png_file <- tempfile(fileext = ".png")
-    get(paste0(card, "_card"))(stats, png_file, width = 450)   # rsvg parses the SVG to draw it
+    # rsvg parses the SVG to draw it
+    get(paste0("plot_", card, "_card"))(stats, png_file, width = 450)
     expect_equal(readBin(png_file, "raw", 8),
                  as.raw(c(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)), info = card)
     unlink(png_file)

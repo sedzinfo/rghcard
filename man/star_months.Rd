@@ -17,6 +17,6 @@ Counts the stars given up to the end of each of the 12 full months of the
 contributions card, from the time of each star.
 }
 \examples{
-rghcard:::star_months(rghcard:::card_data(example_stats(), 30))
+rghcard:::star_months(rghcard:::card_data(get_example_stats(), 30))
 }
 \keyword{internal}

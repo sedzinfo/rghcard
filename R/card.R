@@ -16,8 +16,9 @@
 #'   languages at most, and the rest together as "Other", each in the colour that GitHub gives
 #'   the language.
 #'
-#' Each card also takes the charts of the others: [contributions_card()], [activity_card()],
-#' [visitors_card()], [actions_card()] and [code_card()] list theirs.
+#' Each card also takes the charts of the others: [plot_contributions_card()],
+#' [plot_activity_card()], [plot_visitors_card()], [plot_actions_card()] and [plot_code_card()]
+#' list theirs.
 #'
 #' Clones include automated ones (GitHub Actions runs, package builders, app deployments), and
 #' a card with traffic says so under the charts. Repositories that were not in the last
@@ -36,18 +37,19 @@
 #' @param width Width of the card in pixels. A PNG has twice as many, to stay sharp on
 #'   high-resolution screens.
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
-#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [contributions_card()],
-#'   [activity_card()], [visitors_card()], [actions_card()] and [code_card()] draw the other
-#'   cards, and [use_rghcard_action()] refreshes them on your profile.
+#' @seealso [view_card()] shows the card in the Viewer or the Plots pane,
+#'   [plot_contributions_card()], [plot_activity_card()], [plot_visitors_card()],
+#'   [plot_actions_card()] and [plot_code_card()] draw the other cards, and
+#'   [use_rghcard_action()] refreshes them on your profile.
 #' @export
 #' @examples
-#' stats_card(example_stats(), tempfile(fileext = ".png"))
-#' card <- stats_card(example_stats(), tempfile(fileext = ".svg"), theme = "light",
-#'                    panels = c("views", "top_starred", "languages"))
+#' plot_stats_card(get_example_stats(), tempfile(fileext = ".png"))
+#' card <- plot_stats_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light",
+#'                         panels = c("views", "top_starred", "languages"))
 #' view_card(card, "plots")
-stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
-                       theme = c("dark", "light"), days = 30, panels = NULL, title = NULL,
-                       width = 900) {
+plot_stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
+                            theme = c("dark", "light"), days = 30, panels = NULL, title = NULL,
+                            width = 900) {
   draw_card("stats", stats, file, match.arg(theme), days, panels, title, width)
 }
 ##########################################################################################
@@ -73,22 +75,22 @@ stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
 #' commits, issues, pull requests, reviews, discussions, and new and forked repositories, with
 #' the private ones as bare numbers when the profile shows them. The commits and their languages
 #' are those in public repositories, unless [collect_stats()] was asked for the private ones.
-#' @inheritParams stats_card
+#' @inheritParams plot_stats_card
 #' @param panels One to three charts: `"contributions"`, `"commit_languages"` and `"languages"`,
 #'   or those of the other cards. By default `c("contributions", "commit_languages",
 #'   "languages")`.
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
-#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [stats_card()] draws the
-#'   repositories and their traffic, [activity_card()] the kinds of contributions, and
-#'   [use_rghcard_action()] refreshes the cards on your profile.
+#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [plot_stats_card()]
+#'   draws the repositories and their traffic, [plot_activity_card()] the kinds of
+#'   contributions, and [use_rghcard_action()] refreshes the cards on your profile.
 #' @export
 #' @examples
-#' contributions_card(example_stats(), tempfile(fileext = ".png"))
-#' card <- contributions_card(example_stats(), tempfile(fileext = ".svg"), theme = "light")
+#' plot_contributions_card(get_example_stats(), tempfile(fileext = ".png"))
+#' card <- plot_contributions_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light")
 #' view_card(card, "plots")
-contributions_card <- function(stats = "rghcard-data", file = "rghcard-contributions.png",
-                               theme = c("dark", "light"), panels = NULL, title = NULL,
-                               width = 900) {
+plot_contributions_card <- function(stats = "rghcard-data", file = "rghcard-contributions.png",
+                                    theme = c("dark", "light"), panels = NULL, title = NULL,
+                                    width = 900) {
   draw_card("contributions", stats, file, match.arg(theme), 30, panels, title, width)
 }
 ##########################################################################################
@@ -113,20 +115,21 @@ contributions_card <- function(stats = "rghcard-data", file = "rghcard-contribut
 #'
 #' The days are UTC days, as GitHub counts them. The contributions of each type come from the
 #' same token as the contributions, so they are what the contributions card counts.
-#' @inheritParams stats_card
+#' @inheritParams plot_stats_card
 #' @param panels One to three charts: `"contribution_types"`, `"weekdays"` and `"top_committed"`,
 #'   or those of the other cards. By default all three, in that order.
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
-#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [contributions_card()]
-#'   draws the contributions themselves, and [use_rghcard_action()] refreshes the cards on your
-#'   profile.
+#' @seealso [view_card()] shows the card in the Viewer or the Plots pane,
+#'   [plot_contributions_card()] draws the contributions themselves, and [use_rghcard_action()]
+#'   refreshes the cards on your profile.
 #' @export
 #' @examples
-#' card <- activity_card(example_stats(), tempfile(fileext = ".svg"))
+#' card <- plot_activity_card(get_example_stats(), tempfile(fileext = ".svg"))
 #' view_card(card, "plots")
-#' activity_card(example_stats(), tempfile(fileext = ".png"), theme = "light")
-activity_card <- function(stats = "rghcard-data", file = "rghcard-activity.png",
-                          theme = c("dark", "light"), panels = NULL, title = NULL, width = 900) {
+#' plot_activity_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light")
+plot_activity_card <- function(stats = "rghcard-data", file = "rghcard-activity.png",
+                               theme = c("dark", "light"), panels = NULL, title = NULL,
+                               width = 900) {
   draw_card("activity", stats, file, match.arg(theme), 30, panels, title, width)
 }
 ##########################################################################################
@@ -149,22 +152,24 @@ activity_card <- function(stats = "rghcard-data", file = "rghcard-activity.png",
 #' * `"top_pages"`: the five most viewed pages of the repositories, each named by its path, without
 #'   the user name.
 #'
-#' Like the page views of [stats_card()], the visitors need a token of the user: without one the
-#' card has no numbers. The names of the visitors are never collected: GitHub does not give them.
-#' @inheritParams stats_card
+#' Like the page views of [plot_stats_card()], the visitors need a token of the user: without one
+#' the card has no numbers. The names of the visitors are never collected: GitHub does not give
+#' them.
+#' @inheritParams plot_stats_card
 #' @param panels One to three charts: `"visitors"`, `"referrers"` and `"top_pages"`, or those of
 #'   the other cards. By default all three, in that order.
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
-#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [stats_card()] draws the
-#'   page views and clones themselves, and [use_rghcard_action()] refreshes the cards on your
-#'   profile.
+#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [plot_stats_card()]
+#'   draws the page views and clones themselves, and [use_rghcard_action()] refreshes the cards on
+#'   your profile.
 #' @export
 #' @examples
-#' card <- visitors_card(example_stats(), tempfile(fileext = ".svg"))
+#' card <- plot_visitors_card(get_example_stats(), tempfile(fileext = ".svg"))
 #' view_card(card, "plots")
-#' visitors_card(example_stats(), tempfile(fileext = ".png"), theme = "light")
-visitors_card <- function(stats = "rghcard-data", file = "rghcard-visitors.png",
-                          theme = c("dark", "light"), panels = NULL, title = NULL, width = 900) {
+#' plot_visitors_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light")
+plot_visitors_card <- function(stats = "rghcard-data", file = "rghcard-visitors.png",
+                               theme = c("dark", "light"), panels = NULL, title = NULL,
+                               width = 900) {
   draw_card("visitors", stats, file, match.arg(theme), 14, panels, title, width)
 }
 ##########################################################################################
@@ -181,31 +186,31 @@ visitors_card <- function(stats = "rghcard-data", file = "rghcard-visitors.png",
 #' jobs of a run that run side by side, and are free in public repositories. Runs collected
 #' before rghcard 0.4.0 have no times. By default the charts are:
 #'
-#' * `"actions"`: the runs of each day, as columns, as on [stats_card()].
+#' * `"actions"`: the runs of each day, as columns, as on [plot_stats_card()].
 #' * `"top_workflows"`: the five workflows with the most runs, those of the same name in several
 #'   repositories together.
 #' * `"run_time"`: the five repositories whose runs took the longest.
 #'
 #' `"top_failed"`, the five workflows with the most failed runs, can take the place of one.
-#' @inheritParams stats_card
+#' @inheritParams plot_stats_card
 #' @param days Count the runs of the last `days` days, up to the last full day collected: the day
 #'   before the collection.
 #' @param panels One to three charts: `"actions"`, `"top_workflows"`, `"run_time"` and
 #'   `"top_failed"`, or those of the other cards. By default `c("actions", "top_workflows",
 #'   "run_time")`.
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
-#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [stats_card()] counts the
-#'   runs among the other statistics, and [use_rghcard_action()] refreshes the cards on your
-#'   profile.
+#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [plot_stats_card()]
+#'   counts the runs among the other statistics, and [use_rghcard_action()] refreshes the cards on
+#'   your profile.
 #' @export
 #' @examples
-#' card <- actions_card(example_stats(), tempfile(fileext = ".svg"))
+#' card <- plot_actions_card(get_example_stats(), tempfile(fileext = ".svg"))
 #' view_card(card, "plots")
-#' actions_card(example_stats(), tempfile(fileext = ".png"), theme = "light", days = 14,
-#'              panels = c("actions", "top_failed", "run_time"))
-actions_card <- function(stats = "rghcard-data", file = "rghcard-actions.png",
-                         theme = c("dark", "light"), days = 30, panels = NULL, title = NULL,
-                         width = 900) {
+#' plot_actions_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light", days = 14,
+#'                   panels = c("actions", "top_failed", "run_time"))
+plot_actions_card <- function(stats = "rghcard-data", file = "rghcard-actions.png",
+                              theme = c("dark", "light"), days = 30, panels = NULL, title = NULL,
+                              width = 900) {
   draw_card("actions", stats, file, match.arg(theme), days, panels, title, width)
 }
 ##########################################################################################
@@ -231,38 +236,38 @@ actions_card <- function(stats = "rghcard-data", file = "rghcard-actions.png",
 #'
 #' `"top_forked"` and `"top_watched"`, the five repositories with the most forks or watchers,
 #' can take the place of one.
-#' @inheritParams stats_card
+#' @inheritParams plot_stats_card
 #' @param panels One to three charts: `"code_languages"`, `"stars_history"`, `"largest"`,
 #'   `"top_forked"` and `"top_watched"`, or those of the other cards. By default
 #'   `c("code_languages", "stars_history", "largest")`.
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
-#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [stats_card()] draws the
-#'   stars among the other statistics, and [use_rghcard_action()] refreshes the cards on your
-#'   profile.
+#' @seealso [view_card()] shows the card in the Viewer or the Plots pane, [plot_stats_card()]
+#'   draws the stars among the other statistics, and [use_rghcard_action()] refreshes the cards on
+#'   your profile.
 #' @export
 #' @examples
-#' card <- code_card(example_stats(), tempfile(fileext = ".svg"))
+#' card <- plot_code_card(get_example_stats(), tempfile(fileext = ".svg"))
 #' view_card(card, "plots")
-#' code_card(example_stats(), tempfile(fileext = ".png"), theme = "light",
-#'           panels = c("code_languages", "top_forked", "top_watched"))
-code_card <- function(stats = "rghcard-data", file = "rghcard-code.png",
-                      theme = c("dark", "light"), panels = NULL, title = NULL, width = 900) {
+#' plot_code_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light",
+#'                panels = c("code_languages", "top_forked", "top_watched"))
+plot_code_card <- function(stats = "rghcard-data", file = "rghcard-code.png",
+                           theme = c("dark", "light"), panels = NULL, title = NULL, width = 900) {
   draw_card("code", stats, file, match.arg(theme), 30, panels, title, width)
 }
 ##########################################################################################
 # DRAW A CARD
 ##########################################################################################
 #' @title Check the arguments of a card, draw it and write it
-#' @description The work of each card function, such as [stats_card()]: checks its arguments,
+#' @description The work of each card function, such as [plot_stats_card()]: checks its arguments,
 #' draws the card with [card_svg()] and writes it to `file`, as a PNG through rsvg or as the SVG
 #' code itself.
 #' @param kind The card: `"stats"`, `"contributions"`, `"activity"`, `"visitors"`, `"actions"` or
 #'   `"code"`.
-#' @inheritParams stats_card
+#' @inheritParams plot_stats_card
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
 #' @keywords internal
 #' @examples
-#' rghcard:::draw_card("stats", example_stats(), tempfile(fileext = ".svg"), "dark", 30, NULL,
+#' rghcard:::draw_card("stats", get_example_stats(), tempfile(fileext = ".svg"), "dark", 30, NULL,
 #'                     NULL, 900)
 draw_card <- function(kind, stats, file, theme, days, panels, title, width) {
   if (is.character(stats)) stats <- read_stats(stats)
@@ -293,8 +298,8 @@ draw_card <- function(kind, stats, file, theme, days, panels, title, width) {
 # PANEL KINDS
 ##########################################################################################
 #' @title The charts that a card can show
-#' @description The values of `panels` in the card functions, such as [stats_card()]; any card can
-#' show any of them. [panel_data()] makes each chart.
+#' @description The values of `panels` in the card functions, such as [plot_stats_card()]; any card
+#' can show any of them. [panel_data()] makes each chart.
 #' @noRd
 panel_kinds <- c("views", "clones", "actions", "top_viewed", "top_cloned", "top_starred",
                  "languages", "contributions", "commit_languages", "contribution_types",
@@ -465,7 +470,7 @@ linear_rgb <- function(hex) {
 #'   collection), and the elements that [contribution_data()] returns.
 #' @keywords internal
 #' @examples
-#' d <- rghcard:::card_data(example_stats(), 30)
+#' d <- rghcard:::card_data(get_example_stats(), 30)
 #' c(d$start, d$end)
 #' head(d$views)
 card_data <- function(stats, days) {
@@ -531,7 +536,7 @@ card_data <- function(stats, days) {
 #'   and `value`), `streaks` (from [streaks()]), `joined` and `commits`.
 #' @keywords internal
 #' @examples
-#' rghcard:::contribution_data(example_stats(), as.Date("2026-12-03"))$months
+#' rghcard:::contribution_data(get_example_stats(), as.Date("2026-12-03"))$months
 contribution_data <- function(stats, updated) {
   contrib <- stats$contributions
   contrib <- contrib[which(as.Date(contrib$date) <= updated), , drop = FALSE]
@@ -629,7 +634,7 @@ period_text <- function(n) if (n == 1) "last day" else paste("last", n, "days")
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::card_tiles(rghcard:::card_data(example_stats(), 30)))
+#' str(rghcard:::card_tiles(rghcard:::card_data(get_example_stats(), 30)))
 card_tiles <- function(d) {
   period <- period_text(d$ndays)
   tiles <- list(
@@ -662,7 +667,7 @@ card_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::contribution_tiles(rghcard:::card_data(example_stats(), 30)))
+#' str(rghcard:::contribution_tiles(rghcard:::card_data(get_example_stats(), 30)))
 contribution_tiles <- function(d) {
   s <- d$streaks
   year <- format(d$updated, "%Y")
@@ -700,7 +705,7 @@ contribution_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::activity_tiles(rghcard:::card_data(example_stats(), 30)))
+#' str(rghcard:::activity_tiles(rghcard:::card_data(get_example_stats(), 30)))
 activity_tiles <- function(d) {
   since <- if (is.na(d$joined)) "all time" else paste("since", fmt_month(d$joined))
   total <- function(type) if (nrow(d$types)) sum(d$types[[type]], na.rm = TRUE) else NA
@@ -726,7 +731,7 @@ activity_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::visitors_tiles(rghcard:::card_data(example_stats(), 14)))
+#' str(rghcard:::visitors_tiles(rghcard:::card_data(get_example_stats(), 14)))
 visitors_tiles <- function(d) {
   t <- d$totals
   total <- function(x) if (nrow(t)) sum(x, na.rm = TRUE) else NA
@@ -756,7 +761,7 @@ visitors_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::actions_tiles(rghcard:::card_data(example_stats(), 30)))
+#' str(rghcard:::actions_tiles(rghcard:::card_data(get_example_stats(), 30)))
 actions_tiles <- function(d) {
   period <- period_text(d$ndays)
   runs <- d$actions
@@ -791,7 +796,7 @@ actions_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::code_tiles(rghcard:::card_data(example_stats(), 30)))
+#' str(rghcard:::code_tiles(rghcard:::card_data(get_example_stats(), 30)))
 code_tiles <- function(d) {
   code <- d$languages[d$languages$bytes > 0, , drop = FALSE]
   repos <- length(unique(code$repo))
@@ -871,8 +876,8 @@ group_top <- function(group, value, n = 5, other = FALSE) {
 #'   such as bytes; and `colors = "types"` for the ring of the types of contributions.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::panel_data("top_starred", rghcard:::card_data(example_stats(), 30)))
-#' str(rghcard:::panel_data("weekdays", rghcard:::card_data(example_stats(), 30)))
+#' str(rghcard:::panel_data("top_starred", rghcard:::card_data(get_example_stats(), 30)))
+#' str(rghcard:::panel_data("weekdays", rghcard:::card_data(get_example_stats(), 30)))
 panel_data <- function(kind, d) {
   period <- period_text(d$ndays)
   months <- paste0(fmt_month(d$months$date[1]), " \u2013 ", fmt_month(d$months$date[12]))
@@ -973,7 +978,7 @@ panel_data <- function(kind, d) {
 #' @return A data frame of `label` and `value`.
 #' @keywords internal
 #' @examples
-#' rghcard:::type_data(example_stats()$contribution_types)
+#' rghcard:::type_data(get_example_stats()$contribution_types)
 type_data <- function(types) {
   columns <- c(Commits = "commits", "Pull requests" = "pull_requests", Issues = "issues",
                Reviews = "reviews", "New repos" = "repositories", Private = "private")
@@ -991,7 +996,7 @@ type_data <- function(types) {
 #' @return A data frame of `label`, the day as Mon to Sun, and `value`.
 #' @keywords internal
 #' @examples
-#' rghcard:::weekday_data(rghcard:::card_data(example_stats(), 30))
+#' rghcard:::weekday_data(rghcard:::card_data(get_example_stats(), 30))
 weekday_data <- function(d) {
   first <- d$months$date[1]
   after <- seq(d$months$date[12], by = "1 month", length.out = 2)[2]
@@ -1012,7 +1017,7 @@ weekday_data <- function(d) {
 #' @return A data frame of `date`, the first day of each month, and `value`.
 #' @keywords internal
 #' @examples
-#' rghcard:::star_months(rghcard:::card_data(example_stats(), 30))
+#' rghcard:::star_months(rghcard:::card_data(get_example_stats(), 30))
 star_months <- function(d) {
   starred <- as.Date(substr(d$stars$starred, 1, 10))
   ends <- seq(d$months$date[1], by = "1 month", length.out = 13)[-1]
@@ -1085,7 +1090,7 @@ tip_text <- function(label, value, unit, fmt = NULL) {
 #'   [card_tiles()]), `range` (the days, as text) and `note` (`NULL` for none).
 #' @keywords internal
 #' @examples
-#' spec <- rghcard:::card_spec("activity", rghcard:::card_data(example_stats(), 30))
+#' spec <- rghcard:::card_spec("activity", rghcard:::card_data(get_example_stats(), 30))
 #' spec[c("heading", "panels", "range", "note")]
 card_spec <- function(kind, d) {
   since_joined <- if (is.na(d$joined)) "" else fmt_range(d$joined, d$updated)
@@ -1122,7 +1127,7 @@ card_spec <- function(kind, d) {
 #' @return The SVG code, a character string.
 #' @keywords internal
 #' @examples
-#' svg <- rghcard:::card_svg("contributions", example_stats(), "dark", 30, NULL, NULL, 900)
+#' svg <- rghcard:::card_svg("contributions", get_example_stats(), "dark", 30, NULL, NULL, 900)
 #' cat(substr(svg, 1, 400))
 card_svg <- function(kind, stats, theme, days, panels, title, width) {
   col <- card_colors(theme)

@@ -1,4 +1,4 @@
-# The statistics of example_stats(): a made-up user, example-user, with eight repositories and
+# The statistics of get_example_stats(): a made-up user, example-user, with eight repositories and
 # 30 days of traffic, collected on 3 December 2026. Like GitHub's, the traffic ends the day
 # before the collection, and the GitHub Actions runs of the day of the collection are a part of
 # a day. Run from the root of the package; it writes inst/extdata/example/.

@@ -10,8 +10,8 @@ vignette: >
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%")
-# a card in the page, as an SVG that scales with it: what stats_card() writes to a file
-show_card <- function(...) knitr::raw_html(rghcard::stats_card(..., file = NULL))
+# a card in the page, as an SVG that scales with it: what plot_stats_card() writes to a file
+show_card <- function(...) knitr::raw_html(rghcard::plot_stats_card(..., file = NULL))
 ```
 
 ```{css, echo = FALSE}
@@ -32,15 +32,15 @@ the others.
 
 ```{r library}
 library(rghcard)
-stats <- example_stats()
+stats <- get_example_stats()
 ```
 
-`example_stats()` returns the made-up statistics of a user named `example-user`, collected on 3
-December 2026, so that this article runs without a token. `stats_card()` draws their card, as an
-SVG or a PNG file:
+`get_example_stats()` returns the made-up statistics of a user named `example-user`, collected on 3
+December 2026, so that this article runs without a token. `plot_stats_card()` draws their card,
+as an SVG or a PNG file:
 
 ```{r card, eval = FALSE}
-stats_card(stats, "rghcard-stats.svg")
+plot_stats_card(stats, "rghcard-stats.svg")
 ```
 
 ```{r card-show, echo = FALSE}
@@ -84,7 +84,7 @@ day at either end of the history with the traffic of half as many repositories a
 to it, or fewer, is left out, so that it does not look like a quiet day.
 
 ```{r days, eval = FALSE}
-stats_card(stats, "rghcard-stats.svg", days = 14)
+plot_stats_card(stats, "rghcard-stats.svg", days = 14)
 ```
 
 ```{r days-show, echo = FALSE}
@@ -110,8 +110,8 @@ repositories. `panels` chooses others, from these and [those of every
 card](cards-in-r.html#choose-the-charts):
 
 ```{r panels, eval = FALSE}
-stats_card(stats, "rghcard-stats.svg",
-           panels = c("actions", "top_starred"))
+plot_stats_card(stats, "rghcard-stats.svg",
+                panels = c("actions", "top_starred"))
 ```
 
 ```{r panels-show, echo = FALSE}
@@ -141,7 +141,7 @@ the GitHub Actions runs, the most starred repositories and the languages as its 
 ```{r public, eval = FALSE}
 # dir = NULL keeps nothing on disk
 octocat <- collect_stats(user = "octocat", dir = NULL)
-stats_card(octocat, "octocat-stats.svg")
+plot_stats_card(octocat, "octocat-stats.svg")
 ```
 
 ```{r public-show, echo = FALSE}
@@ -160,8 +160,8 @@ runs is shorter: one collection reads the runs of the last 14 days.
 and so does `file`, which [chooses the format](cards-in-r.html#svg-png-or-svg-code):
 
 ```{r light, eval = FALSE}
-stats_card(stats, "rghcard-stats-light.svg", theme = "light",
-           title = "My repositories")
+plot_stats_card(stats, "rghcard-stats-light.svg", theme = "light",
+                title = "My repositories")
 ```
 
 ```{r light-show, echo = FALSE}

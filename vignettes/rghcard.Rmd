@@ -49,11 +49,11 @@ library(rghcard)
 
 ## The cards
 
-`example_stats()` returns the statistics of a made-up user, `example-user`, with eight
+`get_example_stats()` returns the statistics of a made-up user, `example-user`, with eight
 repositories, 30 days of traffic and contributions since March 2019:
 
 ```{r example}
-stats <- example_stats()
+stats <- get_example_stats()
 stats
 ```
 
@@ -61,33 +61,33 @@ Each card has its function, with its own key figures and charts:
 
 | Function | What the card shows |
 |-----|---------------|
-| `contributions_card()` | The contributions, commits and streaks of the user, and the languages they commit in. |
-| `stats_card()` | The stars, page views, clones, release downloads and GitHub Actions runs of their repositories. |
-| `activity_card()` | Their pull requests, issues, reviews and followers, and their contributions by type and by day of the week. |
-| `visitors_card()` | The unique visitors and cloners of the last 14 days, the sites that sent them and the pages they viewed. |
-| `actions_card()` | Their GitHub Actions runs: how many succeeded and failed, how long they took, and the busiest workflows. |
-| `code_card()` | The size of their code in each language, their largest repositories, their stars month by month, and their forks and watchers. |
+| `plot_contributions_card()` | The contributions, commits and streaks of the user, and the languages they commit in. |
+| `plot_stats_card()` | The stars, page views, clones, release downloads and GitHub Actions runs of their repositories. |
+| `plot_activity_card()` | Their pull requests, issues, reviews and followers, and their contributions by type and by day of the week. |
+| `plot_visitors_card()` | The unique visitors and cloners of the last 14 days, the sites that sent them and the pages they viewed. |
+| `plot_actions_card()` | Their GitHub Actions runs: how many succeeded and failed, how long they took, and the busiest workflows. |
+| `plot_code_card()` | The size of their code in each language, their largest repositories, their stars month by month, and their forks and watchers. |
 
-`contributions_card()` draws their contributions, as an SVG or a PNG file, and [The contributions
-card](contributions-card.html) explains each of its numbers and charts:
+`plot_contributions_card()` draws their contributions, as an SVG or a PNG file, and [The
+contributions card](contributions-card.html) explains each of its numbers and charts:
 
 ```{r contributions, eval = FALSE}
-contributions_card(stats, "contributions.svg")
+plot_contributions_card(stats, "contributions.svg")
 ```
 
 ```{r contributions-show, echo = FALSE}
-show_card(contributions_card, stats)
+show_card(plot_contributions_card, stats)
 ```
 
-`stats_card()` draws the statistics of their repositories, and [The statistics
+`plot_stats_card()` draws the statistics of their repositories, and [The statistics
 card](stats-card.html) explains them:
 
 ```{r stats, eval = FALSE}
-stats_card(stats, "stats.svg")
+plot_stats_card(stats, "stats.svg")
 ```
 
 ```{r stats-show, echo = FALSE}
-show_card(stats_card, stats)
+show_card(plot_stats_card, stats)
 ```
 
 [More cards](more-cards.html) shows the other four, and [Draw the cards in
@@ -100,8 +100,8 @@ token of yours, and keeps them as a history of CSV files, in `rghcard-data/` by 
 
 ```{r collect, eval = FALSE}
 stats <- collect_stats()
-contributions_card(stats, "rghcard-contributions.svg")
-stats_card(stats, "rghcard-stats.svg")
+plot_contributions_card(stats, "rghcard-contributions.svg")
+plot_stats_card(stats, "rghcard-stats.svg")
 ```
 
 [Draw the cards in R](cards-in-r.html#your-own-statistics) goes through it: the token, the
@@ -132,7 +132,7 @@ use_rghcard_action("path/to/your/profile/repository")
 4. Add the cards you want to `README.md`, each in a `<picture>` like these two, which shows each
    reader the card of their mode, dark or light; the other cards are `activity`, `visitors`,
    `actions` and `code`. `use_rghcard_action()` prints the code of every card it draws, and
-   `card_snippet()` of the cards you choose:
+   `generate_card_snippet()` of the cards you choose:
 
    ```html
    <picture>

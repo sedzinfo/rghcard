@@ -33,12 +33,12 @@ high-resolution screens.}
 The file, invisibly, or the SVG code when \code{file} is \code{NULL}.
 }
 \description{
-The work of each card function, such as \code{\link[=stats_card]{stats_card()}}: checks its arguments,
+The work of each card function, such as \code{\link[=plot_stats_card]{plot_stats_card()}}: checks its arguments,
 draws the card with \code{\link[=card_svg]{card_svg()}} and writes it to \code{file}, as a PNG through rsvg or as the SVG
 code itself.
 }
 \examples{
-rghcard:::draw_card("stats", example_stats(), tempfile(fileext = ".svg"), "dark", 30, NULL,
+rghcard:::draw_card("stats", get_example_stats(), tempfile(fileext = ".svg"), "dark", 30, NULL,
                     NULL, 900)
 }
 \keyword{internal}

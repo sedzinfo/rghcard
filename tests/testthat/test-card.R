@@ -1,24 +1,25 @@
 test_that("the card of the example shows the user, the key figures and the charts", {
-  svg <- stats_card(example_stats(), file = NULL)
+  svg <- plot_stats_card(get_example_stats(), file = NULL)
   for (text in c("example-user", "Repositories", "Page views", "Clones", "Release downloads",
                  "Actions runs", "Most viewed repositories", "Clones include automated ones",
                  "3 Nov – 2 Dec 2026", "#0d1117")) {
     expect_match(svg, text, fixed = TRUE)
   }
-  expect_match(stats_card(example_stats(), file = NULL, theme = "light"), "#ffffff", fixed = TRUE)
+  expect_match(plot_stats_card(get_example_stats(), file = NULL, theme = "light"), "#ffffff",
+               fixed = TRUE)
 })
 
 test_that("`days` sets the period of the traffic", {
-  svg <- stats_card(example_stats(), file = NULL, days = 7)
+  svg <- plot_stats_card(get_example_stats(), file = NULL, days = 7)
   expect_match(svg, "26 Nov – 2 Dec 2026", fixed = TRUE)
   expect_match(svg, "per day, last 7 days", fixed = TRUE)
 })
 
 test_that("without traffic the card shows the public charts", {
-  stats <- example_stats()
+  stats <- get_example_stats()
   stats$views <- stats$views[0, ]
   stats$clones <- stats$clones[0, ]
-  svg <- stats_card(stats, file = NULL)
+  svg <- plot_stats_card(stats, file = NULL)
   for (text in c("Forks", "GitHub Actions runs", "Most starred repositories", "Languages")) {
     expect_match(svg, text, fixed = TRUE)
   }
@@ -27,31 +28,32 @@ test_that("without traffic the card shows the public charts", {
 })
 
 test_that("chosen charts are drawn, and unknown ones refused", {
-  svg <- stats_card(example_stats(), file = NULL, panels = c("top_cloned", "languages"))
+  svg <- plot_stats_card(get_example_stats(), file = NULL, panels = c("top_cloned", "languages"))
   expect_match(svg, "Most cloned repositories", fixed = TRUE)
   expect_no_match(svg, "Most viewed", fixed = TRUE)
-  expect_error(stats_card(example_stats(), file = NULL, panels = "pie"), "one to three")
-  expect_error(stats_card(example_stats(), file = NULL, days = 0), "days")
-  expect_error(stats_card(example_stats(), file = tempfile(fileext = ".jpg")), ".png or .svg")
+  expect_error(plot_stats_card(get_example_stats(), file = NULL, panels = "pie"), "one to three")
+  expect_error(plot_stats_card(get_example_stats(), file = NULL, days = 0), "days")
+  expect_error(plot_stats_card(get_example_stats(), file = tempfile(fileext = ".jpg")),
+               ".png or .svg")
 })
 
 test_that("repositories missing from the last collection are left out", {
-  stats <- example_stats()
+  stats <- get_example_stats()
   stats$repos <- stats$repos[stats$repos$repo != "tidysurvey", ]
-  expect_no_match(stats_card(stats, file = NULL), "tidysurvey", fixed = TRUE)
+  expect_no_match(plot_stats_card(stats, file = NULL), "tidysurvey", fixed = TRUE)
 })
 
 test_that("names are escaped, and the card is a valid SVG and PNG", {
-  stats <- example_stats()
+  stats <- get_example_stats()
   for (name in c("repos", "views", "clones")) {
     stats[[name]]$repo[stats[[name]]$repo == "tidysurvey"] <- "tidy<survey>&co"
   }
-  svg <- stats_card(stats, file = NULL)
+  svg <- plot_stats_card(stats, file = NULL)
   expect_match(svg, "tidy&lt;survey&gt;&amp;co", fixed = TRUE)
   svg_file <- tempfile(fileext = ".svg")
   png_file <- tempfile(fileext = ".png")
-  stats_card(stats, svg_file)
-  stats_card(stats, png_file, width = 450)   # rsvg parses the SVG to draw it
+  plot_stats_card(stats, svg_file)
+  plot_stats_card(stats, png_file, width = 450)   # rsvg parses the SVG to draw it
   expect_true(startsWith(readLines(svg_file, n = 1), "<svg"))
   expect_equal(readBin(png_file, "raw", 8), as.raw(c(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)))
 })
@@ -59,13 +61,13 @@ test_that("names are escaped, and the card is a valid SVG and PNG", {
 test_that("an empty history draws a card without charts", {
   dir <- tempfile()
   dir.create(dir)
-  svg <- stats_card(read_stats(dir), file = NULL)
+  svg <- plot_stats_card(read_stats(dir), file = NULL)
   expect_match(svg, "No data yet", fixed = TRUE)
   unlink(dir, recursive = TRUE)
 })
 
 test_that("the card ends on the last full day, before the day of the collection", {
-  stats <- example_stats()
+  stats <- get_example_stats()
   d <- card_data(stats, 30)
   expect_equal(d$end, as.Date("2026-12-02"))
   expect_equal(d$ndays, 30)
@@ -82,7 +84,7 @@ test_that("the card ends on the last full day, before the day of the collection"
 })
 
 test_that("bars have tooltips, and the card has no ids to clash with another one", {
-  svg <- stats_card(example_stats(), file = NULL)
+  svg <- plot_stats_card(get_example_stats(), file = NULL)
   expect_match(svg, "<title>2 Dec 2026: [0-9]+ page views?</title>")
   expect_match(svg, "<title>tidysurvey: [0-9,]+ page views</title>")
   expect_match(svg, 'aria-label="GitHub statistics of example-user"', fixed = TRUE)
@@ -117,14 +119,14 @@ test_that("a day at either end with the traffic of few repositories is left out"
   expect_equal(traffic_range(day(c("2026-11-18", "2026-11-19"), "a")),
                as.Date(c("2026-11-18", "2026-11-19")))
   # on the card: one repository a day behind the others does not add a quiet first day
-  stats <- example_stats()
+  stats <- get_example_stats()
   stats$views <- rbind(data.frame(repo = "plotkit", date = "2026-11-02", count = 2, uniques = 1),
                        stats$views)
-  expect_match(stats_card(stats, file = NULL, days = 60), "3 Nov – 2 Dec 2026", fixed = TRUE)
+  expect_match(plot_stats_card(stats, file = NULL, days = 60), "3 Nov – 2 Dec 2026", fixed = TRUE)
 })
 
 test_that("the contributions card shows the contributions, the streaks and the languages", {
-  svg <- contributions_card(example_stats(), file = NULL)
+  svg <- plot_contributions_card(get_example_stats(), file = NULL)
   for (text in c("GitHub contributions", "14 Mar 2019 \u2013 3 Dec 2026", "since Mar 2019",
                  "Last 12 months", "public repositories", "Current streak", "23 days",
                  "since 10 Nov", "Longest streak", "41 days", "7 Apr \u2013 17 May 2025",
@@ -134,10 +136,10 @@ test_that("the contributions card shows the contributions, the streaks and the l
   }
   expect_no_match(svg, "Clones include", fixed = TRUE)
   # the 12 months are full ones, before the month of the collection
-  d <- card_data(example_stats(), 30)
+  d <- card_data(get_example_stats(), 30)
   expect_equal(format(d$months$date, "%Y-%m"), format(seq(as.Date("2025-12-01"), by = "month",
                                                           length.out = 12), "%Y-%m"))
-  contrib <- example_stats()$contributions
+  contrib <- get_example_stats()$contributions
   expect_equal(sum(d$months$value),
                sum(contrib$count[contrib$date >= "2025-12-01" & contrib$date < "2026-12-01"]))
 })
@@ -154,17 +156,17 @@ test_that("streaks run on until the day before the collection", {
 })
 
 test_that("a card without contributions says so", {
-  stats <- example_stats()
+  stats <- get_example_stats()
   stats$contributions <- stats$contributions[0, ]
   stats$commits <- stats$commits[0, ]
-  svg <- contributions_card(stats, file = NULL)
+  svg <- plot_contributions_card(stats, file = NULL)
   for (text in c("none running", "none yet", "Nothing in these months", "No data yet")) {
     expect_match(svg, text, fixed = TRUE)
   }
 })
 
 test_that("the languages are rings in GitHub's colours, with a legend of their shares", {
-  svg <- contributions_card(example_stats(), file = NULL)
+  svg <- plot_contributions_card(get_example_stats(), file = NULL)
   expect_match(svg, 'fill="#198CE7"', fixed = TRUE)                 # R, in GitHub's blue
   expect_match(svg, "<title>R: 4 repositories (50%)</title>", fixed = TRUE)
   expect_match(svg, "<title>Shell: 71 commits (2.9%)</title>", fixed = TRUE)

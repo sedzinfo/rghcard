@@ -40,8 +40,8 @@ as bare numbers, when the profile shows them. Private repositories, with
 \code{include_private}, need a token of the user that can read them.}
 }
 \value{
-The whole history, invisibly: an \code{rghcard_stats} object, the same as \code{\link[=read_stats]{read_stats()}}
-returns.
+The whole history, invisibly: an \link{rghcard_stats} object, a list of data frames, the
+same as \code{\link[=read_stats]{read_stats()}} returns.
 }
 \description{
 Reads the statistics of the repositories a GitHub user owns and adds them to the history in
@@ -59,44 +59,22 @@ contributions out, which a profile can show as bare numbers. \code{contributions
 with another token; the rghcard action reads them with the token of its workflow, which sees
 the profile as others see it.
 
-The history has these tables:
-\itemize{
-\item \code{repos}: stars, forks, watchers, open issues, size, main language and last push of each
-repository, one row per repository on each day it is collected.
-\item \code{views} and \code{clones}: page views and clones of each repository per day (UTC days, as
-GitHub counts them), with the unique visitors and cloners of the day.
-\item \code{traffic}: the page views and clones of each repository in the 14 days that GitHub keeps,
-with its unique visitors and cloners in them, on each day it is collected.
-\item \code{referrers} and \code{pages}: the ten top referring sites of each repository and its ten most
-viewed pages, with their page views and unique visitors, in those 14 days, on each day it is
-collected.
-\item \code{releases}: downloads of each file of each release, on each day it is collected.
-\item \code{actions}: GitHub Actions runs, one row per run, with when it started and finished.
-\item \code{languages}: the bytes of code of each repository in each language, as GitHub counts them.
-\item \code{stars}: the time of each star of each repository.
-\item \code{profile}: the followers of the user, and the users they follow, on each day it is collected.
-\item \code{contributions}: the contributions of each day since the user joined GitHub, as the
-contribution graph of their profile counts them, private ones included as bare numbers
-when the profile shows them.
-\item \code{commits}: the commits of the user per repository and year, in repositories of anyone.
-\item \code{contribution_types}: the contributions of each year by type: commits, issues, pull
-requests, reviews, repositories created, and private ones as bare numbers.
-}
-
-Each collection reads the languages, the stars, the contributions, the commits and the
-contribution types whole and replaces their tables. The names of those who star, visit or
-clone are never collected: GitHub does not give them for the traffic, and the history is
+The history has 14 tables, one CSV file each: the repositories, their traffic, releases, GitHub
+Actions runs, languages and stars, the followers of the user, and their contributions and
+commits. \link{rghcard_stats} describes them column by column. The names of those who star, visit
+or clone are never collected: GitHub does not give them for the traffic, and the history is
 usually public.
 }
 \examples{
 \dontrun{
 stats <- collect_stats()
-contributions_card(stats, "rghcard-contributions.svg")
-stats_card(stats, "rghcard-stats.svg")
-visitors_card(stats, "rghcard-visitors.svg")
+plot_contributions_card(stats, "rghcard-contributions.svg")
+plot_stats_card(stats, "rghcard-stats.svg")
+plot_visitors_card(stats, "rghcard-visitors.svg")
 }
 }
 \seealso{
-\code{\link[=contributions_card]{contributions_card()}}, \code{\link[=stats_card]{stats_card()}}, \code{\link[=activity_card]{activity_card()}}, \code{\link[=visitors_card]{visitors_card()}},
-\code{\link[=actions_card]{actions_card()}} and \code{\link[=code_card]{code_card()}} draw the cards, \code{\link[=read_stats]{read_stats()}} reads the history again.
+\code{\link[=plot_contributions_card]{plot_contributions_card()}}, \code{\link[=plot_stats_card]{plot_stats_card()}}, \code{\link[=plot_activity_card]{plot_activity_card()}},
+\code{\link[=plot_visitors_card]{plot_visitors_card()}}, \code{\link[=plot_actions_card]{plot_actions_card()}} and \code{\link[=plot_code_card]{plot_code_card()}} draw the cards, and
+\code{\link[=read_stats]{read_stats()}} reads the history again.
 }

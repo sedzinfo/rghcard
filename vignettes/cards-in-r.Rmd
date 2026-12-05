@@ -34,21 +34,21 @@ is: copy it into the console of RStudio, Positron or R.
 
 ```{r example}
 library(rghcard)
-stats <- example_stats()
+stats <- get_example_stats()
 stats
 ```
 
-`example_stats()` returns the statistics of a made-up user, `example-user`, so that you can try
+`get_example_stats()` returns the statistics of a made-up user, `example-user`, so that you can try
 every card without a token. The first line says whose they are and when they were collected; the
 last lists the tables of their history, which [Charts of your own](#charts-of-your-own) uses.
-`stats_card()` draws their statistics card into a file:
+`plot_stats_card()` draws their statistics card into a file:
 
 ```{r draw, eval = FALSE}
-stats_card(stats, "rghcard-stats.svg")
+plot_stats_card(stats, "rghcard-stats.svg")
 ```
 
 ```{r draw-show, echo = FALSE}
-show_card(stats_card, stats)
+show_card(plot_stats_card, stats)
 ```
 
 The file is in the working directory, which `getwd()` shows and `setwd()` changes, or wherever
@@ -75,8 +75,8 @@ view_card("rghcard-stats.svg", "plots")
 a file or, with `file = NULL`, without one:
 
 ```{r view-drawn, eval = FALSE}
-view_card(stats_card(stats, "rghcard-stats.svg"))
-view_card(stats_card(stats, file = NULL), "plots")
+view_card(plot_stats_card(stats, "rghcard-stats.svg"))
+view_card(plot_stats_card(stats, file = NULL), "plots")
 ```
 
 ## The six cards
@@ -85,12 +85,12 @@ Each card has its function, which [Get started](rghcard.html#the-cards) lists wi
 shows:
 
 ```{r six, eval = FALSE}
-contributions_card(stats, "rghcard-contributions.svg")
-stats_card(stats, "rghcard-stats.svg")
-activity_card(stats, "rghcard-activity.svg")
-visitors_card(stats, "rghcard-visitors.svg")
-actions_card(stats, "rghcard-actions.svg")
-code_card(stats, "rghcard-code.svg")
+plot_contributions_card(stats, "rghcard-contributions.svg")
+plot_stats_card(stats, "rghcard-stats.svg")
+plot_activity_card(stats, "rghcard-activity.svg")
+plot_visitors_card(stats, "rghcard-visitors.svg")
+plot_actions_card(stats, "rghcard-actions.svg")
+plot_code_card(stats, "rghcard-code.svg")
 ```
 
 [The contributions card](contributions-card.html), [The statistics card](stats-card.html) and
@@ -103,23 +103,23 @@ any of the 23 charts, whichever card they come from; its key figures stay its ow
 the whole width of the card:
 
 ```{r one, eval = FALSE}
-stats_card(stats, "rghcard-views.svg", panels = "views")
+plot_stats_card(stats, "rghcard-views.svg", panels = "views")
 ```
 
 ```{r one-show, echo = FALSE}
-show_card(stats_card, stats, panels = "views")
+show_card(plot_stats_card, stats, panels = "views")
 ```
 
 Two or three share it, in the order given. Here the code card shows the bytes of code per
 language next to the commits per language, a chart of the contributions card:
 
 ```{r two, eval = FALSE}
-code_card(stats, "rghcard-code.svg",
-          panels = c("code_languages", "commit_languages"))
+plot_code_card(stats, "rghcard-code.svg",
+               panels = c("code_languages", "commit_languages"))
 ```
 
 ```{r two-show, echo = FALSE}
-show_card(code_card, stats, panels = c("code_languages", "commit_languages"))
+show_card(plot_code_card, stats, panels = c("code_languages", "commit_languages"))
 ```
 
 These are the charts, under the card that shows each of them by default; the article of each card
@@ -173,7 +173,7 @@ knitr::kable(charts, format = "pipe", col.names = c("Card", "Chart", "What it sh
 A name that rghcard does not know stops the card, with the list of them all:
 
 ```{r unknown, error = TRUE}
-stats_card(stats, "rghcard-stats.svg", panels = "view")
+plot_stats_card(stats, "rghcard-stats.svg", panels = "view")
 ```
 
 ## Theme, days, title and size
@@ -182,19 +182,19 @@ These options change a card:
 
 * `theme = "light"` draws the card in the colours of GitHub's light mode, and `"dark"`, the
   default, in those of its dark mode.
-* `days` sets the days of the page views, clones and runs of `stats_card()` and of the runs of
-  `actions_card()`: the last 30 by default. [The days of the card](stats-card.html#the-days-of-the-card)
-  says which days those are.
+* `days` sets the days of the page views, clones and runs of `plot_stats_card()` and of the runs
+  of `plot_actions_card()`: the last 30 by default. [The days of the
+  card](stats-card.html#the-days-of-the-card) says which days those are.
 * `title` replaces the user name and the name of the card at the top left.
 * `width` is the width of the card in pixels, 900 by default; its height follows.
 
 ```{r options, eval = FALSE}
-actions_card(stats, "rghcard-actions-light.svg", theme = "light",
-             days = 14, title = "My workflows", width = 700)
+plot_actions_card(stats, "rghcard-actions-light.svg", theme = "light",
+                  days = 14, title = "My workflows", width = 700)
 ```
 
 ```{r options-show, echo = FALSE}
-show_card(actions_card, stats, theme = "light", days = 14, title = "My workflows", width = 700)
+show_card(plot_actions_card, stats, theme = "light", days = 14, title = "My workflows", width = 700)
 ```
 
 ## SVG, PNG or SVG code
@@ -211,10 +211,10 @@ The end of the file name chooses the format:
 
 ```{r svg-code, eval = FALSE}
 # in a chunk of an R Markdown or Quarto document
-knitr::raw_html(stats_card(stats, file = NULL))
+knitr::raw_html(plot_stats_card(stats, file = NULL))
 
 # in the user interface of a Shiny app
-shiny::HTML(stats_card(stats, file = NULL))
+shiny::HTML(plot_stats_card(stats, file = NULL))
 ```
 
 A card is 900 pixels wide, so on a narrower screen it needs this CSS, as in this article, to
@@ -273,17 +273,17 @@ them as a history of CSV files in the folder `rghcard-data`, in the working dire
 returns them, for the cards to draw:
 
 ```{r own-cards, eval = FALSE}
-contributions_card(stats, "rghcard-contributions.svg")
-stats_card(stats, "rghcard-stats.svg")
+plot_contributions_card(stats, "rghcard-contributions.svg")
+plot_stats_card(stats, "rghcard-stats.svg")
 ```
 
 The cards also take the folder of the history in place of the statistics, `rghcard-data` by
-default, so in the working directory of the collection, `stats_card()` alone draws
+default, so in the working directory of the collection, `plot_stats_card()` alone draws
 `rghcard-stats.png` from it.
 
 `include_private = TRUE` and `include_forks = TRUE` add the private repositories and the forks,
 which are left out because cards are usually public. The help page of `collect_stats()`
-describes every argument and every table.
+describes every argument.
 
 ### Keep the history
 
@@ -294,7 +294,7 @@ run adds the days since the one before. `dir` chooses the folder; keep using the
 
 ```{r read, eval = FALSE}
 stats <- read_stats("rghcard-data")
-stats_card(stats, "rghcard-stats.svg", days = 90)
+plot_stats_card(stats, "rghcard-stats.svg", days = 90)
 ```
 
 ### Another user
@@ -336,7 +336,7 @@ barplot(count ~ year, data = per_year, col = "#257de0",
         main = "Contributions per year")
 ```
 
-The help page of `collect_stats()` describes every table, and ggplot2, or any other package of
+`?rghcard_stats` describes every table, column by column, and ggplot2, or any other package of
 charts, draws them as well.
 
 ## On your profile
@@ -348,17 +348,17 @@ repository on your computer:
 ```{r profile, eval = FALSE}
 profile <- "path/to/your/profile/repository"
 for (theme in c("dark", "light")) {
-  contributions_card(stats, theme = theme, file = file.path(
+  plot_contributions_card(stats, theme = theme, file = file.path(
     profile, paste0("rghcard-contributions-", theme, ".svg")))
-  stats_card(stats, theme = theme, file = file.path(
+  plot_stats_card(stats, theme = theme, file = file.path(
     profile, paste0("rghcard-stats-", theme, ".svg")))
 }
 ```
 
-`card_snippet()` gives the code that shows them in its `README.md`:
+`generate_card_snippet()` gives the code that shows them in its `README.md`:
 
 ```{r snippet}
-cat(card_snippet(cards = c("contributions", "stats")))
+cat(generate_card_snippet(cards = c("contributions", "stats")))
 ```
 
 Add it to the README, then commit and push. The cards are then public, while the history can stay

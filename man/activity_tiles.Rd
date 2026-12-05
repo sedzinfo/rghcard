@@ -18,6 +18,6 @@ GitHub, and their followers, with the users they follow. A dash stands for a num
 not collected, such as the types of contributions without a token.
 }
 \examples{
-str(rghcard:::activity_tiles(rghcard:::card_data(example_stats(), 30)))
+str(rghcard:::activity_tiles(rghcard:::card_data(get_example_stats(), 30)))
 }
 \keyword{internal}

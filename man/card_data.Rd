@@ -27,7 +27,7 @@ collected, the downloads of the last collection, and, from \code{\link[=contribu
 contributions.
 }
 \examples{
-d <- rghcard:::card_data(example_stats(), 30)
+d <- rghcard:::card_data(get_example_stats(), 30)
 c(d$start, d$end)
 head(d$views)
 }

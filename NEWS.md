@@ -1,11 +1,20 @@
 # rghcard (development version)
 
+* The functions are named with a verb first, as `collect_stats()` is. The card functions are now
+  `plot_contributions_card()`, `plot_stats_card()`, `plot_activity_card()`,
+  `plot_visitors_card()`, `plot_actions_card()` and `plot_code_card()`, and `example_stats()` is
+  `get_example_stats()`. The old names still work, with a warning that gives the new name, and
+  will be removed in a later version. Workflows that use the GitHub Action need no change.
 * `view_card()` shows a card in the Viewer pane of RStudio or Positron, as a web page that tells
   the value of each column and bar when you point at it, or in the Plots pane, as a picture drawn
   again to the size of the pane when it is resized. It takes what the card functions return: the
   file of a card, SVG or PNG, or its SVG code. The examples of the card functions show their
   cards with it, so the help pages on the website show them too.
-* `card_snippet()` is exported: it returns the README code that shows the cards, which
+* A new help page, `?rghcard_stats`, describes the statistics that `collect_stats()`,
+  `read_stats()` and `get_example_stats()` return, a list of 14 data frames: what one row of each
+  table is, and the type and meaning of each column, with what grows and what is replaced at each
+  collection. Printing the statistics points to it, and counts a table of one row as "1 row".
+* A new function, `generate_card_snippet()`, returns the README code that shows the cards, which
   `use_rghcard_action()` prints, for the cards, themes and formats you choose. By default it shows
   all six cards, in both themes, as SVG.
 * A new article, [Cards from a user name](https://sedzinfo.github.io/rghcard/articles/user-cards.html),

@@ -15,32 +15,10 @@
 #' with another token; the rghcard action reads them with the token of its workflow, which sees
 #' the profile as others see it.
 #'
-#' The history has these tables:
-#'
-#' * `repos`: stars, forks, watchers, open issues, size, main language and last push of each
-#'   repository, one row per repository on each day it is collected.
-#' * `views` and `clones`: page views and clones of each repository per day (UTC days, as
-#'   GitHub counts them), with the unique visitors and cloners of the day.
-#' * `traffic`: the page views and clones of each repository in the 14 days that GitHub keeps,
-#'   with its unique visitors and cloners in them, on each day it is collected.
-#' * `referrers` and `pages`: the ten top referring sites of each repository and its ten most
-#'   viewed pages, with their page views and unique visitors, in those 14 days, on each day it is
-#'   collected.
-#' * `releases`: downloads of each file of each release, on each day it is collected.
-#' * `actions`: GitHub Actions runs, one row per run, with when it started and finished.
-#' * `languages`: the bytes of code of each repository in each language, as GitHub counts them.
-#' * `stars`: the time of each star of each repository.
-#' * `profile`: the followers of the user, and the users they follow, on each day it is collected.
-#' * `contributions`: the contributions of each day since the user joined GitHub, as the
-#'   contribution graph of their profile counts them, private ones included as bare numbers
-#'   when the profile shows them.
-#' * `commits`: the commits of the user per repository and year, in repositories of anyone.
-#' * `contribution_types`: the contributions of each year by type: commits, issues, pull
-#'   requests, reviews, repositories created, and private ones as bare numbers.
-#'
-#' Each collection reads the languages, the stars, the contributions, the commits and the
-#' contribution types whole and replaces their tables. The names of those who star, visit or
-#' clone are never collected: GitHub does not give them for the traffic, and the history is
+#' The history has 14 tables, one CSV file each: the repositories, their traffic, releases, GitHub
+#' Actions runs, languages and stars, the followers of the user, and their contributions and
+#' commits. [rghcard_stats] describes them column by column. The names of those who star, visit
+#' or clone are never collected: GitHub does not give them for the traffic, and the history is
 #' usually public.
 #' @param user GitHub user name. By default the owner of the token or, in a GitHub Actions
 #'   workflow, the owner of the repository it runs in.
@@ -59,17 +37,18 @@
 #'   Actions workflow, reads them as the profile shows them to others: the private contributions
 #'   as bare numbers, when the profile shows them. Private repositories, with
 #'   `include_private`, need a token of the user that can read them.
-#' @return The whole history, invisibly: an `rghcard_stats` object, the same as [read_stats()]
-#'   returns.
-#' @seealso [contributions_card()], [stats_card()], [activity_card()], [visitors_card()],
-#'   [actions_card()] and [code_card()] draw the cards, [read_stats()] reads the history again.
+#' @return The whole history, invisibly: an [rghcard_stats] object, a list of data frames, the
+#'   same as [read_stats()] returns.
+#' @seealso [plot_contributions_card()], [plot_stats_card()], [plot_activity_card()],
+#'   [plot_visitors_card()], [plot_actions_card()] and [plot_code_card()] draw the cards, and
+#'   [read_stats()] reads the history again.
 #' @export
 #' @examples
 #' \dontrun{
 #' stats <- collect_stats()
-#' contributions_card(stats, "rghcard-contributions.svg")
-#' stats_card(stats, "rghcard-stats.svg")
-#' visitors_card(stats, "rghcard-visitors.svg")
+#' plot_contributions_card(stats, "rghcard-contributions.svg")
+#' plot_stats_card(stats, "rghcard-stats.svg")
+#' plot_visitors_card(stats, "rghcard-visitors.svg")
 #' }
 collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
                           include_private = FALSE, include_forks = FALSE, actions_days = 14,
@@ -355,11 +334,9 @@ collect_contributions <- function(user, token, include_private, include_forks, t
 #' @title Read the collected statistics
 #' @description Reads the history that [collect_stats()] keeps in a folder.
 #' @param dir Folder of the history.
-#' @return An `rghcard_stats` object: a list of the data frames of the history, which
-#'   [collect_stats()] describes, with the user, the day of the last collection and the day the
-#'   user joined GitHub as the attributes `user`, `updated` and `joined`.
-#' @seealso [collect_stats()] collects the statistics and describes each table, and
-#'   [stats_card()] and the other card functions draw them.
+#' @return An [rghcard_stats] object: the data frames of the history, in a list.
+#' @seealso [rghcard_stats] describes each table, [collect_stats()] collects the statistics, and
+#'   [plot_stats_card()] and the other card functions draw them.
 #' @export
 #' @examples
 #' stats <- read_stats(system.file("extdata", "example", package = "rghcard"))
@@ -397,31 +374,266 @@ read_meta <- function(dir) {
 # EXAMPLE STATISTICS
 ##########################################################################################
 #' @title Example statistics
-#' @description Statistics of a made-up user, `example-user`, with 30 days of traffic and contributions since
-#' March 2019: to try the cards without a token, from [contributions_card()] and [stats_card()] to
-#' [activity_card()], [visitors_card()], [actions_card()] and [code_card()].
-#' @return An `rghcard_stats` object, like [read_stats()] returns.
+#' @description Statistics of a made-up user, `example-user`, with 30 days of traffic and
+#' contributions since March 2019: to try the cards without a token, from
+#' [plot_contributions_card()] and [plot_stats_card()] to [plot_activity_card()],
+#' [plot_visitors_card()], [plot_actions_card()] and [plot_code_card()].
+#' @return An [rghcard_stats] object, like [read_stats()] returns.
 #' @seealso [collect_stats()] collects your own statistics, and [read_stats()] reads them again.
 #' @export
 #' @examples
-#' example_stats()
-example_stats <- function() {
+#' get_example_stats()
+get_example_stats <- function() {
   read_stats(system.file("extdata", "example", package = "rghcard", mustWork = TRUE))
 }
+##########################################################################################
+# THE STATISTICS
+##########################################################################################
+#' @title The statistics: a list of data frames
+#' @name rghcard_stats
+#' @description What [collect_stats()], [read_stats()] and [get_example_stats()] return: an
+#' `rghcard_stats` object, a list of 14 data frames, one for each table of the history, which the
+#' cards draw. Each table is also a CSV file in the folder of the history, such as `views.csv`.
+#' Printing the statistics shows a summary; `$` gets a table, such as `stats$views`, and
+#' `View(stats$views)` shows it whole in RStudio or Positron.
+#' @details
+#' # Reading the tables
+#'
+#' * **Types.** Each column holds text, numbers, or `TRUE` and `FALSE`. Days are text such as
+#'   `"2026-12-04"`, and times text such as `"2026-12-04T05:17:03Z"`, both in UTC, as GitHub gives
+#'   them; `as.Date()` turns either into a date. Years and the ids of runs are text too.
+#' * **Tables that grow, and tables replaced.** Each collection adds its rows to most tables, and a
+#'   row with the same identifying columns as an older one replaces it: the traffic of the day of
+#'   a collection is still being counted, and the next collection brings the whole day. The
+#'   tables `languages`, `stars`, `contributions`, `commits` and `contribution_types` are read
+#'   whole, and replaced, at each collection.
+#' * **Unique visitors and cloners.** `uniques` in `views`, `referrers` and `pages` is the unique
+#'   visitors, and in `clones` the unique cloners; the totals of `traffic` call them `visitors` and
+#'   `cloners`.
+#' * **Empty tables and missing values.** A table that a collection could not fill, such as
+#'   `views` without a token of the user, has no rows but keeps its columns. `NA` marks a value
+#'   that GitHub did not give, such as the main language of a repository without code.
+#'
+#' The statistics also have three attributes, which `attr()` reads, such as
+#' `attr(stats, "updated")`: `user`, the GitHub user name; `updated`, the day of the last
+#' collection; and `joined`, the day the user joined GitHub, `NA` when unknown.
+#'
+#' # The tables
+#'
+#' ## repos
+#'
+#' The repositories of the user, one row for each repository on each day of collection, identified
+#' by `date` and `repo`.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `date` | text | The day of the collection. |
+#' | `repo` | text | The name of the repository. |
+#' | `private` | logical | Whether the repository is private. |
+#' | `fork` | logical | Whether it is a fork. |
+#' | `archived` | logical | Whether it is archived. |
+#' | `stars` | number | Its stars on that day. |
+#' | `forks` | number | Its forks. |
+#' | `watchers` | number | The users who watch it; `NA` in rows collected before rghcard 0.4.0. |
+#' | `open_issues` | number | Its open issues and pull requests, which GitHub counts together. |
+#' | `size_mb` | number | Its size in megabytes, as GitHub counts it. |
+#' | `language` | text | Its main language, the one GitHub detects for most of its code. |
+#' | `last_push` | text | The day of the last push to it. |
+#'
+#' ## views
+#'
+#' The page views of each repository per day, identified by `repo` and `date`. GitHub keeps 14
+#' days; the history keeps every day collected.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `repo` | text | The repository. |
+#' | `date` | text | The day. |
+#' | `count` | number | The page views of the day. |
+#' | `uniques` | number | The unique visitors of the day. |
+#'
+#' ## clones
+#'
+#' The clones of each repository per day, identified by `repo` and `date`, kept as the page views
+#' are.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `repo` | text | The repository. |
+#' | `date` | text | The day. |
+#' | `count` | number | The clones of the day. |
+#' | `uniques` | number | The unique cloners of the day. |
+#'
+#' ## traffic
+#'
+#' GitHub's totals of the 14 days it keeps, for each repository on each day of collection,
+#' identified by `fetched` and `repo`. Someone who visits on several days counts once in them.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `fetched` | text | The day of the collection. |
+#' | `repo` | text | The repository. |
+#' | `views` | number | The page views of the 14 days. |
+#' | `visitors` | number | Their unique visitors. |
+#' | `clones` | number | The clones of the 14 days. |
+#' | `cloners` | number | Their unique cloners. |
+#'
+#' ## referrers
+#'
+#' The ten sites that sent the most visitors to each repository in GitHub's 14 days, on each day
+#' of collection, identified by `fetched`, `repo` and `referrer`.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `fetched` | text | The day of the collection. |
+#' | `repo` | text | The repository. |
+#' | `referrer` | text | The site, such as `google.com` or `github.com`. |
+#' | `count` | number | The page views that it sent in the 14 days. |
+#' | `uniques` | number | The unique visitors that it sent. |
+#'
+#' ## pages
+#'
+#' The ten most viewed pages of each repository in GitHub's 14 days, on each day of collection,
+#' identified by `fetched`, `repo` and `path`.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `fetched` | text | The day of the collection. |
+#' | `repo` | text | The repository. |
+#' | `path` | text | The path of the page on GitHub, such as `/example-user/tidysurvey/issues`. |
+#' | `title` | text | The title of the page. |
+#' | `count` | number | Its page views in the 14 days. |
+#' | `uniques` | number | Its unique visitors. |
+#'
+#' ## releases
+#'
+#' The downloads of each file of each release, on each day of collection, identified by `fetched`,
+#' `repo`, `release` and `file`. Releases without files are left out.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `fetched` | text | The day of the collection. |
+#' | `repo` | text | The repository. |
+#' | `release` | text | The tag of the release, such as `v1.2.0`. |
+#' | `file` | text | The name of the file. |
+#' | `downloads` | number | Its downloads since the release was published. |
+#'
+#' ## actions
+#'
+#' The GitHub Actions runs of the repositories, one row per run, identified by `id`. Each
+#' collection reads the runs of the last `actions_days` days of [collect_stats()], and updates the
+#' rows of the runs it had.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `id` | text | GitHub's number of the run. |
+#' | `repo` | text | The repository. |
+#' | `workflow` | text | The name of the workflow, such as `R-CMD-check`. |
+#' | `event` | text | What started the run, such as `push`, `pull_request` or `schedule`. |
+#' | `conclusion` | text | How the run ended, such as `success`, `failure` or `cancelled`; `NA` while it runs. |
+#' | `created` | text | The time the run was created. |
+#' | `started` | text | The time it started; `NA` in rows collected before rghcard 0.4.0. |
+#' | `finished` | text | The time it ended; `NA` while it runs, and in rows collected before rghcard 0.4.0. |
+#'
+#' ## languages
+#'
+#' The code of each repository in each language, as the language bar of a repository counts it,
+#' identified by `repo` and `language`. Replaced at each collection.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `repo` | text | The repository. |
+#' | `language` | text | The language. |
+#' | `bytes` | number | The bytes of code in that language. |
+#'
+#' ## stars
+#'
+#' Each star of the repositories, identified by `repo` and `starred`. Replaced at each collection,
+#' and empty for another user, whose stars GitHub does not date.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `repo` | text | The repository. |
+#' | `starred` | text | The time of the star. |
+#'
+#' ## profile
+#'
+#' The followers of the user, one row for each day of collection, identified by `date`.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `date` | text | The day of the collection. |
+#' | `followers` | number | The users who follow the user. |
+#' | `following` | number | The users they follow. |
+#'
+#' ## contributions
+#'
+#' The contributions of the user on each day since they joined GitHub, as the contribution graph
+#' of their profile counts them, identified by `date`. Replaced at each collection.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `date` | text | The day. |
+#' | `count` | number | The contributions of the day. |
+#'
+#' ## commits
+#'
+#' The commits of the user in each repository each year, in repositories of anyone, identified by
+#' `year`, `owner` and `repo`. Replaced at each collection. Private repositories and forks are
+#' left out unless [collect_stats()] was asked for them, and GitHub gives 100 repositories a year
+#' at most.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `year` | text | The year, such as `"2026"`. |
+#' | `owner` | text | The owner of the repository: the user, or someone else. |
+#' | `repo` | text | The repository. |
+#' | `private` | logical | Whether it is private. |
+#' | `language` | text | Its main language. |
+#' | `commits` | number | The commits of the user in it that year. |
+#'
+#' ## contribution_types
+#'
+#' The contributions of the user each year by type, identified by `year`. Replaced at each
+#' collection.
+#'
+#' | Column | Type | What it holds |
+#' |---|---|---|
+#' | `year` | text | The year. |
+#' | `commits` | number | The commits. |
+#' | `issues` | number | The issues opened. |
+#' | `pull_requests` | number | The pull requests opened. |
+#' | `reviews` | number | The reviews of pull requests. |
+#' | `repositories` | number | The repositories created. |
+#' | `private` | number | The contributions to private repositories, which GitHub gives as bare numbers. |
+#' @seealso [collect_stats()] collects the statistics, [read_stats()] reads them again, and
+#'   [plot_stats_card()] and the other card functions draw them.
+#' @examples
+#' stats <- get_example_stats()
+#' stats                     # a summary
+#' names(stats)              # the 14 tables
+#' head(stats$views)         # one of them
+#' attr(stats, "updated")    # the day of the last collection
+#'
+#' # the page views of all the repositories per day, the days as dates
+#' views <- aggregate(count ~ date, data = stats$views, FUN = sum)
+#' views$date <- as.Date(views$date)
+#' head(views)
+NULL
 ##########################################################################################
 # PRINT STATISTICS
 ##########################################################################################
 #' @title Print GitHub statistics
 #' @description Prints a summary of the statistics: the user and the day of the last collection,
-#' the repositories and their stars, the days of the traffic, the contributions, and the number
-#' of rows of each table.
-#' @param x Statistics, from [collect_stats()], [read_stats()] or [example_stats()].
+#' the repositories and their stars, the days of the traffic, the contributions, the number of
+#' rows of each table, and where their columns are described.
+#' @param x Statistics, from [collect_stats()], [read_stats()] or [get_example_stats()].
 #' @param ... Not used.
 #' @return `x`, invisibly.
-#' @seealso [collect_stats()] describes each table of the statistics.
+#' @seealso [rghcard_stats] describes each table of the statistics.
 #' @export
 #' @examples
-#' print(example_stats())
+#' print(get_example_stats())
 print.rghcard_stats <- function(x, ...) {
   repos <- x$repos[x$repos$date == suppressWarnings(max(x$repos$date)), ]
   cat("GitHub statistics of ", attr(x, "user"), ", collected until ", format(attr(x, "updated")),
@@ -434,7 +646,10 @@ print.rghcard_stats <- function(x, ...) {
     cat(", ", format(sum(x$contributions$count), big.mark = ","), " contributions since ",
         min(x$contributions$date), sep = "")
   }
-  cat("\nTables:", paste0(names(x), " (", vapply(x, nrow, 0), " rows)", collapse = ", "), "\n")
+  rows <- vapply(x, nrow, 0)
+  cat("\nTables:", paste0(names(x), " (", rows, ifelse(rows == 1, " row)", " rows)"), collapse = ", "),
+      "\n")
+  cat("Each table is a data frame, such as stats$views: ?rghcard_stats describes their columns.\n")
   invisible(x)
 }
 ##########################################################################################

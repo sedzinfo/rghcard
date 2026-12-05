@@ -176,9 +176,10 @@ runs:
         panels <- function(name) if (length(words(name))) words(name)
 
         # each card, the function that draws it and the charts given for it
-        draw <- list(contributions = rghcard::contributions_card, stats = rghcard::stats_card,
-                     activity = rghcard::activity_card, visitors = rghcard::visitors_card,
-                     actions = rghcard::actions_card, code = rghcard::code_card)
+        draw <- list(contributions = rghcard::plot_contributions_card,
+                     stats = rghcard::plot_stats_card, activity = rghcard::plot_activity_card,
+                     visitors = rghcard::plot_visitors_card, actions = rghcard::plot_actions_card,
+                     code = rghcard::plot_code_card)
         charts <- list(contributions = panels("contributions-panels"),
                        stats = panels("stats-panels"), activity = panels("activity-panels"),
                        visitors = panels("visitors-panels"), actions = panels("actions-panels"),

@@ -48,7 +48,7 @@ test_that("by default the workflow is the package's own, which runs as it is", {
 
 test_that("the README code shows the cards, in the reader's mode", {
   cards <- c("contributions", "stats", "activity", "visitors", "actions", "code")
-  both <- card_snippet(c("dark", "light"), cards, "svg")
+  both <- generate_card_snippet(c("dark", "light"), cards, "svg")
   expect_match(both, 'srcset="rghcard-contributions-dark.svg"', fixed = TRUE)
   expect_match(both, 'src="rghcard-stats-light.svg"', fixed = TRUE)
   expect_match(both, '<img alt="GitHub Actions" src="rghcard-actions-light.svg"', fixed = TRUE)
@@ -56,20 +56,21 @@ test_that("the README code shows the cards, in the reader's mode", {
   # in the order given
   expect_equal(unlist(regmatches(both, gregexpr("(?<=srcset=.rghcard-)[a-z]+", both, perl = TRUE))),
                cards)
-  one <- card_snippet("light", "stats", "png")
+  one <- generate_card_snippet("light", "stats", "png")
   expect_equal(one, '<img alt="GitHub statistics" src="rghcard-stats-light.png" width="100%"/>\n')
   # cards drawn in both formats are shown as SVG
-  expect_match(card_snippet("dark", "code", c("png", "svg")), 'src="rghcard-code-dark.svg"',
-               fixed = TRUE)
+  expect_match(generate_card_snippet("dark", "code", c("png", "svg")),
+               'src="rghcard-code-dark.svg"', fixed = TRUE)
 })
 
 test_that("by default the README code shows the six cards in both themes, as SVG", {
   cards <- c("contributions", "stats", "activity", "visitors", "actions", "code")
-  expect_identical(card_snippet(), card_snippet(c("dark", "light"), cards, "svg"))
-  expect_match(card_snippet(cards = "stats"), 'srcset="rghcard-stats-dark.svg"', fixed = TRUE)
-  expect_error(card_snippet(cards = "streaks"), "should be one of")
-  expect_error(card_snippet(themes = "blue"), "should be one of")
-  expect_error(card_snippet(format = "jpg"), "should be one of")
+  expect_identical(generate_card_snippet(), generate_card_snippet(c("dark", "light"), cards, "svg"))
+  expect_match(generate_card_snippet(cards = "stats"), 'srcset="rghcard-stats-dark.svg"',
+               fixed = TRUE)
+  expect_error(generate_card_snippet(cards = "streaks"), "should be one of")
+  expect_error(generate_card_snippet(themes = "blue"), "should be one of")
+  expect_error(generate_card_snippet(format = "jpg"), "should be one of")
 })
 
 test_that("the workflow runs the action of the latest release 0.x, with the token", {
@@ -116,7 +117,7 @@ run_action_code <- function(code, ...) {
   collected <- NULL
   local_mocked_bindings(collect_stats = function(...) {
     collected <<- list(...)
-    example_stats()
+    get_example_stats()
   })
   eval(parse(text = code), envir = new.env())
   collected

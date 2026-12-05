@@ -31,4 +31,4 @@ system("R CMD Rd2pdf . --force --no-preview --output=rghcard.pdf")
 if (.Platform$OS.type == "windows") shell.exec("rghcard.pdf") else system("evince rghcard.pdf")
 system("R CMD build .")
 
-stats_card(example_stats(), file.path(tempdir(), "card.png"))
+plot_stats_card(get_example_stats(), file.path(tempdir(), "card.png"))

@@ -10,9 +10,7 @@ read_stats(dir = "rghcard-data")
 \item{dir}{Folder of the history.}
 }
 \value{
-An \code{rghcard_stats} object: a list of the data frames of the history, which
-\code{\link[=collect_stats]{collect_stats()}} describes, with the user, the day of the last collection and the day the
-user joined GitHub as the attributes \code{user}, \code{updated} and \code{joined}.
+An \link{rghcard_stats} object: the data frames of the history, in a list.
 }
 \description{
 Reads the history that \code{\link[=collect_stats]{collect_stats()}} keeps in a folder.
@@ -23,6 +21,6 @@ stats
 head(stats$views)
 }
 \seealso{
-\code{\link[=collect_stats]{collect_stats()}} collects the statistics and describes each table, and
-\code{\link[=stats_card]{stats_card()}} and the other card functions draw them.
+\link{rghcard_stats} describes each table, \code{\link[=collect_stats]{collect_stats()}} collects the statistics, and
+\code{\link[=plot_stats_card]{plot_stats_card()}} and the other card functions draw them.
 }

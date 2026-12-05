@@ -32,22 +32,22 @@ your profile.
 
 ```{r library}
 library(rghcard)
-stats <- example_stats()
+stats <- get_example_stats()
 ```
 
-`example_stats()` returns the made-up statistics of a user named `example-user`, collected on 3
+`get_example_stats()` returns the made-up statistics of a user named `example-user`, collected on 3
 December 2026, so that this article runs without a token.
 
 ## The activity card
 
-`activity_card()` draws how the user contributes:
+`plot_activity_card()` draws how the user contributes:
 
 ```{r activity, eval = FALSE}
-activity_card(stats, "rghcard-activity.svg")
+plot_activity_card(stats, "rghcard-activity.svg")
 ```
 
 ```{r activity-show, echo = FALSE}
-show_card(activity_card, stats)
+show_card(plot_activity_card, stats)
 ```
 
 | Figure | What it counts |
@@ -78,14 +78,14 @@ The contributions are those of the contribution graph of the profile. The charts
 
 ## The visitors card
 
-`visitors_card()` draws who visits the repositories and where they come from:
+`plot_visitors_card()` draws who visits the repositories and where they come from:
 
 ```{r visitors, eval = FALSE}
-visitors_card(stats, "rghcard-visitors.svg")
+plot_visitors_card(stats, "rghcard-visitors.svg")
 ```
 
 ```{r visitors-show, echo = FALSE}
-show_card(visitors_card, stats)
+show_card(plot_visitors_card, stats)
 ```
 
 | Figure | What it counts |
@@ -115,14 +115,14 @@ this needs [a token of the user](user-cards.html#what-a-user-name-brings).
 
 ## The GitHub Actions card
 
-`actions_card()` draws the GitHub Actions runs of the repositories:
+`plot_actions_card()` draws the GitHub Actions runs of the repositories:
 
 ```{r actions, eval = FALSE}
-actions_card(stats, "rghcard-actions.svg")
+plot_actions_card(stats, "rghcard-actions.svg")
 ```
 
 ```{r actions-show, echo = FALSE}
-show_card(actions_card, stats)
+show_card(plot_actions_card, stats)
 ```
 
 | Figure | What it counts |
@@ -150,24 +150,24 @@ The days are the last 30, as on the statistics card, and `days` changes them. Th
   of the others:
 
 ```{r failed, eval = FALSE}
-actions_card(stats, "rghcard-actions.svg", days = 14,
-             panels = c("actions", "top_failed", "run_time"))
+plot_actions_card(stats, "rghcard-actions.svg", days = 14,
+                  panels = c("actions", "top_failed", "run_time"))
 ```
 
 ```{r failed-show, echo = FALSE}
-show_card(actions_card, stats, days = 14, panels = c("actions", "top_failed", "run_time"))
+show_card(plot_actions_card, stats, days = 14, panels = c("actions", "top_failed", "run_time"))
 ```
 
 ## The code card
 
-`code_card()` draws what the code of the repositories is made of:
+`plot_code_card()` draws what the code of the repositories is made of:
 
 ```{r code, eval = FALSE}
-code_card(stats, "rghcard-code.svg")
+plot_code_card(stats, "rghcard-code.svg")
 ```
 
 ```{r code-show, echo = FALSE}
-show_card(code_card, stats)
+show_card(plot_code_card, stats)
 ```
 
 | Figure | What it counts |
@@ -199,10 +199,10 @@ card](cards-in-r.html#theme-days-title-and-size), and so does `file`, which [cho
 format](cards-in-r.html#svg-png-or-svg-code):
 
 ```{r light, eval = FALSE}
-code_card(stats, "rghcard-code-light.svg", theme = "light",
-          title = "My code")
+plot_code_card(stats, "rghcard-code-light.svg", theme = "light",
+               title = "My code")
 ```
 
 ```{r light-show, echo = FALSE}
-show_card(code_card, stats, theme = "light", title = "My code")
+show_card(plot_code_card, stats, theme = "light", title = "My code")
 ```

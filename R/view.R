@@ -2,8 +2,8 @@
 # VIEW A CARD
 ##########################################################################################
 #' @title Show a card in the Viewer or the Plots pane
-#' @description Shows a card that [stats_card()] or another card function drew: in the Viewer
-#' pane of RStudio or Positron, as a web page, or in the Plots pane, as a picture.
+#' @description Shows a card that [plot_stats_card()] or another card function drew: in the
+#' Viewer pane of RStudio or Positron, as a web page, or in the Plots pane, as a picture.
 #' @details The Viewer shows the card as a web page: an SVG card stays sharp at any size and tells
 #' the value of each column and bar when you point at it, and a card wider than the pane shrinks
 #' to fit it. The Viewer is the one that the `viewer` option names, which RStudio, Positron and the
@@ -17,16 +17,16 @@
 #'   function returns it, or the SVG code that it returns with `file = NULL`.
 #' @param where `"viewer"`, the Viewer pane, or `"plots"`, the Plots pane.
 #' @return `card`, invisibly.
-#' @seealso [stats_card()], [contributions_card()], [activity_card()], [visitors_card()],
-#'   [actions_card()] and [code_card()] draw the cards.
+#' @seealso [plot_stats_card()], [plot_contributions_card()], [plot_activity_card()],
+#'   [plot_visitors_card()], [plot_actions_card()] and [plot_code_card()] draw the cards.
 #' @export
 #' @examples
-#' card <- stats_card(example_stats(), file = NULL)
+#' card <- plot_stats_card(get_example_stats(), file = NULL)
 #' view_card(card, "plots")
 #' if (interactive()) view_card(card)
 #'
 #' # the file that a card function drew, as it returns it
-#' file <- code_card(example_stats(), tempfile(fileext = ".svg"), theme = "light")
+#' file <- plot_code_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light")
 #' if (interactive()) view_card(file)
 view_card <- function(card, where = c("viewer", "plots")) {
   where <- match.arg(where)
@@ -49,7 +49,7 @@ view_card <- function(card, where = c("viewer", "plots")) {
 #' @return A list of `svg`, the SVG code, and `png`, the PNG file: one of them is `NULL`.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::card_source(stats_card(example_stats(), file = NULL)))
+#' str(rghcard:::card_source(plot_stats_card(get_example_stats(), file = NULL)))
 card_source <- function(card) {
   if (!is.character(card) || length(card) != 1 || is.na(card)) {
     stop("`card` must be a card: the file that a card function drew, or its SVG code.",
@@ -77,7 +77,7 @@ card_source <- function(card) {
 #' @return The page, `index.html`, with its full path.
 #' @keywords internal
 #' @examples
-#' rghcard:::card_page(rghcard:::card_source(stats_card(example_stats(), file = NULL)))
+#' rghcard:::card_page(rghcard:::card_source(plot_stats_card(get_example_stats(), file = NULL)))
 card_page <- function(source) {
   dir <- tempfile("rghcard-")
   dir.create(dir)
@@ -119,7 +119,7 @@ card_page <- function(source) {
 #' @return The width in pixels.
 #' @keywords internal
 #' @examples
-#' file <- stats_card(example_stats(), tempfile(fileext = ".png"))
+#' file <- plot_stats_card(get_example_stats(), tempfile(fileext = ".png"))
 #' rghcard:::png_width(file)   # twice the width of the card
 png_width <- function(file) {
   header <- readBin(file, "raw", 24)
@@ -137,7 +137,7 @@ png_width <- function(file) {
 #' @return `NULL`, invisibly.
 #' @keywords internal
 #' @examples
-#' rghcard:::card_plot(rghcard:::card_source(stats_card(example_stats(), file = NULL)))
+#' rghcard:::card_plot(rghcard:::card_source(plot_stats_card(get_example_stats(), file = NULL)))
 card_plot <- function(source) {
   picture <- NULL
   if (is.null(source$svg)) {
@@ -166,7 +166,7 @@ card_plot <- function(source) {
 #' @keywords internal
 #' @exportS3Method grid::makeContent
 #' @examples
-#' card <- grid::gTree(svg = stats_card(example_stats(), file = NULL), picture = NULL,
+#' card <- grid::gTree(svg = plot_stats_card(get_example_stats(), file = NULL), picture = NULL,
 #'                     cl = "rghcard_card")
 #' grid::grid.newpage()
 #' grid::grid.draw(card)   # grid calls makeContent() as it draws the card
@@ -194,7 +194,7 @@ makeContent.rghcard_card <- function(x) {
 #'   900 and 490 too if the root element lacks them.
 #' @keywords internal
 #' @examples
-#' rghcard:::svg_size(stats_card(example_stats(), file = NULL))
+#' rghcard:::svg_size(plot_stats_card(get_example_stats(), file = NULL))
 svg_size <- function(svg) {
   root <- regmatches(svg, regexpr("<svg[^>]*>", svg))
   size <- suppressWarnings(as.numeric(c(sub('.*\\swidth="([0-9.]+)".*', "\\1", root),
