@@ -23,9 +23,9 @@ document()
 if ("rghcard" %in% loadedNamespaces()) unloadNamespace("rghcard") # an old version still loaded would make the reinstalled one look corrupt
 if ("rghcard" %in% rownames(installed.packages())) remove.packages("rghcard")
 install()
+test()
 library(rghcard)
 
-test()
 pkgdown::build_site(getwd(), lazy = TRUE)
 system("R CMD Rd2pdf . --force --no-preview --output=rghcard.pdf")
 if (.Platform$OS.type == "windows") shell.exec("rghcard.pdf") else system("evince rghcard.pdf")
