@@ -41,7 +41,6 @@ the profile repository. `use_rghcard_action()` writes the workflow that runs it,
 | `R/card.R` | the six card functions and everything that draws a card |
 | `R/view.R` | `view_card()` |
 | `R/action.R` | `use_rghcard_action()` and `generate_card_snippet()` |
-| `R/deprecated.R` | the old names of renamed functions, which warn and call the new ones |
 | `action.yml` | the GitHub Action |
 | `inst/workflow/rghcard.yml` | the workflow that `use_rghcard_action()` writes |
 | `inst/extdata/example/` | the made-up statistics of `get_example_stats()`, written by `data-raw/example.R` |
@@ -85,9 +84,7 @@ built package leaves the file out.
   `@keywords internal`, and objects that are not functions, such as `panel_kinds`, `@noRd`. The
   roxygen comments are Markdown.
 * **A function's name starts with a verb**, then says what it acts on: `collect_stats()`,
-  `plot_stats_card()`, `generate_card_snippet()`. Scripts and workflows call the exported
-  functions by name, so a released function keeps its old name as an alias in `R/deprecated.R`,
-  which warns and calls the new one, for at least one release.
+  `plot_stats_card()`, `generate_card_snippet()`.
 * Each function comes after a comment banner with its name in capitals, and the comments say why
   the code does what it does.
 * British spelling: colour, licence.

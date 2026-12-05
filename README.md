@@ -199,7 +199,7 @@ The [Latest build](https://github.com/sedzinfo/rghcard/releases/tag/latest) pre-
 
 ```r
 install.packages("pak")   # once
-pak::pak("url::https://github.com/sedzinfo/rghcard/releases/download/latest/rghcard_0.4.0.tar.gz")
+pak::pak("url::https://github.com/sedzinfo/rghcard/releases/download/latest/rghcard_0.5.0.tar.gz")
 ```
 
 #### From a clone of the repository

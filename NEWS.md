@@ -1,10 +1,10 @@
-# rghcard (development version)
+# rghcard 0.5.0
 
 * The functions are named with a verb first, as `collect_stats()` is. The card functions are now
   `plot_contributions_card()`, `plot_stats_card()`, `plot_activity_card()`,
   `plot_visitors_card()`, `plot_actions_card()` and `plot_code_card()`, and `example_stats()` is
-  `get_example_stats()`. The old names still work, with a warning that gives the new name, and
-  will be removed in a later version. Workflows that use the GitHub Action need no change.
+  `get_example_stats()`. The old names are gone, so R code that calls them needs the new ones.
+  Workflows that use the GitHub Action need no change.
 * `view_card()` shows a card in the Viewer pane of RStudio or Positron, as a web page that tells
   the value of each column and bar when you point at it, or in the Plots pane, as a picture drawn
   again to the size of the pane when it is resized. It takes what the card functions return: the

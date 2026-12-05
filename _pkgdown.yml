@@ -24,10 +24,16 @@ code:
 
 destination: docs
 
-# the old address of a page: card_snippet() was renamed generate_card_snippet() before a release.
-# The pages of the functions renamed after a release, aliases of ?rghcard-deprecated, go to its
-# page by themselves
+# the old addresses of the reference pages of the functions renamed in rghcard 0.5.0, which search
+# engines may still send visitors to
 redirects:
+  - ["reference/contributions_card.html", "reference/plot_contributions_card.html"]
+  - ["reference/stats_card.html", "reference/plot_stats_card.html"]
+  - ["reference/activity_card.html", "reference/plot_activity_card.html"]
+  - ["reference/visitors_card.html", "reference/plot_visitors_card.html"]
+  - ["reference/actions_card.html", "reference/plot_actions_card.html"]
+  - ["reference/code_card.html", "reference/plot_code_card.html"]
+  - ["reference/example_stats.html", "reference/get_example_stats.html"]
   - ["reference/card_snippet.html", "reference/generate_card_snippet.html"]
 
 reference:
