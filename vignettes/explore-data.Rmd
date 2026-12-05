@@ -81,7 +81,7 @@ this article:
 
 ```{r stars-chart, fig.height = 3.2, fig.alt = "Bars of the stars of each repository of example-user: tidysurvey 48, plotkit 23, shiny-weather 12, workshop-2026 7, pyscripts 5, thesis 3, website 2 and dotfiles 1."}
 par(las = 1, bty = "n", fg = "#c2c2c2", col.axis = "#666666", mar = c(2.5, 8, 2, 1))
-barplot(rev(repos$stars), names.arg = rev(repos$repo), horiz = TRUE,
+barplot(rev(repos$stars), names.arg = rev(repos$repo), horiz = TRUE, space = 0.5,
         col = "#257de0", border = NA, main = "Stars per repository")
 ```
 
@@ -131,7 +131,7 @@ sites
 
 ```{r referrers-chart, fig.height = 2.8, fig.alt = "Bars of the page views that each site sent in the last 14 days: google.com 103, github.com 67, example-user.r-universe.dev 22, stackoverflow.com 9, fosstodon.org 6 and duckduckgo.com 5."}
 par(mar = c(2.5, 13, 2, 1))
-barplot(rev(sites$count), names.arg = rev(sites$referrer), horiz = TRUE,
+barplot(rev(sites$count), names.arg = rev(sites$referrer), horiz = TRUE, space = 0.5,
         col = "#257de0", border = NA, main = "Page views per referring site")
 ```
 
@@ -155,7 +155,7 @@ per_year
 
 ```{r year-chart, fig.alt = "Columns of the contributions of example-user per year, rising from 33 in 2019 to 105 in 2020, 214 in 2021, 420 in 2022, 477 in 2023, 685 in 2024, 1,028 in 2025 and 1,170 in 2026."}
 par(mar = c(2.5, 3.5, 2, 1))
-barplot(per_year, col = "#257de0", border = NA, main = "Contributions per year")
+barplot(per_year, space = 1, col = "#257de0", border = NA, main = "Contributions per year")
 ```
 
 Per day of the week, from 1 for Monday to 7 for Sunday, which `format()` gives in any language:
@@ -168,7 +168,8 @@ per_weekday
 ```
 
 ```{r weekday-chart, fig.alt = "Columns of the contributions of example-user per day of the week since 2019: 658 to 728 on each weekday, and 309 on Saturdays and 319 on Sundays."}
-barplot(per_weekday, col = "#257de0", border = NA, main = "Contributions per day of the week")
+barplot(per_weekday, space = 1, col = "#257de0", border = NA,
+        main = "Contributions per day of the week")
 ```
 
 `contribution_types` splits each year by type. `private` counts the contributions to private
@@ -192,7 +193,7 @@ code
 
 ```{r languages-chart, fig.height = 3.6, fig.alt = "Bars of the code of example-user per language, in kilobytes: R 748, TeX 244, HTML 61, Python 42, C++ 38, JavaScript 18, Shell 9, SCSS 8, CSS 4 and Vim Script 3."}
 par(mar = c(2.5, 7, 2, 1))
-barplot(rev(code$kilobytes), names.arg = rev(code$language), horiz = TRUE,
+barplot(rev(code$kilobytes), names.arg = rev(code$language), horiz = TRUE, space = 0.5,
         col = "#257de0", border = NA, main = "Code per language, in kilobytes")
 ```
 
