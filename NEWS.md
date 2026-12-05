@@ -17,27 +17,23 @@
 * A new function, `generate_card_snippet()`, returns the README code that shows the cards, which
   `use_rghcard_action()` prints, for the cards, themes and formats you choose. By default it shows
   all six cards, in both themes, as SVG.
-* A new article, [Cards from a user name](https://sedzinfo.github.io/rghcard/articles/user-cards.html),
-  draws the cards of any GitHub user from their user name: in a few lines of R, in a function of
-  your own and in a Shiny app where anyone types a user name and sees the card, with what a user
-  name brings without a token, with one, and with the user's own.
-* A new article, [Draw the cards in R](https://sedzinfo.github.io/rghcard/articles/cards-in-r.html),
-  goes through drawing the cards on your own computer, step by step: trying the cards on
-  made-up statistics, seeing them in the Viewer or the Plots pane, a token for your own
-  statistics, choosing the charts from all 23, the formats, keeping the history, charts of your
-  own from it with base R, and the cards on your profile without the GitHub Action.
-* The articles say each thing once and link to it from the others: installing rghcard and the
-  table of the six cards are in Get started; seeing a card, the token, the options, the formats
-  and the history in Draw the cards in R; what a token brings in Cards from a user name; and the
-  language rings in The contributions card.
+* The articles are three, written anew:
+  * [Get started](https://sedzinfo.github.io/rghcard/articles/rghcard.html) sets the cards up on
+    your GitHub profile, step by step on the GitHub website, with no R on your computer.
+  * [Plot the cards in R](https://sedzinfo.github.io/rghcard/articles/plot-cards.html) collects
+    the statistics of your account into CSV files and plots the six cards from them, as SVG or PNG
+    files, with all 23 charts to choose from.
+  * [Explore the data](https://sedzinfo.github.io/rghcard/articles/explore-data.html) goes
+    through the 14 tables behind the cards with base R, with charts of what the cards leave out.
+
+  The articles on each card are gone: the help page of each card function explains its numbers
+  and charts, and the addresses of the old articles lead to the new pages.
 * The help pages show their links, code and lists, where they showed the Markdown they are
   written in, such as `[collect_stats()]` and backticks.
 * When GitHub refuses a token, `collect_stats()` gives the pages of both kinds of token,
   fine-grained and classic, and `gitcreds::gitcreds_set()` for the git credential store.
-* The documentation was checked against the package: the articles on the contributions and the
-  statistics cards draw SVG files, as the others do; the README asks for R 4.1 or newer, which gh
-  needs; the README and the articles link to the table of all 23 charts; and the description of
-  the action names the cards of rghcard 0.4.0.
+* The documentation was checked against the package: the README asks for R 4.1 or newer, which gh
+  needs, and the description of the action names all six cards.
 * The axis of a column chart counts in whole numbers: up to 2, it had lines at the halves, which
   it labelled 0, 1, 1, 1, 2, as on the stars of a code card with 2 stars.
 

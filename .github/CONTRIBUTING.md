@@ -117,8 +117,9 @@ A chart is a *panel*, and any card can show any panel. `panel_kinds` lists all o
    `"ring"`. Its data usually comes from what `card_data()` prepares.
 3. To make it a default chart of a card, change the `panels` of that card in `card_spec()` and
    the `@param panels` of its function.
-4. Add it to the table of all the charts in `vignettes/cards-in-r.Rmd`, which does not build
-   while a name of `panel_kinds` is missing from it, and explain it in the article of its card.
+4. Add it to the table of all the charts in `vignettes/plot-cards.Rmd`, which does not build
+   while a name of `panel_kinds` is missing from it, and describe it in the `@details` of the card
+   that shows it by default.
 5. Test it, in `tests/testthat/test-card.R` or `tests/testthat/test-more-cards.R`.
 
 ### A new column or table in the history
@@ -130,12 +131,13 @@ A chart is a *panel*, and any card can show any panel. `panel_kinds` lists all o
    column of every table, in order.
 4. Add it to the example statistics in `data-raw/example.R` and run the script, then
    `data-raw/figures.R` if the cards change.
+5. A new table also goes into the list of the tables in `vignettes/explore-data.Rmd`.
 
 ### A new card
 
 A card touches more of the package: its function and the function of its key figures in
 `R/card.R`, `card_spec()`, the cards of `use_rghcard_action()` and `generate_card_snippet()`,
-the inputs of `action.yml`, the README, `data-raw/figures.R` and an article. Open an issue
+the inputs of `action.yml`, the README, `data-raw/figures.R` and the articles. Open an issue
 first, to agree on what it shows.
 
 ## Pull requests

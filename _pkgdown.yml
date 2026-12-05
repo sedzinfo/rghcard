@@ -24,8 +24,9 @@ code:
 
 destination: docs
 
-# the old addresses of the reference pages of the functions renamed in rghcard 0.5.0, which search
-# engines may still send visitors to
+# the old addresses of the pages that rghcard 0.5.0 moved, which search engines may still send
+# visitors to: the reference pages of the renamed functions, and the articles that the three new
+# ones replaced
 redirects:
   - ["reference/contributions_card.html", "reference/plot_contributions_card.html"]
   - ["reference/stats_card.html", "reference/plot_stats_card.html"]
@@ -35,6 +36,11 @@ redirects:
   - ["reference/code_card.html", "reference/plot_code_card.html"]
   - ["reference/example_stats.html", "reference/get_example_stats.html"]
   - ["reference/card_snippet.html", "reference/generate_card_snippet.html"]
+  - ["articles/cards-in-r.html", "articles/plot-cards.html"]
+  - ["articles/user-cards.html", "articles/plot-cards.html#another-users-cards"]
+  - ["articles/more-cards.html", "articles/plot-cards.html#the-six-cards"]
+  - ["articles/contributions-card.html", "reference/plot_contributions_card.html"]
+  - ["articles/stats-card.html", "reference/plot_stats_card.html"]
 
 reference:
   - title: Collect the statistics
@@ -63,11 +69,8 @@ articles:
     navbar: ~
     contents:
       - rghcard
-      - cards-in-r
-      - user-cards
-      - contributions-card
-      - stats-card
-      - more-cards
+      - plot-cards
+      - explore-data
 
 navbar:
   structure:

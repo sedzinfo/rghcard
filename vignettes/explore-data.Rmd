@@ -1,0 +1,262 @@
+---
+title: "Explore the data"
+description: "The cards are drawn from 14 tables of statistics: your repositories, their page views, clones, referring sites, releases and GitHub Actions runs, your stars, code, commits and contributions. Look into them with base R, and chart what the cards leave out."
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Explore the data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%", fig.width = 7,
+                      fig.height = 3.5)
+# the settings of par() in one chunk stay for the charts of the next ones
+knitr::opts_knit$set(global.par = TRUE)
+```
+
+The cards show a few numbers and charts out of the statistics that `collect_stats()` collects,
+and the statistics hold much more: the page views of each repository on each day, the sites that
+sent the visitors, each star with its time, each GitHub Actions run, and your contributions on
+each day since you joined GitHub. This article looks into them with base R. It uses the
+statistics of the made-up user of `get_example_stats()`; yours come from `collect_stats()`, or
+from `read_stats()` once collected, as [Plot the cards in
+R](plot-cards.html#collect-your-statistics) shows.
+
+```{r stats}
+library(rghcard)
+stats <- get_example_stats()
+stats
+```
+
+## A list of 14 tables
+
+The statistics are a list of data frames, one for each table of the history, and `$` gets one,
+such as `stats$repos`. In RStudio or Positron, `View(stats$repos)` shows a table whole.
+
+```{r names}
+names(stats)
+```
+
+| Table | One row is |
+|---|---|
+| `repos` | a repository, on a day of collection |
+| `views` | the page views of a repository on a day |
+| `clones` | the clones of a repository on a day |
+| `traffic` | GitHub's totals of a repository for the 14 days it keeps, on a day of collection |
+| `referrers` | a site that sent visitors to a repository in those 14 days |
+| `pages` | one of the most viewed pages of a repository in those 14 days |
+| `releases` | a file of a release, with its downloads |
+| `actions` | a GitHub Actions run |
+| `languages` | the code of a repository in a language |
+| `stars` | a star, with its time |
+| `profile` | the followers of the user, on a day of collection |
+| `contributions` | the contributions of the user on a day |
+| `commits` | the commits of the user in a repository in a year |
+| `contribution_types` | the contributions of the user in a year, by type |
+
+`?rghcard_stats` describes every column of every table. Days and times are text, such as
+`"2026-12-03"`, in UTC, and `as.Date()` turns them into dates. Three attributes say whose the
+statistics are and when they were collected:
+
+```{r attributes}
+attr(stats, "user")
+attr(stats, "updated")
+attr(stats, "joined")
+```
+
+## Your repositories
+
+`repos` has a row for each repository on each day of collection, so the repositories as they are
+now are the rows of the last day:
+
+```{r repos}
+repos <- stats$repos[stats$repos$date == max(stats$repos$date), ]
+repos <- repos[order(repos$stars, decreasing = TRUE), ]
+repos[, c("repo", "stars", "forks", "watchers", "open_issues", "language")]
+```
+
+The first `par()` sets quieter axes, grey and without a box, which stay for the other charts of
+this article:
+
+```{r stars-chart, fig.height = 3.2, fig.alt = "Bars of the stars of each repository of example-user: tidysurvey 48, plotkit 23, shiny-weather 12, workshop-2026 7, pyscripts 5, thesis 3, website 2 and dotfiles 1."}
+par(las = 1, bty = "n", fg = "#c2c2c2", col.axis = "#666666", mar = c(2.5, 8, 2, 1))
+barplot(rev(repos$stars), names.arg = rev(repos$repo), horiz = TRUE,
+        col = "#257de0", border = NA, main = "Stars per repository")
+```
+
+## Page views and clones
+
+`views` and `clones` have a row for each repository and day. Their sum per day, without the day of
+the collection, which GitHub was still counting and would look like a drop:
+
+```{r views}
+views <- aggregate(count ~ date, data = stats$views, FUN = sum)
+views <- views[as.Date(views$date) < attr(stats, "updated"), ]
+head(views)
+```
+
+```{r views-chart, fig.alt = "Columns of the page views of example-user per day, from 3 November to 2 December 2026: between 9 and 82 a day, half of the days between 24 and 43, and the most on 20 November."}
+par(mar = c(2.5, 3, 2, 1))
+barplot(views$count, names.arg = format(as.Date(views$date), "%d %b"),
+        col = "#257de0", border = NA, main = "Page views per day")
+```
+
+Their sum per repository:
+
+```{r views-repo}
+per_repo <- aggregate(cbind(count, uniques) ~ repo, data = stats$views, FUN = sum)
+per_repo[order(per_repo$count, decreasing = TRUE), ]
+```
+
+`uniques` counts someone who visits on three days three times, once a day. `traffic` has GitHub's
+own totals for the 14 days it keeps, in which they count once: `visitors` and `cloners`.
+
+```{r traffic}
+stats$traffic[, c("repo", "views", "visitors", "clones", "cloners")]
+```
+
+## Where the visitors come from
+
+`referrers` has the ten sites that sent the most visitors to each repository in the 14 days that
+GitHub keeps, on each day of collection. The sites of the last collection, summed over the
+repositories:
+
+```{r referrers}
+latest <- stats$referrers[stats$referrers$fetched == max(stats$referrers$fetched), ]
+sites <- aggregate(count ~ referrer, data = latest, FUN = sum)
+sites <- sites[order(sites$count, decreasing = TRUE), ]
+sites
+```
+
+```{r referrers-chart, fig.height = 2.8, fig.alt = "Bars of the page views that each site sent in the last 14 days: google.com 103, github.com 67, example-user.r-universe.dev 22, stackoverflow.com 9, fosstodon.org 6 and duckduckgo.com 5."}
+par(mar = c(2.5, 13, 2, 1))
+barplot(rev(sites$count), names.arg = rev(sites$referrer), horiz = TRUE,
+        col = "#257de0", border = NA, main = "Page views per referring site")
+```
+
+`pages` has the most viewed pages of each repository in the same way:
+
+```{r pages}
+pages <- stats$pages[stats$pages$fetched == max(stats$pages$fetched), ]
+pages[order(pages$count, decreasing = TRUE), c("title", "count", "uniques")]
+```
+
+## Contributions
+
+`contributions` has a row for each day since the user joined GitHub. Their sum per year, of
+which the first and the last are not whole years:
+
+```{r year}
+contributions <- stats$contributions
+per_year <- tapply(contributions$count, substr(contributions$date, 1, 4), sum)
+per_year
+```
+
+```{r year-chart, fig.alt = "Columns of the contributions of example-user per year, rising from 33 in 2019 to 105 in 2020, 214 in 2021, 420 in 2022, 477 in 2023, 685 in 2024, 1,028 in 2025 and 1,170 in 2026."}
+par(mar = c(2.5, 3.5, 2, 1))
+barplot(per_year, col = "#257de0", border = NA, main = "Contributions per year")
+```
+
+Per day of the week, from 1 for Monday to 7 for Sunday, which `format()` gives in any language:
+
+```{r weekday}
+weekday <- as.integer(format(as.Date(contributions$date), "%u"))
+per_weekday <- tapply(contributions$count, weekday, sum)
+names(per_weekday) <- c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+per_weekday
+```
+
+```{r weekday-chart, fig.alt = "Columns of the contributions of example-user per day of the week since 2019: 658 to 728 on each weekday, and 309 on Saturdays and 319 on Sundays."}
+barplot(per_weekday, col = "#257de0", border = NA, main = "Contributions per day of the week")
+```
+
+`contribution_types` splits each year by type. `private` counts the contributions to private
+repositories, which GitHub gives as bare numbers:
+
+```{r types}
+stats$contribution_types
+```
+
+## Code and commits
+
+`languages` has the bytes of code of each repository in each language, as the language bar of a
+repository counts them. Their sum per language, in kilobytes:
+
+```{r languages}
+code <- aggregate(bytes ~ language, data = stats$languages, FUN = sum)
+code$kilobytes <- round(code$bytes / 1000)
+code <- code[order(code$bytes, decreasing = TRUE), ]
+code
+```
+
+```{r languages-chart, fig.height = 3.6, fig.alt = "Bars of the code of example-user per language, in kilobytes: R 748, TeX 244, HTML 61, Python 42, C++ 38, JavaScript 18, Shell 9, SCSS 8, CSS 4 and Vim Script 3."}
+par(mar = c(2.5, 7, 2, 1))
+barplot(rev(code$kilobytes), names.arg = rev(code$language), horiz = TRUE,
+        col = "#257de0", border = NA, main = "Code per language, in kilobytes")
+```
+
+`commits` has the commits of the user in each repository each year, in repositories of anyone:
+`owner` says whose. Their sum per repository:
+
+```{r commits}
+commits <- aggregate(commits ~ owner + repo, data = stats$commits, FUN = sum)
+commits[order(commits$commits, decreasing = TRUE), ]
+```
+
+## Stars over time
+
+`stars` has the time of each star, so the stars can be counted on any day. Their number over
+time, a step for each star:
+
+```{r stars-time, fig.alt = "A line of the number of stars of example-user over time, from the first star in September 2020 to 38 at the end of 2024, 66 at the end of 2025 and 101 at the end of November 2026."}
+starred <- sort(as.Date(stats$stars$starred))
+par(mar = c(2.5, 3.5, 2, 1))
+plot(starred, seq_along(starred), type = "s", lwd = 2, col = "#257de0",
+     xlab = "", ylab = "", main = "Stars over time")
+```
+
+## GitHub Actions runs
+
+`actions` has a row for each run, with how it ended and its times. The runs of each workflow, by
+how they ended:
+
+```{r runs}
+runs <- stats$actions
+table(runs$workflow, runs$conclusion)
+```
+
+The minutes that a run of each workflow takes, from its start to its end, as a median:
+
+```{r minutes}
+utc <- function(x) as.POSIXct(x, tz = "UTC", format = "%Y-%m-%dT%H:%M:%SZ")
+runs$minutes <- as.numeric(difftime(utc(runs$finished), utc(runs$started), units = "mins"))
+aggregate(minutes ~ workflow, data = runs, FUN = median)
+```
+
+## Releases and followers
+
+`releases` has the downloads of each file of each release, since it was published:
+
+```{r releases}
+releases <- stats$releases[stats$releases$fetched == max(stats$releases$fetched), ]
+releases[, c("repo", "release", "file", "downloads")]
+```
+
+`profile` has the followers of the user on each day of collection, so with weekly collections it
+shows how they grow:
+
+```{r profile}
+stats$profile
+```
+
+## Keep what you find
+
+The tables are already CSV files, in the folder of the history. A table of your own saves as one
+too, for a spreadsheet:
+
+```{r save, eval = FALSE}
+write.csv(sites, "referrers.csv", row.names = FALSE)
+```
+
+ggplot2, or any other package of charts, draws the tables as well as base R does.

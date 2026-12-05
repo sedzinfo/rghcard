@@ -1,0 +1,371 @@
+---
+title: "Plot the cards in R"
+description: "Collect the statistics of your GitHub account with R, keep them as CSV files, and plot the six cards from them as SVG or PNG files: choose their charts, theme, days and size, and see them in RStudio or Positron."
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Plot the cards in R}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%")
+# a card in the page, as an SVG that scales with it: what the card functions write to a file
+show_card <- function(card, ...) knitr::raw_html(card(..., file = NULL))
+```
+
+```{css, echo = FALSE}
+svg[role="img"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em 0;
+}
+```
+
+[Get started](rghcard.html) puts the cards on your GitHub profile, where a GitHub Actions
+workflow draws them every week. rghcard plots the same cards in R, on your computer: this article
+collects the statistics of your GitHub account, keeps them as CSV files, and plots the cards from
+them as SVG or PNG files. Its code runs as it is in the console of RStudio, Positron or R.
+
+## Install rghcard
+
+```{r install, eval = FALSE}
+install.packages("rghcard", repos = c(
+  "https://sedzinfo.r-universe.dev",
+  "https://cloud.r-project.org"
+))
+```
+
+This also installs the packages that rghcard needs: gh, which reads from GitHub, and rsvg, which
+turns a card into a PNG. The [README](https://github.com/sedzinfo/rghcard#installation) has the
+other ways to install it, and how to install R.
+
+## A token
+
+GitHub shows the page views and clones of a repository only to those who can push to it, so
+rghcard reads them with a token of yours: a password that lets a program read from GitHub for
+you. The gh package, which rghcard uses, finds it by itself, if you have one. See whether you do:
+
+```{r whoami, eval = FALSE}
+gh::gh_whoami()
+```
+
+It prints your user name and the scopes of your token, or says that there is no token. Then
+[create one with this link](https://github.com/settings/tokens/new?scopes=repo&description=rghcard),
+which fills in GitHub's form: the name `rghcard` and the scope `repo`, which the page views and
+clones need. Choose when it expires, click *Generate token*, copy the token, and give it to R:
+
+```{r gitcreds, eval = FALSE}
+gitcreds::gitcreds_set()
+```
+
+It asks for the token and keeps it in the credential store of your computer, where gh, and git,
+find it in every R session. `gitcreds_set()` needs [git](https://git-scm.com/downloads); without
+it, put the token into the file `.Renviron` of your home folder, which `file.edit("~/.Renviron")`
+opens, as the line `GITHUB_PAT=` followed by the token, and restart R. Never write a token into a
+script, which others may read: anyone who has it can act as you on GitHub. When the token
+expires, create another the same way.
+
+A fine-grained token, such as the one of the workflow in [Get
+started](rghcard.html#a-token-for-the-traffic), works too, but GitHub then leaves out your
+private contributions, so the cards can count fewer contributions than your profile does.
+`contributions_token` of `collect_stats()` then reads them with another token, such as a classic
+one.
+
+## Collect your statistics
+
+```{r collect, eval = FALSE}
+library(rghcard)
+stats <- collect_stats()
+stats
+```
+
+`collect_stats()` reads the repositories you own, the public ones that are not forks, and your
+contributions since you joined GitHub: a minute or two for a few dozen repositories. It returns
+the statistics, for the cards to draw, and keeps them as CSV files in the folder `rghcard-data`
+of the working directory, which `getwd()` shows. There is a file for each of the 14 tables of the
+statistics, and `meta.csv`, with your user name, the day of the collection and the day you joined
+GitHub. These are the files of the made-up user that this article draws:
+
+```{r files}
+list.files(system.file("extdata", "example", package = "rghcard"))
+```
+
+A spreadsheet opens them, and `read_stats()` reads them back into R, without asking GitHub, as in
+a new R session:
+
+```{r read, eval = FALSE}
+stats <- read_stats("rghcard-data")
+```
+
+GitHub keeps the page views and clones for 14 days only, so collect at least once a week, into
+the same folder: each collection adds the days since the one before, and the history keeps them
+all. `include_private = TRUE` and `include_forks = TRUE` add your private repositories and your
+forks; `dir` chooses another folder, and `dir = NULL` keeps nothing on disk. The help page of
+`collect_stats()` describes every argument, and [Explore the data](explore-data.html) goes
+through the tables.
+
+## The six cards
+
+Each card has its function, which plots it into a file: an SVG file when the name of the file
+ends in `.svg`, and a PNG file when it ends in `.png`. Without a file name, it writes a PNG into
+the working directory, such as `rghcard-stats.png`. Without the statistics either, it reads them
+from the history in `rghcard-data`, so after a collection, `plot_stats_card()` alone plots the
+statistics card. The cards here are those of `get_example_stats()`, the statistics of a made-up
+user, so that they plot without a token:
+
+```{r example}
+library(rghcard)
+stats <- get_example_stats()
+```
+
+The help page of each function explains each number and chart of its card.
+
+### Contributions
+
+The contributions, commits and streaks of the user, and the languages they commit in:
+
+```{r contributions, eval = FALSE}
+plot_contributions_card(stats, "rghcard-contributions.svg")
+```
+
+```{r contributions-show, echo = FALSE}
+show_card(plot_contributions_card, stats)
+```
+
+### Statistics
+
+The stars, page views, clones, release downloads and GitHub Actions runs of their repositories:
+
+```{r stats, eval = FALSE}
+plot_stats_card(stats, "rghcard-stats.svg")
+```
+
+```{r stats-show, echo = FALSE}
+show_card(plot_stats_card, stats)
+```
+
+### Activity
+
+Their pull requests, issues, reviews and followers, and their contributions by type and by day of
+the week:
+
+```{r activity, eval = FALSE}
+plot_activity_card(stats, "rghcard-activity.svg")
+```
+
+```{r activity-show, echo = FALSE}
+show_card(plot_activity_card, stats)
+```
+
+### Visitors
+
+The unique visitors and cloners of the last 14 days, the sites that sent them and the pages they
+viewed:
+
+```{r visitors, eval = FALSE}
+plot_visitors_card(stats, "rghcard-visitors.svg")
+```
+
+```{r visitors-show, echo = FALSE}
+show_card(plot_visitors_card, stats)
+```
+
+### GitHub Actions
+
+Their GitHub Actions runs: how many succeeded and failed, how long they took, and the busiest
+workflows:
+
+```{r actions, eval = FALSE}
+plot_actions_card(stats, "rghcard-actions.svg")
+```
+
+```{r actions-show, echo = FALSE}
+show_card(plot_actions_card, stats)
+```
+
+### Code
+
+The size of their code in each language, their largest repositories, their stars month by month,
+and their forks and watchers:
+
+```{r code, eval = FALSE}
+plot_code_card(stats, "rghcard-code.svg")
+```
+
+```{r code-show, echo = FALSE}
+show_card(plot_code_card, stats)
+```
+
+## SVG, PNG or SVG code
+
+The end of the file name chooses the format:
+
+* `.svg`: sharp at any size, and about a tenth of the size of a PNG. Its text takes the fonts of
+  the screen that shows it, as GitHub's own pages do.
+* `.png`: a picture, for places that take no SVG files, such as some social networks and
+  slides. Its text takes the fonts of your computer, and it has twice as many pixels as `width`,
+  so that it stays sharp on high-resolution screens.
+
+```{r formats, eval = FALSE}
+plot_stats_card(stats, "rghcard-stats.svg")
+plot_stats_card(stats, "rghcard-stats.png")
+```
+
+A file name may hold a folder, such as `"cards/rghcard-stats.svg"`, and a folder that does not
+exist yet is created. `file = NULL` writes no file but returns the SVG code, to put the card into
+a web page that R makes, such as an R Markdown or Quarto document, as this article does, or a
+Shiny app:
+
+```{r svg-code, eval = FALSE}
+# in a chunk of an R Markdown or Quarto document
+knitr::raw_html(plot_stats_card(stats, file = NULL))
+
+# in the user interface of a Shiny app
+shiny::HTML(plot_stats_card(stats, file = NULL))
+```
+
+A card is 900 pixels wide, so on a narrower screen it needs this CSS, as in this article, to
+shrink with the page:
+
+```css
+svg[role="img"] { max-width: 100%; height: auto; }
+```
+
+## See a card in RStudio or Positron
+
+`view_card()` shows a card in the Viewer pane of RStudio or Positron:
+
+```{r view, eval = FALSE}
+view_card("rghcard-stats.svg")
+```
+
+The Viewer shows it as a web page: sharp at any size, shrunk to fit the pane, and telling the
+value of each column and bar when you point at it. In R on its own, `view_card()` opens your web
+browser instead. The Plots pane shows the card as a picture, as a GitHub profile does, without
+the values:
+
+```{r view-plots, eval = FALSE}
+view_card("rghcard-stats.svg", "plots")
+```
+
+`view_card()` takes what the card functions return, so it also shows a card as it is plotted,
+into a file or, with `file = NULL`, without one:
+
+```{r view-plotted, eval = FALSE}
+view_card(plot_stats_card(stats, "rghcard-stats.svg"))
+view_card(plot_stats_card(stats, file = NULL), "plots")
+```
+
+## Choose the charts
+
+Under its key figures, a card has one to three charts, which `panels` chooses. Any card can show
+any of the 23 charts, whichever card they come from; its key figures stay its own. One chart takes
+the whole width of the card:
+
+```{r one, eval = FALSE}
+plot_stats_card(stats, "rghcard-views.svg", panels = "views")
+```
+
+```{r one-show, echo = FALSE}
+show_card(plot_stats_card, stats, panels = "views")
+```
+
+Two or three share it, in the order given. Here the code card shows the bytes of code per
+language next to the commits per language, a chart of the contributions card:
+
+```{r two, eval = FALSE}
+plot_code_card(stats, "rghcard-code.svg",
+               panels = c("code_languages", "commit_languages"))
+```
+
+```{r two-show, echo = FALSE}
+show_card(plot_code_card, stats, panels = c("code_languages", "commit_languages"))
+```
+
+These are the charts, under the card that shows each of them by default, whose help page
+explains them:
+
+```{r charts, echo = FALSE}
+charts <- data.frame(
+  card = rep(paste0("`plot_", c("contributions", "stats", "activity", "visitors", "actions",
+                                "code"), "_card()`"), c(3, 6, 3, 3, 3, 5)),
+  chart = c("contributions", "commit_languages", "languages",
+            "views", "clones", "actions", "top_viewed", "top_cloned", "top_starred",
+            "contribution_types", "weekdays", "top_committed",
+            "visitors", "referrers", "top_pages",
+            "top_workflows", "run_time", "top_failed",
+            "code_languages", "stars_history", "largest", "top_forked", "top_watched"),
+  shows = c("Contributions per month, in the last 12 months",
+            "Commits per language, as a ring",
+            "Repositories per main language, as a ring",
+            "Page views per day",
+            "Clones per day",
+            "GitHub Actions runs per day",
+            "The five repositories with the most page views",
+            "The five repositories with the most clones",
+            "The five repositories with the most stars",
+            "Contributions by type, as a ring",
+            "Contributions per day of the week, in the last 12 months",
+            "The five repositories with the most commits of the user",
+            "Unique visitors per day",
+            "The five sites that sent the most page views",
+            "The five most viewed pages",
+            "The five workflows with the most runs",
+            "The five repositories whose runs took longest",
+            "The five workflows with the most failed runs",
+            "Bytes of code per language, as a ring",
+            "Stars at the end of each month, in the last 12 months",
+            "The five repositories with the most code",
+            "The five repositories with the most forks",
+            "The five repositories with the most watchers")
+)
+# every chart that the cards know, and no other: a new one fails the build until it is listed
+stopifnot(setequal(charts$chart, rghcard:::panel_kinds), !anyDuplicated(charts$chart))
+charts$card[duplicated(charts$card)] <- ""
+charts$chart <- paste0('`"', charts$chart, '"`')
+knitr::kable(charts, format = "pipe", col.names = c("Card", "Chart", "What it shows"))
+```
+
+A name that rghcard does not know stops the card, with the list of them all:
+
+```{r unknown, error = TRUE}
+plot_stats_card(stats, "rghcard-stats.svg", panels = "view")
+```
+
+## Theme, days, title and size
+
+These options change a card:
+
+* `theme = "light"` plots the card in the colours of GitHub's light mode, and `"dark"`, the
+  default, in those of its dark mode.
+* `days` sets the days of the page views, clones and runs of `plot_stats_card()` and of the runs
+  of `plot_actions_card()`: the last 30 by default, up to the day before the collection, the
+  last day that GitHub had finished counting.
+* `title` replaces the user name and the name of the card at the top left.
+* `width` is the width of the card in pixels, 900 by default; its height follows.
+
+```{r options, eval = FALSE}
+plot_actions_card(stats, "rghcard-actions-light.svg", theme = "light",
+                  days = 14, title = "My workflows", width = 700)
+```
+
+```{r options-show, echo = FALSE}
+show_card(plot_actions_card, stats, theme = "light", days = 14, title = "My workflows", width = 700)
+```
+
+## Another user's cards
+
+`collect_stats()` also reads the statistics of any other GitHub user:
+
+```{r another, eval = FALSE}
+octocat <- collect_stats(user = "octocat", dir = NULL)
+plot_contributions_card(octocat, "octocat-contributions.svg")
+```
+
+GitHub shows the traffic of a repository, and when each star came, only to its owner, so the
+cards of another user have no page views, clones or visitors, and the statistics card shows other
+figures and charts in their place. Without a token, GitHub answers 60 requests an hour, enough
+for the public statistics of about a dozen repositories; a token of yours allows 5,000 and adds
+the contributions, which GitHub gives only to requests with a token.
