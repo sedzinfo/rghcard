@@ -11,3 +11,6 @@
 
 # the pkgdown site: the pkgdown workflow builds and publishes it, so a local build is only a preview
 /docs/
+
+.RData
+.Rhistory
