@@ -42,8 +42,14 @@
 #'   and [plot_code_card()] draw the cards in R.
 #' @export
 #' @examples
-#' profile <- tempfile()
-#' use_rghcard_action(profile, themes = "dark", cards = c("contributions", "stats"))
+#' # the README code that shows the cards, which use_rghcard_action() prints
+#' cat(generate_card_snippet(themes = "dark", cards = c("contributions", "stats")))
+#'
+#' \dontrun{
+#' # the workflow saved into your profile repository
+#' use_rghcard_action("path/to/your/profile/repository", themes = "dark",
+#'                    cards = c("contributions", "stats"))
+#' }
 use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
                                cards = c("contributions", "stats", "activity", "visitors",
                                          "actions", "code"),

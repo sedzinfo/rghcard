@@ -19,7 +19,8 @@
   the value of each column and bar when you point at it, or in the Plots pane, as a picture drawn
   again to the size of the pane when it is resized. It takes what the card functions return: the
   file of a card, SVG or PNG, or its SVG code. The examples of the card functions show their
-  cards with it, so the help pages on the website show them too.
+  cards with it in the Plots pane, and those of `collect_stats()` show all six, so the help pages
+  on the website show them too. Only the examples that save files are not run.
 * A new help page, `?rghcard_stats`, describes the statistics that `collect_stats()`,
   `read_stats()` and `get_example_stats()` return, a list of 14 data frames: what one row of each
   table is, and the type and meaning of each column, with what grows and what is replaced at each

@@ -64,10 +64,17 @@ a card with traffic says so under the charts. Repositories that were not in the 
 collection (deleted, made private) are left out.
 }
 \examples{
-plot_stats_card(get_example_stats(), tempfile(fileext = ".png"))
-card <- plot_stats_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light",
+stats <- get_example_stats()
+view_card(plot_stats_card(stats, file = NULL), "plots")
+card <- plot_stats_card(stats, file = NULL, theme = "light",
                         panels = c("views", "top_starred", "languages"))
 view_card(card, "plots")
+
+\dontrun{
+# the card saved as an SVG or a PNG file
+plot_stats_card(stats, "rghcard-stats.svg")
+plot_stats_card(stats, "rghcard-stats.png")
+}
 }
 \seealso{
 \code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane,

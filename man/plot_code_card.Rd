@@ -58,10 +58,17 @@ still given.
 can take the place of one.
 }
 \examples{
-card <- plot_code_card(get_example_stats(), tempfile(fileext = ".svg"))
+stats <- get_example_stats()
+view_card(plot_code_card(stats, file = NULL), "plots")
+card <- plot_code_card(stats, file = NULL, theme = "light",
+                       panels = c("code_languages", "top_forked", "top_watched"))
 view_card(card, "plots")
-plot_code_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light",
-               panels = c("code_languages", "top_forked", "top_watched"))
+
+\dontrun{
+# the card saved as an SVG or a PNG file
+plot_code_card(stats, "rghcard-code.svg")
+plot_code_card(stats, "rghcard-code.png")
+}
 }
 \seealso{
 \code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=plot_stats_card]{plot_stats_card()}}

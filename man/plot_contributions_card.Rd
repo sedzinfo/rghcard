@@ -57,9 +57,15 @@ the private ones as bare numbers when the profile shows them. The commits and th
 are those in public repositories, unless \code{\link[=collect_stats]{collect_stats()}} was asked for the private ones.
 }
 \examples{
-plot_contributions_card(get_example_stats(), tempfile(fileext = ".png"))
-card <- plot_contributions_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light")
-view_card(card, "plots")
+stats <- get_example_stats()
+view_card(plot_contributions_card(stats, file = NULL), "plots")
+view_card(plot_contributions_card(stats, file = NULL, theme = "light"), "plots")
+
+\dontrun{
+# the card saved as an SVG or a PNG file
+plot_contributions_card(stats, "rghcard-contributions.svg")
+plot_contributions_card(stats, "rghcard-contributions.png")
+}
 }
 \seealso{
 \code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=plot_stats_card]{plot_stats_card()}}

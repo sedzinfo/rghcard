@@ -35,9 +35,14 @@ card <- plot_stats_card(get_example_stats(), file = NULL)
 view_card(card, "plots")
 if (interactive()) view_card(card)
 
-# the file that a card function drew, as it returns it
-file <- plot_code_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light")
-if (interactive()) view_card(file)
+\dontrun{
+# the file that a card function saved, as it returns it
+file <- plot_code_card(get_example_stats(), "rghcard-code.svg", theme = "light")
+view_card(file)
+view_card(file, "plots")
+# a PNG card, which the Plots pane shows through the png package
+view_card(plot_stats_card(get_example_stats(), "rghcard-stats.png"), "plots")
+}
 }
 \seealso{
 \code{\link[=plot_stats_card]{plot_stats_card()}}, \code{\link[=plot_contributions_card]{plot_contributions_card()}}, \code{\link[=plot_activity_card]{plot_activity_card()}},

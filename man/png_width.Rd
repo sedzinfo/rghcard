@@ -18,7 +18,11 @@ keeps it: bytes 17 to 20, after the signature of the format and the length and t
 first chunk, \code{IHDR}.
 }
 \examples{
-file <- plot_stats_card(get_example_stats(), tempfile(fileext = ".png"))
+\dontrun{
+# a card saved as a PNG file
+file <- plot_stats_card(get_example_stats(), "rghcard-stats.png")
 rghcard:::png_width(file)   # twice the width of the card
+view_card(file, "plots")
+}
 }
 \keyword{internal}

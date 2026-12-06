@@ -276,8 +276,12 @@ count_stars_per_day <- function(df) {
 #' @return `NULL`, invisibly: it is called for the file it writes.
 #' @keywords internal
 #' @examples
-#' rghcard:::write_table(rghcard:::empty_table("views"), tempdir(), "views")
-#' readLines(file.path(tempdir(), "views.csv"))
+#' \dontrun{
+#' # the table saved as rghcard-data/views.csv
+#' dir.create("rghcard-data", showWarnings = FALSE)
+#' rghcard:::write_table(rghcard:::empty_table("views"), "rghcard-data", "views")
+#' readLines(file.path("rghcard-data", "views.csv"))
+#' }
 write_table <- function(df, dir, name) {
   utils::write.csv(df, file.path(dir, paste0(name, ".csv")), row.names = FALSE,
                    fileEncoding = "UTF-8")

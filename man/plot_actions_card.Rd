@@ -58,10 +58,17 @@ repositories together.
 \code{"top_failed"}, the five workflows with the most failed runs, can take the place of one.
 }
 \examples{
-card <- plot_actions_card(get_example_stats(), tempfile(fileext = ".svg"))
+stats <- get_example_stats()
+view_card(plot_actions_card(stats, file = NULL), "plots")
+card <- plot_actions_card(stats, file = NULL, theme = "light", days = 14,
+                          panels = c("actions", "top_failed", "run_time"))
 view_card(card, "plots")
-plot_actions_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light", days = 14,
-                  panels = c("actions", "top_failed", "run_time"))
+
+\dontrun{
+# the card saved as an SVG or a PNG file
+plot_actions_card(stats, "rghcard-actions.svg")
+plot_actions_card(stats, "rghcard-actions.png")
+}
 }
 \seealso{
 \code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=plot_stats_card]{plot_stats_card()}}

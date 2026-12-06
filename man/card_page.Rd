@@ -23,6 +23,10 @@ The page goes into a new folder of the temporary folder of R, the only place the
 Viewer of RStudio shows pages from.
 }
 \examples{
-rghcard:::card_page(rghcard:::card_source(plot_stats_card(get_example_stats(), file = NULL)))
+page <- rghcard:::card_page(rghcard:::card_source(plot_stats_card(get_example_stats(),
+                                                                  file = NULL)))
+page
+# the page in the Viewer pane
+if (interactive()) getOption("viewer", utils::browseURL)(page)
 }
 \keyword{internal}

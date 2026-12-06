@@ -56,9 +56,15 @@ The days are UTC days, as GitHub counts them. The contributions of each type com
 same token as the contributions, so they are what the contributions card counts.
 }
 \examples{
-card <- plot_activity_card(get_example_stats(), tempfile(fileext = ".svg"))
-view_card(card, "plots")
-plot_activity_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light")
+stats <- get_example_stats()
+view_card(plot_activity_card(stats, file = NULL), "plots")
+view_card(plot_activity_card(stats, file = NULL, theme = "light"), "plots")
+
+\dontrun{
+# the card saved as an SVG or a PNG file
+plot_activity_card(stats, "rghcard-activity.svg")
+plot_activity_card(stats, "rghcard-activity.png")
+}
 }
 \seealso{
 \code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane,

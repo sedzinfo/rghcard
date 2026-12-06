@@ -44,11 +44,25 @@
 #'   [read_stats()] reads the history again.
 #' @export
 #' @examples
+#' # the six cards, drawn from the example statistics and shown in the Plots pane
+#' stats <- get_example_stats()
+#' view_card(plot_contributions_card(stats, file = NULL), "plots")
+#' view_card(plot_stats_card(stats, file = NULL), "plots")
+#' view_card(plot_activity_card(stats, file = NULL), "plots")
+#' view_card(plot_visitors_card(stats, file = NULL), "plots")
+#' view_card(plot_actions_card(stats, file = NULL), "plots")
+#' view_card(plot_code_card(stats, file = NULL), "plots")
+#'
 #' \dontrun{
+#' # your own statistics, saved in the folder rghcard-data, and the six cards saved as files
 #' stats <- collect_stats()
 #' plot_contributions_card(stats, "rghcard-contributions.svg")
 #' plot_stats_card(stats, "rghcard-stats.svg")
+#' plot_activity_card(stats, "rghcard-activity.svg")
 #' plot_visitors_card(stats, "rghcard-visitors.svg")
+#' plot_actions_card(stats, "rghcard-actions.svg")
+#' plot_code_card(stats, "rghcard-code.svg")
+#' view_card("rghcard-stats.svg")
 #' }
 collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
                           include_private = FALSE, include_forks = FALSE, actions_days = 14,

@@ -25,9 +25,14 @@
 #' view_card(card, "plots")
 #' if (interactive()) view_card(card)
 #'
-#' # the file that a card function drew, as it returns it
-#' file <- plot_code_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light")
-#' if (interactive()) view_card(file)
+#' \dontrun{
+#' # the file that a card function saved, as it returns it
+#' file <- plot_code_card(get_example_stats(), "rghcard-code.svg", theme = "light")
+#' view_card(file)
+#' view_card(file, "plots")
+#' # a PNG card, which the Plots pane shows through the png package
+#' view_card(plot_stats_card(get_example_stats(), "rghcard-stats.png"), "plots")
+#' }
 view_card <- function(card, where = c("viewer", "plots")) {
   where <- match.arg(where)
   source <- card_source(card)
@@ -77,7 +82,11 @@ card_source <- function(card) {
 #' @return The page, `index.html`, with its full path.
 #' @keywords internal
 #' @examples
-#' rghcard:::card_page(rghcard:::card_source(plot_stats_card(get_example_stats(), file = NULL)))
+#' page <- rghcard:::card_page(rghcard:::card_source(plot_stats_card(get_example_stats(),
+#'                                                                   file = NULL)))
+#' page
+#' # the page in the Viewer pane
+#' if (interactive()) getOption("viewer", utils::browseURL)(page)
 card_page <- function(source) {
   dir <- tempfile("rghcard-")
   dir.create(dir)
@@ -119,8 +128,12 @@ card_page <- function(source) {
 #' @return The width in pixels.
 #' @keywords internal
 #' @examples
-#' file <- plot_stats_card(get_example_stats(), tempfile(fileext = ".png"))
+#' \dontrun{
+#' # a card saved as a PNG file
+#' file <- plot_stats_card(get_example_stats(), "rghcard-stats.png")
 #' rghcard:::png_width(file)   # twice the width of the card
+#' view_card(file, "plots")
+#' }
 png_width <- function(file) {
   header <- readBin(file, "raw", 24)
   sum(as.numeric(header[17:20]) * 256^(3:0))

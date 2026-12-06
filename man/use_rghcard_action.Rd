@@ -61,8 +61,14 @@ The cards and the history are public in a public profile repository. Private rep
 left out of both.
 }
 \examples{
-profile <- tempfile()
-use_rghcard_action(profile, themes = "dark", cards = c("contributions", "stats"))
+# the README code that shows the cards, which use_rghcard_action() prints
+cat(generate_card_snippet(themes = "dark", cards = c("contributions", "stats")))
+
+\dontrun{
+# the workflow saved into your profile repository
+use_rghcard_action("path/to/your/profile/repository", themes = "dark",
+                   cards = c("contributions", "stats"))
+}
 }
 \seealso{
 \code{\link[=generate_card_snippet]{generate_card_snippet()}} gives the README code of the cards again, \code{\link[=collect_stats]{collect_stats()}}

@@ -21,7 +21,11 @@ Writes a table of the history to its CSV file in \code{dir}, in UTF-8 and withou
 names.
 }
 \examples{
-rghcard:::write_table(rghcard:::empty_table("views"), tempdir(), "views")
-readLines(file.path(tempdir(), "views.csv"))
+\dontrun{
+# the table saved as rghcard-data/views.csv
+dir.create("rghcard-data", showWarnings = FALSE)
+rghcard:::write_table(rghcard:::empty_table("views"), "rghcard-data", "views")
+readLines(file.path("rghcard-data", "views.csv"))
+}
 }
 \keyword{internal}

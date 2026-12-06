@@ -57,9 +57,15 @@ the card has no numbers. The names of the visitors are never collected: GitHub d
 them.
 }
 \examples{
-card <- plot_visitors_card(get_example_stats(), tempfile(fileext = ".svg"))
-view_card(card, "plots")
-plot_visitors_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light")
+stats <- get_example_stats()
+view_card(plot_visitors_card(stats, file = NULL), "plots")
+view_card(plot_visitors_card(stats, file = NULL, theme = "light"), "plots")
+
+\dontrun{
+# the card saved as an SVG or a PNG file
+plot_visitors_card(stats, "rghcard-visitors.svg")
+plot_visitors_card(stats, "rghcard-visitors.png")
+}
 }
 \seealso{
 \code{\link[=view_card]{view_card()}} shows the card in the Viewer or the Plots pane, \code{\link[=plot_stats_card]{plot_stats_card()}}

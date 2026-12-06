@@ -37,5 +37,6 @@ figures, up to three charts, and a note under them, as \code{\link[=card_spec]{c
 \examples{
 svg <- rghcard:::card_svg("contributions", get_example_stats(), "dark", 30, NULL, NULL, 900)
 cat(substr(svg, 1, 400))
+view_card(svg, "plots")
 }
 \keyword{internal}

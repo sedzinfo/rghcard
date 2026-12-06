@@ -43,10 +43,17 @@
 #'   [use_rghcard_action()] refreshes them on your profile.
 #' @export
 #' @examples
-#' plot_stats_card(get_example_stats(), tempfile(fileext = ".png"))
-#' card <- plot_stats_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light",
+#' stats <- get_example_stats()
+#' view_card(plot_stats_card(stats, file = NULL), "plots")
+#' card <- plot_stats_card(stats, file = NULL, theme = "light",
 #'                         panels = c("views", "top_starred", "languages"))
 #' view_card(card, "plots")
+#'
+#' \dontrun{
+#' # the card saved as an SVG or a PNG file
+#' plot_stats_card(stats, "rghcard-stats.svg")
+#' plot_stats_card(stats, "rghcard-stats.png")
+#' }
 plot_stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
                             theme = c("dark", "light"), days = 30, panels = NULL, title = NULL,
                             width = 900) {
@@ -85,9 +92,15 @@ plot_stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
 #'   contributions, and [use_rghcard_action()] refreshes the cards on your profile.
 #' @export
 #' @examples
-#' plot_contributions_card(get_example_stats(), tempfile(fileext = ".png"))
-#' card <- plot_contributions_card(get_example_stats(), tempfile(fileext = ".svg"), theme = "light")
-#' view_card(card, "plots")
+#' stats <- get_example_stats()
+#' view_card(plot_contributions_card(stats, file = NULL), "plots")
+#' view_card(plot_contributions_card(stats, file = NULL, theme = "light"), "plots")
+#'
+#' \dontrun{
+#' # the card saved as an SVG or a PNG file
+#' plot_contributions_card(stats, "rghcard-contributions.svg")
+#' plot_contributions_card(stats, "rghcard-contributions.png")
+#' }
 plot_contributions_card <- function(stats = "rghcard-data", file = "rghcard-contributions.png",
                                     theme = c("dark", "light"), panels = NULL, title = NULL,
                                     width = 900) {
@@ -124,9 +137,15 @@ plot_contributions_card <- function(stats = "rghcard-data", file = "rghcard-cont
 #'   refreshes the cards on your profile.
 #' @export
 #' @examples
-#' card <- plot_activity_card(get_example_stats(), tempfile(fileext = ".svg"))
-#' view_card(card, "plots")
-#' plot_activity_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light")
+#' stats <- get_example_stats()
+#' view_card(plot_activity_card(stats, file = NULL), "plots")
+#' view_card(plot_activity_card(stats, file = NULL, theme = "light"), "plots")
+#'
+#' \dontrun{
+#' # the card saved as an SVG or a PNG file
+#' plot_activity_card(stats, "rghcard-activity.svg")
+#' plot_activity_card(stats, "rghcard-activity.png")
+#' }
 plot_activity_card <- function(stats = "rghcard-data", file = "rghcard-activity.png",
                                theme = c("dark", "light"), panels = NULL, title = NULL,
                                width = 900) {
@@ -164,9 +183,15 @@ plot_activity_card <- function(stats = "rghcard-data", file = "rghcard-activity.
 #'   your profile.
 #' @export
 #' @examples
-#' card <- plot_visitors_card(get_example_stats(), tempfile(fileext = ".svg"))
-#' view_card(card, "plots")
-#' plot_visitors_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light")
+#' stats <- get_example_stats()
+#' view_card(plot_visitors_card(stats, file = NULL), "plots")
+#' view_card(plot_visitors_card(stats, file = NULL, theme = "light"), "plots")
+#'
+#' \dontrun{
+#' # the card saved as an SVG or a PNG file
+#' plot_visitors_card(stats, "rghcard-visitors.svg")
+#' plot_visitors_card(stats, "rghcard-visitors.png")
+#' }
 plot_visitors_card <- function(stats = "rghcard-data", file = "rghcard-visitors.png",
                                theme = c("dark", "light"), panels = NULL, title = NULL,
                                width = 900) {
@@ -204,10 +229,17 @@ plot_visitors_card <- function(stats = "rghcard-data", file = "rghcard-visitors.
 #'   your profile.
 #' @export
 #' @examples
-#' card <- plot_actions_card(get_example_stats(), tempfile(fileext = ".svg"))
+#' stats <- get_example_stats()
+#' view_card(plot_actions_card(stats, file = NULL), "plots")
+#' card <- plot_actions_card(stats, file = NULL, theme = "light", days = 14,
+#'                           panels = c("actions", "top_failed", "run_time"))
 #' view_card(card, "plots")
-#' plot_actions_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light", days = 14,
-#'                   panels = c("actions", "top_failed", "run_time"))
+#'
+#' \dontrun{
+#' # the card saved as an SVG or a PNG file
+#' plot_actions_card(stats, "rghcard-actions.svg")
+#' plot_actions_card(stats, "rghcard-actions.png")
+#' }
 plot_actions_card <- function(stats = "rghcard-data", file = "rghcard-actions.png",
                               theme = c("dark", "light"), days = 30, panels = NULL, title = NULL,
                               width = 900) {
@@ -246,10 +278,17 @@ plot_actions_card <- function(stats = "rghcard-data", file = "rghcard-actions.pn
 #'   your profile.
 #' @export
 #' @examples
-#' card <- plot_code_card(get_example_stats(), tempfile(fileext = ".svg"))
+#' stats <- get_example_stats()
+#' view_card(plot_code_card(stats, file = NULL), "plots")
+#' card <- plot_code_card(stats, file = NULL, theme = "light",
+#'                        panels = c("code_languages", "top_forked", "top_watched"))
 #' view_card(card, "plots")
-#' plot_code_card(get_example_stats(), tempfile(fileext = ".png"), theme = "light",
-#'                panels = c("code_languages", "top_forked", "top_watched"))
+#'
+#' \dontrun{
+#' # the card saved as an SVG or a PNG file
+#' plot_code_card(stats, "rghcard-code.svg")
+#' plot_code_card(stats, "rghcard-code.png")
+#' }
 plot_code_card <- function(stats = "rghcard-data", file = "rghcard-code.png",
                            theme = c("dark", "light"), panels = NULL, title = NULL, width = 900) {
   draw_card("code", stats, file, match.arg(theme), 30, panels, title, width)
@@ -267,8 +306,14 @@ plot_code_card <- function(stats = "rghcard-data", file = "rghcard-code.png",
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
 #' @keywords internal
 #' @examples
-#' rghcard:::draw_card("stats", get_example_stats(), tempfile(fileext = ".svg"), "dark", 30, NULL,
-#'                     NULL, 900)
+#' svg <- rghcard:::draw_card("stats", get_example_stats(), NULL, "dark", 30, NULL, NULL, 900)
+#' view_card(svg, "plots")
+#'
+#' \dontrun{
+#' # the card saved as a PNG file
+#' rghcard:::draw_card("stats", get_example_stats(), "rghcard-stats.png", "dark", 30, NULL, NULL,
+#'                     900)
+#' }
 draw_card <- function(kind, stats, file, theme, days, panels, title, width) {
   if (is.character(stats)) stats <- read_stats(stats)
   if (!inherits(stats, "rghcard_stats")) {
@@ -1131,6 +1176,7 @@ card_spec <- function(kind, d) {
 #' @examples
 #' svg <- rghcard:::card_svg("contributions", get_example_stats(), "dark", 30, NULL, NULL, 900)
 #' cat(substr(svg, 1, 400))
+#' view_card(svg, "plots")
 card_svg <- function(kind, stats, theme, days, panels, title, width) {
   col <- card_colors(theme)
   d <- card_data(stats, days)
@@ -1243,13 +1289,18 @@ text_el <- function(x, y, label, size, fill, weight = 400, anchor = "start") {
 #' @keywords internal
 #' @examples
 #' data <- data.frame(date = as.Date("2026-12-01") + 0:6, value = c(3, 0, 5, 2, 8, 1, 4))
-#' svg <- rghcard:::columns_svg(data, 24, 260, rghcard:::card_colors("dark"),
+#' svg <- rghcard:::columns_svg(data, 24, 260, rghcard:::card_colors("light"),
 #'                              c("page view", "page views"))
 #' cat(substr(svg, 1, 300))
+#' # the chart in the Plots pane, in the part of a card that it takes
+#' view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+#'                  'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
 #' days <- data.frame(label = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
 #'                    value = c(52, 61, 58, 49, 40, 12, 9))
-#' svg <- rghcard:::columns_svg(days, 24, 260, rghcard:::card_colors("dark"),
+#' svg <- rghcard:::columns_svg(days, 24, 260, rghcard:::card_colors("light"),
 #'                              c("contribution", "contributions"), by = "label")
+#' view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+#'                  'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
 columns_svg <- function(data, x, w, col, unit, by = "day") {
   top_y <- 232
   base_y <- 420
@@ -1315,6 +1366,9 @@ columns_svg <- function(data, x, w, col, unit, by = "day") {
 #' data <- data.frame(label = c("rwf", "snp", "rghcard"), value = c(120, 45, 9))
 #' svg <- rghcard:::bars_svg(data, 24, 260, rghcard:::card_colors("light"), c("star", "stars"))
 #' cat(substr(svg, 1, 300))
+#' # the chart in the Plots pane, in the part of a card that it takes
+#' view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+#'                  'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
 bars_svg <- function(data, x, w, col, unit, fmt = NULL) {
   if (!nrow(data)) return(text_el(x + w / 2, 330, "No data yet", 12, col$muted, anchor = "middle"))
   values <- if (is.null(fmt)) fmt_compact(data$value) else fmt(data$value)
@@ -1387,8 +1441,11 @@ bar_path <- function(x, y, len, h, fill, tip) {
 #' @keywords internal
 #' @examples
 #' data <- data.frame(label = c("R", "Python", "TeX", "Other"), value = c(1781, 267, 155, 276))
-#' svg <- rghcard:::ring_svg(data, 24, 260, rghcard:::card_colors("dark"), c("commit", "commits"))
+#' svg <- rghcard:::ring_svg(data, 24, 260, rghcard:::card_colors("light"), c("commit", "commits"))
 #' cat(substr(svg, 1, 300))
+#' # the chart in the Plots pane, in the part of a card that it takes
+#' view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+#'                  'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
 ring_svg <- function(data, x, w, col, unit, fill = NULL, fmt = NULL) {
   if (!nrow(data)) return(text_el(x + w / 2, 330, "No data yet", 12, col$muted, anchor = "middle"))
   total <- sum(data$value)

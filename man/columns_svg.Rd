@@ -30,12 +30,17 @@ a PNG of it.
 }
 \examples{
 data <- data.frame(date = as.Date("2026-12-01") + 0:6, value = c(3, 0, 5, 2, 8, 1, 4))
-svg <- rghcard:::columns_svg(data, 24, 260, rghcard:::card_colors("dark"),
+svg <- rghcard:::columns_svg(data, 24, 260, rghcard:::card_colors("light"),
                              c("page view", "page views"))
 cat(substr(svg, 1, 300))
+# the chart in the Plots pane, in the part of a card that it takes
+view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+                 'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
 days <- data.frame(label = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
                    value = c(52, 61, 58, 49, 40, 12, 9))
-svg <- rghcard:::columns_svg(days, 24, 260, rghcard:::card_colors("dark"),
+svg <- rghcard:::columns_svg(days, 24, 260, rghcard:::card_colors("light"),
                              c("contribution", "contributions"), by = "label")
+view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+                 'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
 }
 \keyword{internal}
