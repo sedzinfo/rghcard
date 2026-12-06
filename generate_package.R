@@ -22,8 +22,8 @@ setwd(directory)
 document()
 if ("rghcard" %in% loadedNamespaces()) unloadNamespace("rghcard") # an old version still loaded would make the reinstalled one look corrupt
 if ("rghcard" %in% rownames(installed.packages())) remove.packages("rghcard")
-install()
 test()
+install()
 library(rghcard)
 
 pkgdown::build_site(getwd(), lazy = TRUE)
