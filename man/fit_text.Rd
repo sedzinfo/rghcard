@@ -21,6 +21,6 @@ Cuts a text short, with an ellipsis, where \code{\link[=text_width]{text_width()
 wider than \code{width}.
 }
 \examples{
-rghcard:::fit_text(c("rwf", "a-repository-with-a-long-name"), 12, 120)
+rghcard:::fit_text(x = c("rwf", "a-repository-with-a-long-name"), size = 12, width = 120)
 }
 \keyword{internal}

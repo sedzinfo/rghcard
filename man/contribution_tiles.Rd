@@ -17,6 +17,7 @@ The contributions since the user joined GitHub and in the 12 full months before
 the collection, the commits, and the current and the longest streak, with their days.
 }
 \examples{
-str(rghcard:::contribution_tiles(rghcard:::card_data(get_example_stats(), 30)))
+d <- rghcard:::card_data(stats = get_example_stats(), days = 30)
+str(rghcard:::contribution_tiles(d = d))
 }
 \keyword{internal}

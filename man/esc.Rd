@@ -17,6 +17,6 @@ Escapes the characters that SVG code reserves, \code{&}, \code{<}, \code{>} and 
 text, such as the name of a repository, shows as it is.
 }
 \examples{
-rghcard:::esc('R & Python <"tips">')
+rghcard:::esc(x = 'R & Python <"tips">')
 }
 \keyword{internal}

@@ -24,6 +24,6 @@ more recent.
 \examples{
 contrib <- data.frame(date = c("2026-11-28", "2026-11-29", "2026-12-01", "2026-12-02"),
                       count = c(3, 1, 2, 5))
-str(rghcard:::streaks(contrib, as.Date("2026-12-03")))
+str(rghcard:::streaks(contrib = contrib, today = as.Date("2026-12-03")))
 }
 \keyword{internal}

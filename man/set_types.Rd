@@ -20,6 +20,7 @@ types. A column that \code{df} lacks is added as \code{NA}, and a column that th
 dropped.
 }
 \examples{
-rghcard:::set_types(data.frame(date = "2026-12-01", repo = "rwf", count = "45"), "views")
+rghcard:::set_types(df = data.frame(date = "2026-12-01", repo = "rwf", count = "45"),
+                    name = "views")
 }
 \keyword{internal}

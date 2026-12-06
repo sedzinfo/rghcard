@@ -59,15 +59,15 @@ repositories together.
 }
 \examples{
 stats <- get_example_stats()
-view_card(plot_actions_card(stats, file = NULL), "plots")
-card <- plot_actions_card(stats, file = NULL, theme = "light", days = 14,
+view_card(card = plot_actions_card(stats = stats, file = NULL), where = "plots")
+card <- plot_actions_card(stats = stats, file = NULL, theme = "light", days = 14,
                           panels = c("actions", "top_failed", "run_time"))
-view_card(card, "plots")
+view_card(card = card, where = "plots")
 
 \dontrun{
 # the card saved as an SVG or a PNG file
-plot_actions_card(stats, "rghcard-actions.svg")
-plot_actions_card(stats, "rghcard-actions.png")
+plot_actions_card(stats = stats, file = "rghcard-actions.svg")
+plot_actions_card(stats = stats, file = "rghcard-actions.png")
 }
 }
 \seealso{

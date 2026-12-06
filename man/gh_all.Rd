@@ -24,7 +24,8 @@ instead of an error.
 }
 \examples{
 \dontrun{
-releases <- rghcard:::gh_all("/repos/{owner}/{repo}/releases", owner = "r-lib", repo = "gh")
+releases <- rghcard:::gh_all(endpoint = "/repos/{owner}/{repo}/releases", owner = "r-lib",
+                             repo = "gh")
 length(releases)
 }
 }

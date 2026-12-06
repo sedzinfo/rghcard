@@ -16,6 +16,6 @@ A data frame without rows.
 A table of the history with its columns and their types, and no rows.
 }
 \examples{
-str(rghcard:::empty_table("views"))
+str(rghcard:::empty_table(name = "views"))
 }
 \keyword{internal}

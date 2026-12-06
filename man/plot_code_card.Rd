@@ -59,15 +59,15 @@ can take the place of one.
 }
 \examples{
 stats <- get_example_stats()
-view_card(plot_code_card(stats, file = NULL), "plots")
-card <- plot_code_card(stats, file = NULL, theme = "light",
+view_card(card = plot_code_card(stats = stats, file = NULL), where = "plots")
+card <- plot_code_card(stats = stats, file = NULL, theme = "light",
                        panels = c("code_languages", "top_forked", "top_watched"))
-view_card(card, "plots")
+view_card(card = card, where = "plots")
 
 \dontrun{
 # the card saved as an SVG or a PNG file
-plot_code_card(stats, "rghcard-code.svg")
-plot_code_card(stats, "rghcard-code.png")
+plot_code_card(stats = stats, file = "rghcard-code.svg")
+plot_code_card(stats = stats, file = "rghcard-code.png")
 }
 }
 \seealso{

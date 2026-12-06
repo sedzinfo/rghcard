@@ -23,6 +23,6 @@ A bar with a rounded end of 4 pixels, or less in a thin or short bar, and a squa
 start, with its tooltip.
 }
 \examples{
-rghcard:::bar_path(24, 245, 180, 10, "#338ced", "rwf: 120 stars")
+rghcard:::bar_path(x = 24, y = 245, len = 180, h = 10, fill = "#338ced", tip = "rwf: 120 stars")
 }
 \keyword{internal}

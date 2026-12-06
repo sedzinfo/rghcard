@@ -14,7 +14,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' rghcard:::gh_api("/users/{user}", user = "octocat")$public_repos
+#' rghcard:::gh_api(endpoint = "/users/{user}", user = "octocat")$public_repos
 #' }
 gh_api <- function(endpoint, ..., token = NULL) {
   gh::gh(endpoint, ..., .token = token)
@@ -29,8 +29,8 @@ gh_api <- function(endpoint, ..., token = NULL) {
 #' @return `TRUE` or `FALSE`.
 #' @keywords internal
 #' @examples
-#' rghcard:::token_given("a token")
-#' rghcard:::token_given("")
+#' rghcard:::token_given(token = "a token")
+#' rghcard:::token_given(token = "")
 token_given <- function(token) {
   if (is.null(token)) token <- tryCatch(gh::gh_token(), error = function(e) "")
   isTRUE(nzchar(token))
@@ -47,7 +47,7 @@ token_given <- function(token) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' rghcard:::gh_get("/repos/{owner}/{repo}/traffic/views", owner = "octocat",
+#' rghcard:::gh_get(endpoint = "/repos/{owner}/{repo}/traffic/views", owner = "octocat",
 #'                  repo = "Hello-World")
 #' }
 gh_get <- function(endpoint, ..., token = NULL) {
@@ -64,7 +64,8 @@ gh_get <- function(endpoint, ..., token = NULL) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' releases <- rghcard:::gh_all("/repos/{owner}/{repo}/releases", owner = "r-lib", repo = "gh")
+#' releases <- rghcard:::gh_all(endpoint = "/repos/{owner}/{repo}/releases", owner = "r-lib",
+#'                              repo = "gh")
 #' length(releases)
 #' }
 gh_all <- function(endpoint, ..., token = NULL) {
@@ -85,9 +86,9 @@ gh_all <- function(endpoint, ..., token = NULL) {
 #' @examples
 #' repos <- list(list(name = "rwf", stargazers_count = 12, fork = FALSE),
 #'               list(name = "snp", stargazers_count = 3))
-#' rghcard:::chr(repos, "name")
-#' rghcard:::num(repos, "stargazers_count")
-#' rghcard:::lgl(repos, "fork")
+#' rghcard:::chr(x = repos, name = "name")
+#' rghcard:::num(x = repos, name = "stargazers_count")
+#' rghcard:::lgl(x = repos, name = "fork")
 chr <- function(x, name) {
   vapply(x, function(i) if (is.null(i[[name]])) NA_character_ else as.character(i[[name]]), "",
          USE.NAMES = FALSE)
@@ -106,8 +107,8 @@ lgl <- function(x, name) vapply(x, function(i) isTRUE(i[[name]]), TRUE, USE.NAME
 #' @return A number, or `NA`.
 #' @keywords internal
 #' @examples
-#' rghcard:::or_na(12)
-#' rghcard:::or_na(NULL)
+#' rghcard:::or_na(x = 12)
+#' rghcard:::or_na(x = NULL)
 or_na <- function(x) if (length(x) == 1 && !is.null(x)) as.numeric(x) else NA_real_
 ##########################################################################################
 # HISTORY TABLES
@@ -168,7 +169,7 @@ whole_tables <- c("languages", "stars", "contributions", "commits", "contributio
 #' @return A data frame without rows.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::empty_table("views"))
+#' str(rghcard:::empty_table(name = "views"))
 empty_table <- function(name) {
   types <- history_tables[[name]]
   as.data.frame(lapply(types, function(type) vector(type, 0)), stringsAsFactors = FALSE)
@@ -185,7 +186,8 @@ empty_table <- function(name) {
 #' @return The data frame, with the columns of the table and without row names.
 #' @keywords internal
 #' @examples
-#' rghcard:::set_types(data.frame(date = "2026-12-01", repo = "rwf", count = "45"), "views")
+#' rghcard:::set_types(df = data.frame(date = "2026-12-01", repo = "rwf", count = "45"),
+#'                     name = "views")
 set_types <- function(df, name) {
   types <- history_tables[[name]]
   for (col in names(types)) {
@@ -213,7 +215,7 @@ set_types <- function(df, name) {
 #'                   uniques = c(9, 3))
 #' new <- data.frame(repo = "rwf", date = c("2026-12-02", "2026-12-03"), count = c(38, 7),
 #'                   uniques = c(8, 2))
-#' rghcard:::merge_history(old, new, "views")
+#' rghcard:::merge_history(old = old, new = new, name = "views")
 merge_history <- function(old, new, name) {
   key <- history_keys[[name]]
   all <- rbind(set_types(old, name), set_types(new, name))
@@ -234,7 +236,8 @@ merge_history <- function(old, new, name) {
 #' @return A data frame, without rows when the file does not exist.
 #' @keywords internal
 #' @examples
-#' head(rghcard:::read_table(system.file("extdata", "example", package = "rghcard"), "views"))
+#' dir <- system.file("extdata", "example", package = "rghcard")
+#' head(rghcard:::read_table(dir = dir, name = "views"))
 read_table <- function(dir, name) {
   path <- file.path(dir, paste0(name, ".csv"))
   if (!file.exists(path)) return(empty_table(name))
@@ -257,7 +260,7 @@ read_table <- function(dir, name) {
 #' old <- data.frame(repo = c("rwf", "snp", "snp"),
 #'                   starred = c("2025-01-10T02:38:04Z", "2020-01-02T11:25:23Z",
 #'                               "2020-01-02T19:40:00Z"))
-#' rghcard:::count_stars_per_day(old)
+#' rghcard:::count_stars_per_day(df = old)
 count_stars_per_day <- function(df) {
   if (!nrow(df)) return(empty_table("stars"))
   counted <- stats::aggregate(list(count = rep(1, nrow(df))),
@@ -279,7 +282,8 @@ count_stars_per_day <- function(df) {
 #' \dontrun{
 #' # the table saved as rghcard-data/views.csv
 #' dir.create("rghcard-data", showWarnings = FALSE)
-#' rghcard:::write_table(rghcard:::empty_table("views"), "rghcard-data", "views")
+#' rghcard:::write_table(df = rghcard:::empty_table(name = "views"), dir = "rghcard-data",
+#'                       name = "views")
 #' readLines(file.path("rghcard-data", "views.csv"))
 #' }
 write_table <- function(df, dir, name) {
@@ -296,8 +300,8 @@ write_table <- function(df, dir, name) {
 #' @return The data frames bound by rows, or `NULL` when there are none.
 #' @keywords internal
 #' @examples
-#' rghcard:::bind(list(data.frame(repo = "rwf"), NULL, data.frame(repo = "snp")))
-#' rghcard:::bind(list(NULL))
+#' rghcard:::bind(x = list(data.frame(repo = "rwf"), NULL, data.frame(repo = "snp")))
+#' rghcard:::bind(x = list(NULL))
 bind <- function(x) {
   x <- Filter(Negate(is.null), x)
   if (length(x)) do.call(rbind, unname(x)) else NULL
@@ -314,7 +318,7 @@ bind <- function(x) {
 #' @return A character vector.
 #' @keywords internal
 #' @examples
-#' rghcard:::fmt_compact(c(7, 999, 1284, 12900, 456000, 999960, 4.2e6, NA))
+#' rghcard:::fmt_compact(x = c(7, 999, 1284, 12900, 456000, 999960, 4.2e6, NA))
 fmt_compact <- function(x) {
   vapply(x, function(v) {
     if (is.na(v)) return("\u2013")
@@ -339,7 +343,7 @@ fmt_compact <- function(x) {
 #' @return A character vector.
 #' @keywords internal
 #' @examples
-#' rghcard:::fmt_bytes(c(512, 3500, 13.5e6, 4.6e8, NA))
+#' rghcard:::fmt_bytes(x = c(512, 3500, 13.5e6, 4.6e8, NA))
 fmt_bytes <- function(x) {
   vapply(x, function(v) {
     if (is.na(v)) return("\u2013")
@@ -364,7 +368,7 @@ fmt_bytes <- function(x) {
 #' @return A character vector.
 #' @keywords internal
 #' @examples
-#' rghcard:::fmt_duration(c(0.4, 45, 90, 18720, NA))
+#' rghcard:::fmt_duration(minutes = c(0.4, 45, 90, 18720, NA))
 fmt_duration <- function(minutes) {
   vapply(minutes, function(m) {
     if (is.na(m)) return("\u2013")
@@ -384,8 +388,8 @@ fmt_duration <- function(minutes) {
 #' @return A character vector.
 #' @keywords internal
 #' @examples
-#' rghcard:::fmt_axis(c(0, 2500, 5000))
-#' rghcard:::fmt_axis(c(0, 10000, 20000))
+#' rghcard:::fmt_axis(x = c(0, 2500, 5000))
+#' rghcard:::fmt_axis(x = c(0, 10000, 20000))
 fmt_axis <- function(x) {
   if (max(abs(x)) < 10000) formatC(x, format = "d", big.mark = ",") else fmt_compact(x)
 }
@@ -398,7 +402,7 @@ fmt_axis <- function(x) {
 #' @return A character vector.
 #' @keywords internal
 #' @examples
-#' rghcard:::fmt_day(as.Date(c("2026-12-03", "2026-01-15")))
+#' rghcard:::fmt_day(d = as.Date(c("2026-12-03", "2026-01-15")))
 fmt_day <- function(d) paste(as.integer(format(d, "%d")), month.abb[as.integer(format(d, "%m"))])
 ##########################################################################################
 # MONTH AS TEXT
@@ -409,7 +413,7 @@ fmt_day <- function(d) paste(as.integer(format(d, "%d")), month.abb[as.integer(f
 #' @return A character vector.
 #' @keywords internal
 #' @examples
-#' rghcard:::fmt_month(as.Date("2026-12-03"))
+#' rghcard:::fmt_month(d = as.Date("2026-12-03"))
 fmt_month <- function(d) paste(month.abb[as.integer(format(d, "%m"))], format(d, "%Y"))
 ##########################################################################################
 # RANGE OF DAYS AS TEXT
@@ -422,9 +426,9 @@ fmt_month <- function(d) paste(month.abb[as.integer(format(d, "%m"))], format(d,
 #' @return A character string.
 #' @keywords internal
 #' @examples
-#' rghcard:::fmt_range(as.Date("2025-04-07"), as.Date("2025-05-17"))
-#' rghcard:::fmt_range(as.Date("2025-12-20"), as.Date("2026-01-05"))
-#' rghcard:::fmt_range(as.Date("2026-12-03"), as.Date("2026-12-03"))
+#' rghcard:::fmt_range(from = as.Date("2025-04-07"), to = as.Date("2025-05-17"))
+#' rghcard:::fmt_range(from = as.Date("2025-12-20"), to = as.Date("2026-01-05"))
+#' rghcard:::fmt_range(from = as.Date("2026-12-03"), to = as.Date("2026-12-03"))
 fmt_range <- function(from, to) {
   if (from == to) return(paste(fmt_day(to), format(to, "%Y")))
   if (format(from, "%Y") == format(to, "%Y")) {
@@ -442,7 +446,7 @@ fmt_range <- function(from, to) {
 #' @return The text, escaped.
 #' @keywords internal
 #' @examples
-#' rghcard:::esc('R & Python <"tips">')
+#' rghcard:::esc(x = 'R & Python <"tips">')
 esc <- function(x) {
   x <- gsub("&", "&amp;", x, fixed = TRUE)
   x <- gsub("<", "&lt;", x, fixed = TRUE)
@@ -460,7 +464,7 @@ esc <- function(x) {
 #' @return The width in pixels, one per element of `x`.
 #' @keywords internal
 #' @examples
-#' rghcard:::text_width(c("rwf", "golemworldbank"), 12)
+#' rghcard:::text_width(x = c("rwf", "golemworldbank"), size = 12)
 text_width <- function(x, size) nchar(x) * size * 0.6
 ##########################################################################################
 # FIT TEXT TO A WIDTH
@@ -473,7 +477,7 @@ text_width <- function(x, size) nchar(x) * size * 0.6
 #' @return The texts that fit as they are, and the others cut short.
 #' @keywords internal
 #' @examples
-#' rghcard:::fit_text(c("rwf", "a-repository-with-a-long-name"), 12, 120)
+#' rghcard:::fit_text(x = c("rwf", "a-repository-with-a-long-name"), size = 12, width = 120)
 fit_text <- function(x, size, width) {
   vapply(x, function(s) {
     if (text_width(s, size) <= width) return(s)

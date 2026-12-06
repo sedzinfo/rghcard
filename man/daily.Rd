@@ -21,7 +21,8 @@ Totals the rows of each day from \code{start} to \code{end}, with 0 on the days 
 }
 \examples{
 views <- data.frame(date = c("2026-12-01", "2026-12-03", "2026-12-03"), count = c(5, 2, 4))
-rghcard:::daily(views, as.Date("2026-12-01"), as.Date("2026-12-04"), "count")
-rghcard:::daily(views, as.Date("2026-12-01"), as.Date("2026-12-04"))
+rghcard:::daily(df = views, start = as.Date("2026-12-01"), end = as.Date("2026-12-04"),
+                value = "count")
+rghcard:::daily(df = views, start = as.Date("2026-12-01"), end = as.Date("2026-12-04"))
 }
 \keyword{internal}

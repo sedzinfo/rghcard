@@ -18,6 +18,6 @@ card, or the forks when there is no traffic; the downloads of release files, whe
 releases; and the GitHub Actions runs, when there are runs.
 }
 \examples{
-str(rghcard:::card_tiles(rghcard:::card_data(get_example_stats(), 30)))
+str(rghcard:::card_tiles(d = rghcard:::card_data(stats = get_example_stats(), days = 30)))
 }
 \keyword{internal}

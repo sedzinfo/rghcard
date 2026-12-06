@@ -17,7 +17,7 @@ A number of an answer of GitHub, such as the followers of a user, or \code{NA} w
 answer lacks it.
 }
 \examples{
-rghcard:::or_na(12)
-rghcard:::or_na(NULL)
+rghcard:::or_na(x = 12)
+rghcard:::or_na(x = NULL)
 }
 \keyword{internal}

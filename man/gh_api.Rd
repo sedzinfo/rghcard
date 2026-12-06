@@ -25,7 +25,7 @@ the tests can replace it with answers of their own.
 }
 \examples{
 \dontrun{
-rghcard:::gh_api("/users/{user}", user = "octocat")$public_repos
+rghcard:::gh_api(endpoint = "/users/{user}", user = "octocat")$public_repos
 }
 }
 \keyword{internal}

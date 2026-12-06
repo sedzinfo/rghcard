@@ -38,13 +38,15 @@ draws the card with \code{\link[=card_svg]{card_svg()}} and writes it to \code{f
 code itself.
 }
 \examples{
-svg <- rghcard:::draw_card("stats", get_example_stats(), NULL, "dark", 30, NULL, NULL, 900)
-view_card(svg, "plots")
+svg <- rghcard:::draw_card(kind = "stats", stats = get_example_stats(), file = NULL,
+                           theme = "dark", days = 30, panels = NULL, title = NULL,
+                           width = 900)
+view_card(card = svg, where = "plots")
 
 \dontrun{
 # the card saved as a PNG file
-rghcard:::draw_card("stats", get_example_stats(), "rghcard-stats.png", "dark", 30, NULL, NULL,
-                    900)
+rghcard:::draw_card(kind = "stats", stats = get_example_stats(), file = "rghcard-stats.png",
+                    theme = "dark", days = 30, panels = NULL, title = NULL, width = 900)
 }
 }
 \keyword{internal}

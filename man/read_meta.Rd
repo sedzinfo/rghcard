@@ -17,6 +17,6 @@ Reads \code{meta.csv} of the history: the user, the day of the last collection a
 day the user joined GitHub.
 }
 \examples{
-rghcard:::read_meta(system.file("extdata", "example", package = "rghcard"))
+rghcard:::read_meta(dir = system.file("extdata", "example", package = "rghcard"))
 }
 \keyword{internal}

@@ -171,6 +171,6 @@ cards you choose:
 
 ```{r with-r, eval = FALSE}
 library(rghcard)
-use_rghcard_action("path/to/your/profile/repository")
+use_rghcard_action(path = "path/to/your/profile/repository")
 cat(generate_card_snippet(cards = c("contributions", "stats")))
 ```

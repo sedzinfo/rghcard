@@ -20,6 +20,6 @@ each surface; the types of contributions take its first five slots, from \code{\
 rings of languages take the colors of the languages, from \code{\link[=language_colors]{language_colors()}}.
 }
 \examples{
-rghcard:::card_colors("dark")
+rghcard:::card_colors(theme = "dark")
 }
 \keyword{internal}

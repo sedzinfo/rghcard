@@ -66,7 +66,7 @@ cat(generate_card_snippet(themes = "dark", cards = c("contributions", "stats")))
 
 \dontrun{
 # the workflow saved into your profile repository
-use_rghcard_action("path/to/your/profile/repository", themes = "dark",
+use_rghcard_action(path = "path/to/your/profile/repository", themes = "dark",
                    cards = c("contributions", "stats"))
 }
 }

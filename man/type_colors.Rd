@@ -21,6 +21,7 @@ reviews yellow and new repositories ("New repos") magenta, the first five slots 
 \code{\link[=card_colors]{card_colors()}}. Private contributions, whose types GitHub does not give, are gray.
 }
 \examples{
-rghcard:::type_colors(c("Commits", "Issues", "Private"), rghcard:::card_colors("dark"))
+rghcard:::type_colors(types = c("Commits", "Issues", "Private"),
+                      col = rghcard:::card_colors(theme = "dark"))
 }
 \keyword{internal}

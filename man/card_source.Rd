@@ -18,6 +18,6 @@ Checks what \code{\link[=view_card]{view_card()}} is given and reads it: the SVG
 file of one, an SVG, whose code it reads, or a PNG.
 }
 \examples{
-str(rghcard:::card_source(plot_stats_card(get_example_stats(), file = NULL)))
+str(rghcard:::card_source(card = plot_stats_card(stats = get_example_stats(), file = NULL)))
 }
 \keyword{internal}

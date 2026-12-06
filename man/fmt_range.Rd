@@ -18,8 +18,8 @@ The first and the last day of a range, with a dash between them, such as 7 Apr t
 range of one day is that day.
 }
 \examples{
-rghcard:::fmt_range(as.Date("2025-04-07"), as.Date("2025-05-17"))
-rghcard:::fmt_range(as.Date("2025-12-20"), as.Date("2026-01-05"))
-rghcard:::fmt_range(as.Date("2026-12-03"), as.Date("2026-12-03"))
+rghcard:::fmt_range(from = as.Date("2025-04-07"), to = as.Date("2025-05-17"))
+rghcard:::fmt_range(from = as.Date("2025-12-20"), to = as.Date("2026-01-05"))
+rghcard:::fmt_range(from = as.Date("2026-12-03"), to = as.Date("2026-12-03"))
 }
 \keyword{internal}

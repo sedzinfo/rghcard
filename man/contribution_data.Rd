@@ -20,6 +20,6 @@ The contributions up to the day of the collection, their totals in each of the 1
 full months before it, their streaks, and the commits.
 }
 \examples{
-rghcard:::contribution_data(get_example_stats(), as.Date("2026-12-03"))$months
+rghcard:::contribution_data(stats = get_example_stats(), updated = as.Date("2026-12-03"))$months
 }
 \keyword{internal}

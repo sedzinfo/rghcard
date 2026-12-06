@@ -25,6 +25,6 @@ the cards read.
 \examples{
 names <- c("repos", "views", "clones", "releases", "actions", "contributions", "commits")
 tables <- stats::setNames(lapply(names, rghcard:::empty_table), names)
-rghcard:::new_stats(tables, "example-user", as.Date("2026-12-03"))
+rghcard:::new_stats(stats = tables, user = "example-user", updated = as.Date("2026-12-03"))
 }
 \keyword{internal}

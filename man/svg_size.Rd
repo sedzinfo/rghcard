@@ -17,6 +17,6 @@ The width and the height, two numbers, such as 900 and 490 for the statistics ca
 Reads the width and the height of an SVG, in pixels, from its root element.
 }
 \examples{
-rghcard:::svg_size(plot_stats_card(get_example_stats(), file = NULL))
+rghcard:::svg_size(svg = plot_stats_card(stats = get_example_stats(), file = NULL))
 }
 \keyword{internal}

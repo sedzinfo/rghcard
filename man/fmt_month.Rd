@@ -16,6 +16,6 @@ A character vector.
 The month and the year, such as Dec 2026, in English whatever the locale.
 }
 \examples{
-rghcard:::fmt_month(as.Date("2026-12-03"))
+rghcard:::fmt_month(d = as.Date("2026-12-03"))
 }
 \keyword{internal}

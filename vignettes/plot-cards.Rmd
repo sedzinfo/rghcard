@@ -96,7 +96,7 @@ A spreadsheet opens them, and `read_stats()` reads them back into R, without ask
 a new R session:
 
 ```{r read, eval = FALSE}
-stats <- read_stats("rghcard-data")
+stats <- read_stats(dir = "rghcard-data")
 ```
 
 GitHub keeps the page views and clones for 14 days only, so collect at least once a week, into
@@ -127,7 +127,7 @@ The help page of each function explains each number and chart of its card.
 The contributions, commits and streaks of the user, and the languages they commit in:
 
 ```{r contributions, eval = FALSE}
-plot_contributions_card(stats, "rghcard-contributions.svg")
+plot_contributions_card(stats = stats, file = "rghcard-contributions.svg")
 ```
 
 ```{r contributions-show, echo = FALSE}
@@ -139,7 +139,7 @@ show_card(plot_contributions_card, stats)
 The stars, page views, clones, release downloads and GitHub Actions runs of their repositories:
 
 ```{r stats, eval = FALSE}
-plot_stats_card(stats, "rghcard-stats.svg")
+plot_stats_card(stats = stats, file = "rghcard-stats.svg")
 ```
 
 ```{r stats-show, echo = FALSE}
@@ -152,7 +152,7 @@ Their pull requests, issues, reviews and followers, and their contributions by t
 the week:
 
 ```{r activity, eval = FALSE}
-plot_activity_card(stats, "rghcard-activity.svg")
+plot_activity_card(stats = stats, file = "rghcard-activity.svg")
 ```
 
 ```{r activity-show, echo = FALSE}
@@ -165,7 +165,7 @@ The unique visitors and cloners of the last 14 days, the sites that sent them an
 viewed:
 
 ```{r visitors, eval = FALSE}
-plot_visitors_card(stats, "rghcard-visitors.svg")
+plot_visitors_card(stats = stats, file = "rghcard-visitors.svg")
 ```
 
 ```{r visitors-show, echo = FALSE}
@@ -178,7 +178,7 @@ Their GitHub Actions runs: how many succeeded and failed, how long they took, an
 workflows:
 
 ```{r actions, eval = FALSE}
-plot_actions_card(stats, "rghcard-actions.svg")
+plot_actions_card(stats = stats, file = "rghcard-actions.svg")
 ```
 
 ```{r actions-show, echo = FALSE}
@@ -191,7 +191,7 @@ The size of their code in each language, their largest repositories, their stars
 and their forks and watchers:
 
 ```{r code, eval = FALSE}
-plot_code_card(stats, "rghcard-code.svg")
+plot_code_card(stats = stats, file = "rghcard-code.svg")
 ```
 
 ```{r code-show, echo = FALSE}
@@ -209,8 +209,8 @@ The end of the file name chooses the format:
   so that it stays sharp on high-resolution screens.
 
 ```{r formats, eval = FALSE}
-plot_stats_card(stats, "rghcard-stats.svg")
-plot_stats_card(stats, "rghcard-stats.png")
+plot_stats_card(stats = stats, file = "rghcard-stats.svg")
+plot_stats_card(stats = stats, file = "rghcard-stats.png")
 ```
 
 A file name may hold a folder, such as `"cards/rghcard-stats.svg"`, and a folder that does not
@@ -220,10 +220,10 @@ Shiny app:
 
 ```{r svg-code, eval = FALSE}
 # in a chunk of an R Markdown or Quarto document
-knitr::raw_html(plot_stats_card(stats, file = NULL))
+knitr::raw_html(plot_stats_card(stats = stats, file = NULL))
 
 # in the user interface of a Shiny app
-shiny::HTML(plot_stats_card(stats, file = NULL))
+shiny::HTML(plot_stats_card(stats = stats, file = NULL))
 ```
 
 A card is 900 pixels wide, so on a narrower screen it needs this CSS, as in this article, to
@@ -238,7 +238,7 @@ svg[role="img"] { max-width: 100%; height: auto; }
 `view_card()` shows a card in the Viewer pane of RStudio or Positron:
 
 ```{r view, eval = FALSE}
-view_card("rghcard-stats.svg")
+view_card(card = "rghcard-stats.svg")
 ```
 
 The Viewer shows it as a web page: sharp at any size, shrunk to fit the pane, and telling the
@@ -247,15 +247,15 @@ browser instead. The Plots pane shows the card as a picture, as a GitHub profile
 the values:
 
 ```{r view-plots, eval = FALSE}
-view_card("rghcard-stats.svg", "plots")
+view_card(card = "rghcard-stats.svg", where = "plots")
 ```
 
 `view_card()` takes what the card functions return, so it also shows a card as it is plotted,
 into a file or, with `file = NULL`, without one:
 
 ```{r view-plotted, eval = FALSE}
-view_card(plot_stats_card(stats, "rghcard-stats.svg"))
-view_card(plot_stats_card(stats, file = NULL), "plots")
+view_card(card = plot_stats_card(stats = stats, file = "rghcard-stats.svg"))
+view_card(card = plot_stats_card(stats = stats, file = NULL), where = "plots")
 ```
 
 ## Choose the charts
@@ -265,7 +265,7 @@ any of the 23 charts, whichever card they come from; its key figures stay its ow
 the whole width of the card:
 
 ```{r one, eval = FALSE}
-plot_stats_card(stats, "rghcard-views.svg", panels = "views")
+plot_stats_card(stats = stats, file = "rghcard-views.svg", panels = "views")
 ```
 
 ```{r one-show, echo = FALSE}
@@ -276,7 +276,7 @@ Two or three share it, in the order given. Here the code card shows the bytes of
 language next to the commits per language, a chart of the contributions card:
 
 ```{r two, eval = FALSE}
-plot_code_card(stats, "rghcard-code.svg",
+plot_code_card(stats = stats, file = "rghcard-code.svg",
                panels = c("code_languages", "commit_languages"))
 ```
 
@@ -331,7 +331,7 @@ knitr::kable(charts, format = "pipe", col.names = c("Card", "Chart", "What it sh
 A name that rghcard does not know stops the card, with the list of them all:
 
 ```{r unknown, error = TRUE}
-plot_stats_card(stats, "rghcard-stats.svg", panels = "view")
+plot_stats_card(stats = stats, file = "rghcard-stats.svg", panels = "view")
 ```
 
 ## Theme, days, title and size
@@ -347,7 +347,7 @@ These options change a card:
 * `width` is the width of the card in pixels, 900 by default; its height follows.
 
 ```{r options, eval = FALSE}
-plot_actions_card(stats, "rghcard-actions-light.svg", theme = "light",
+plot_actions_card(stats = stats, file = "rghcard-actions-light.svg", theme = "light",
                   days = 14, title = "My workflows", width = 700)
 ```
 
@@ -361,7 +361,7 @@ show_card(plot_actions_card, stats, theme = "light", days = 14, title = "My work
 
 ```{r another, eval = FALSE}
 octocat <- collect_stats(user = "octocat", dir = NULL)
-plot_contributions_card(octocat, "octocat-contributions.svg")
+plot_contributions_card(stats = octocat, file = "octocat-contributions.svg")
 ```
 
 GitHub shows the traffic of a repository only to its owner, so the cards of another user have no

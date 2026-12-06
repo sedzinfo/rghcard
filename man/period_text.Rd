@@ -17,7 +17,7 @@ The words under the key figures and over the charts that cover the days of the
 card.
 }
 \examples{
-rghcard:::period_text(1)
-rghcard:::period_text(30)
+rghcard:::period_text(n = 1)
+rghcard:::period_text(n = 30)
 }
 \keyword{internal}

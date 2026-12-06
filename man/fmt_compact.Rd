@@ -19,6 +19,6 @@ the decimal from 100 on, such as 456K. A number that would round to 1000K is 1M.
 dash.
 }
 \examples{
-rghcard:::fmt_compact(c(7, 999, 1284, 12900, 456000, 999960, 4.2e6, NA))
+rghcard:::fmt_compact(x = c(7, 999, 1284, 12900, 456000, 999960, 4.2e6, NA))
 }
 \keyword{internal}

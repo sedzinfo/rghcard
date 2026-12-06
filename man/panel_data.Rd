@@ -24,7 +24,8 @@ its data, the unit of its values, for one and for several, for the tooltips, and
 read, when they are no plain counts.
 }
 \examples{
-str(rghcard:::panel_data("top_starred", rghcard:::card_data(get_example_stats(), 30)))
-str(rghcard:::panel_data("weekdays", rghcard:::card_data(get_example_stats(), 30)))
+d <- rghcard:::card_data(stats = get_example_stats(), days = 30)
+str(rghcard:::panel_data(kind = "top_starred", d = d))
+str(rghcard:::panel_data(kind = "weekdays", d = d))
 }
 \keyword{internal}

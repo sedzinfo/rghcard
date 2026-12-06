@@ -16,7 +16,7 @@ An \link{rghcard_stats} object: the data frames of the history, in a list.
 Reads the history that \code{\link[=collect_stats]{collect_stats()}} keeps in a folder.
 }
 \examples{
-stats <- read_stats(system.file("extdata", "example", package = "rghcard"))
+stats <- read_stats(dir = system.file("extdata", "example", package = "rghcard"))
 stats
 head(stats$views)
 }

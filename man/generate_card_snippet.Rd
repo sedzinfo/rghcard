@@ -36,7 +36,7 @@ card has a text, such as "GitHub statistics", that screen readers read in its pl
 \examples{
 cat(generate_card_snippet())
 cat(generate_card_snippet(cards = c("contributions", "stats")))
-cat(generate_card_snippet("dark", "activity", "png"))
+cat(generate_card_snippet(themes = "dark", cards = "activity", format = "png"))
 }
 \seealso{
 \code{\link[=use_rghcard_action]{use_rghcard_action()}} writes the workflow that draws the cards on your profile, and

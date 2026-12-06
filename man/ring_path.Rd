@@ -26,6 +26,7 @@ stops 1 pixel short of each end, so that two parts side by side are 2 pixels apa
 the inner edge as at the outer. A part too small for its gaps draws nothing.
 }
 \examples{
-rghcard:::ring_path(200, 318, 54, 37, 0, pi / 2, "#198CE7", "R: 1,781 commits (25\%)")
+rghcard:::ring_path(cx = 200, cy = 318, r_out = 54, r_in = 37, from = 0, to = pi / 2,
+                    fill = "#198CE7", tip = "R: 1,781 commits (25\%)")
 }
 \keyword{internal}

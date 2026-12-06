@@ -19,6 +19,6 @@ A page of a repository by its path on GitHub without the user name, such as
 \code{rwf/issues} for \verb{/ann/rwf/issues}.
 }
 \examples{
-rghcard:::page_label(c("/ann/rwf", "/ann/rwf/blob/main/README.md"), "ann")
+rghcard:::page_label(path = c("/ann/rwf", "/ann/rwf/blob/main/README.md"), user = "ann")
 }
 \keyword{internal}

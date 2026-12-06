@@ -46,23 +46,23 @@
 #' @examples
 #' # the six cards, drawn from the example statistics and shown in the Plots pane
 #' stats <- get_example_stats()
-#' view_card(plot_contributions_card(stats, file = NULL), "plots")
-#' view_card(plot_stats_card(stats, file = NULL), "plots")
-#' view_card(plot_activity_card(stats, file = NULL), "plots")
-#' view_card(plot_visitors_card(stats, file = NULL), "plots")
-#' view_card(plot_actions_card(stats, file = NULL), "plots")
-#' view_card(plot_code_card(stats, file = NULL), "plots")
+#' view_card(card = plot_contributions_card(stats = stats, file = NULL), where = "plots")
+#' view_card(card = plot_stats_card(stats = stats, file = NULL), where = "plots")
+#' view_card(card = plot_activity_card(stats = stats, file = NULL), where = "plots")
+#' view_card(card = plot_visitors_card(stats = stats, file = NULL), where = "plots")
+#' view_card(card = plot_actions_card(stats = stats, file = NULL), where = "plots")
+#' view_card(card = plot_code_card(stats = stats, file = NULL), where = "plots")
 #'
 #' \dontrun{
 #' # your own statistics, saved in the folder rghcard-data, and the six cards saved as files
 #' stats <- collect_stats()
-#' plot_contributions_card(stats, "rghcard-contributions.svg")
-#' plot_stats_card(stats, "rghcard-stats.svg")
-#' plot_activity_card(stats, "rghcard-activity.svg")
-#' plot_visitors_card(stats, "rghcard-visitors.svg")
-#' plot_actions_card(stats, "rghcard-actions.svg")
-#' plot_code_card(stats, "rghcard-code.svg")
-#' view_card("rghcard-stats.svg")
+#' plot_contributions_card(stats = stats, file = "rghcard-contributions.svg")
+#' plot_stats_card(stats = stats, file = "rghcard-stats.svg")
+#' plot_activity_card(stats = stats, file = "rghcard-activity.svg")
+#' plot_visitors_card(stats = stats, file = "rghcard-visitors.svg")
+#' plot_actions_card(stats = stats, file = "rghcard-actions.svg")
+#' plot_code_card(stats = stats, file = "rghcard-code.svg")
+#' view_card(card = "rghcard-stats.svg")
 #' }
 collect_stats <- function(user = NULL, dir = "rghcard-data", token = NULL,
                           include_private = FALSE, include_forks = FALSE, actions_days = 14,
@@ -282,7 +282,9 @@ refused_token <- paste(
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' contrib <- rghcard:::collect_contributions("octocat", NULL, FALSE, FALSE, Sys.Date())
+#' contrib <- rghcard:::collect_contributions(user = "octocat", token = NULL,
+#'                                            include_private = FALSE, include_forks = FALSE,
+#'                                            today = Sys.Date())
 #' tail(contrib$contributions)
 #' }
 collect_contributions <- function(user, token, include_private, include_forks, today) {
@@ -358,7 +360,7 @@ collect_contributions <- function(user, token, include_private, include_forks, t
 #'   [plot_stats_card()] and the other card functions draw them.
 #' @export
 #' @examples
-#' stats <- read_stats(system.file("extdata", "example", package = "rghcard"))
+#' stats <- read_stats(dir = system.file("extdata", "example", package = "rghcard"))
 #' stats
 #' head(stats$views)
 read_stats <- function(dir = "rghcard-data") {
@@ -382,7 +384,7 @@ read_stats <- function(dir = "rghcard-data") {
 #' @return A list with `user`, `updated` and `joined`, each `NA` where unknown.
 #' @keywords internal
 #' @examples
-#' rghcard:::read_meta(system.file("extdata", "example", package = "rghcard"))
+#' rghcard:::read_meta(dir = system.file("extdata", "example", package = "rghcard"))
 read_meta <- function(dir) {
   file <- file.path(dir, "meta.csv")
   meta <- if (file.exists(file)) utils::read.csv(file, colClasses = "character") else list()
@@ -689,7 +691,7 @@ print.rghcard_stats <- function(x, ...) {
 #' @examples
 #' names <- c("repos", "views", "clones", "releases", "actions", "contributions", "commits")
 #' tables <- stats::setNames(lapply(names, rghcard:::empty_table), names)
-#' rghcard:::new_stats(tables, "example-user", as.Date("2026-12-03"))
+#' rghcard:::new_stats(stats = tables, user = "example-user", updated = as.Date("2026-12-03"))
 new_stats <- function(stats, user, updated, joined = as.Date(NA)) {
   structure(stats, class = c("rghcard_stats", "list"), user = user, updated = updated,
             joined = joined)
@@ -708,7 +710,7 @@ new_stats <- function(stats, user, updated, joined = as.Date(NA)) {
 #' @examples
 #' days <- list(list(timestamp = "2026-12-01T00:00:00Z", count = 45, uniques = 9),
 #'              list(timestamp = "2026-12-02T00:00:00Z", count = 10, uniques = 3))
-#' rghcard:::traffic_days(days, "rwf")
+#' rghcard:::traffic_days(days = days, repo = "rwf")
 traffic_days <- function(days, repo) {
   if (!length(days)) return(NULL)
   data.frame(repo = repo, date = substr(chr(days, "timestamp"), 1, 10), count = num(days, "count"),
@@ -730,7 +732,7 @@ traffic_days <- function(days, repo) {
 #' @examples
 #' weeks <- list(list(week = 1736035200, total = 1, days = list(0, 0, 0, 0, 1, 0, 0)),
 #'               list(week = 1735430400, total = 0, days = list(0, 0, 0, 0, 0, 0, 0)))
-#' rghcard:::split_star_weeks(weeks, "rwf")
+#' rghcard:::split_star_weeks(weeks = weeks, repo = "rwf")
 split_star_weeks <- function(weeks, repo) {
   days <- bind(lapply(weeks, function(week) {
     count <- as.numeric(unlist(week$days))

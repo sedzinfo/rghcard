@@ -19,6 +19,7 @@ A repository of the user is named alone, such as \code{rwf}; one of someone else
 its owner, such as \code{r-lib/gh}.
 }
 \examples{
-rghcard:::repo_label(data.frame(owner = c("ann", "r-lib"), repo = c("pkg", "gh")), "ann")
+commits <- data.frame(owner = c("ann", "r-lib"), repo = c("pkg", "gh"))
+rghcard:::repo_label(commits = commits, user = "ann")
 }
 \keyword{internal}

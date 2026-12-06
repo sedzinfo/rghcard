@@ -17,7 +17,7 @@ The numbers of the ticks of an axis: in full under 10,000, such as 0, 2,500 and
 5,000, and compact from there, such as 0, 10K and 20K.
 }
 \examples{
-rghcard:::fmt_axis(c(0, 2500, 5000))
-rghcard:::fmt_axis(c(0, 10000, 20000))
+rghcard:::fmt_axis(x = c(0, 2500, 5000))
+rghcard:::fmt_axis(x = c(0, 10000, 20000))
 }
 \keyword{internal}

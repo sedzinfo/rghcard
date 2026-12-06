@@ -17,7 +17,7 @@ Whether gh has a token to send to GitHub: \code{token} itself, or the one that g
 in the \code{GITHUB_PAT} or \code{GITHUB_TOKEN} environment variable or in the git credential store.
 }
 \examples{
-rghcard:::token_given("a token")
-rghcard:::token_given("")
+rghcard:::token_given(token = "a token")
+rghcard:::token_given(token = "")
 }
 \keyword{internal}

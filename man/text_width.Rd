@@ -19,6 +19,6 @@ A generous estimate of the width of a text, 0.6 of the font size per character, 
 that the text fits its space even in a wide fallback font.
 }
 \examples{
-rghcard:::text_width(c("rwf", "golemworldbank"), 12)
+rghcard:::text_width(x = c("rwf", "golemworldbank"), size = 12)
 }
 \keyword{internal}

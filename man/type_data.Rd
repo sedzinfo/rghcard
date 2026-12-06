@@ -17,6 +17,6 @@ Adds up the contributions of each type over the years, in the fixed order of the
 colors, from \code{\link[=type_colors]{type_colors()}}; the types without any are left out.
 }
 \examples{
-rghcard:::type_data(get_example_stats()$contribution_types)
+rghcard:::type_data(types = get_example_stats()$contribution_types)
 }
 \keyword{internal}

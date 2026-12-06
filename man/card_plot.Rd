@@ -19,6 +19,7 @@ as large as the device allows: a grob of class \code{rghcard_card}, whose pictur
 png package.
 }
 \examples{
-rghcard:::card_plot(rghcard:::card_source(plot_stats_card(get_example_stats(), file = NULL)))
+svg <- plot_stats_card(stats = get_example_stats(), file = NULL)
+rghcard:::card_plot(source = rghcard:::card_source(card = svg))
 }
 \keyword{internal}

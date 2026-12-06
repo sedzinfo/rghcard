@@ -47,7 +47,7 @@
 #'
 #' \dontrun{
 #' # the workflow saved into your profile repository
-#' use_rghcard_action("path/to/your/profile/repository", themes = "dark",
+#' use_rghcard_action(path = "path/to/your/profile/repository", themes = "dark",
 #'                    cards = c("contributions", "stats"))
 #' }
 use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
@@ -120,7 +120,7 @@ use_rghcard_action <- function(path = ".", themes = c("dark", "light"),
 #' @examples
 #' cat(generate_card_snippet())
 #' cat(generate_card_snippet(cards = c("contributions", "stats")))
-#' cat(generate_card_snippet("dark", "activity", "png"))
+#' cat(generate_card_snippet(themes = "dark", cards = "activity", format = "png"))
 generate_card_snippet <- function(themes = c("dark", "light"),
                                   cards = c("contributions", "stats", "activity", "visitors",
                                             "actions", "code"),

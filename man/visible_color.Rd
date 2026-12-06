@@ -24,8 +24,11 @@ lightness of the color in OKLab, a color space whose lightness follows the eye, 
 hue.
 }
 \examples{
-rghcard:::visible_color("#012456", "#0d1117")   # PowerShell on GitHub's dark mode: lighter
-rghcard:::visible_color("#F1E05A", "#ffffff")   # JavaScript on its light mode: darker
-rghcard:::visible_color("#198CE7", "#0d1117")   # R: as it is
+# PowerShell on GitHub's dark mode: lighter
+rghcard:::visible_color(hex = "#012456", surface = "#0d1117")
+# JavaScript on its light mode: darker
+rghcard:::visible_color(hex = "#F1E05A", surface = "#ffffff")
+# R: as it is
+rghcard:::visible_color(hex = "#198CE7", surface = "#0d1117")
 }
 \keyword{internal}

@@ -44,15 +44,15 @@
 #' @export
 #' @examples
 #' stats <- get_example_stats()
-#' view_card(plot_stats_card(stats, file = NULL), "plots")
-#' card <- plot_stats_card(stats, file = NULL, theme = "light",
+#' view_card(card = plot_stats_card(stats = stats, file = NULL), where = "plots")
+#' card <- plot_stats_card(stats = stats, file = NULL, theme = "light",
 #'                         panels = c("views", "top_starred", "languages"))
-#' view_card(card, "plots")
+#' view_card(card = card, where = "plots")
 #'
 #' \dontrun{
 #' # the card saved as an SVG or a PNG file
-#' plot_stats_card(stats, "rghcard-stats.svg")
-#' plot_stats_card(stats, "rghcard-stats.png")
+#' plot_stats_card(stats = stats, file = "rghcard-stats.svg")
+#' plot_stats_card(stats = stats, file = "rghcard-stats.png")
 #' }
 plot_stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
                             theme = c("dark", "light"), days = 30, panels = NULL, title = NULL,
@@ -93,13 +93,14 @@ plot_stats_card <- function(stats = "rghcard-data", file = "rghcard-stats.png",
 #' @export
 #' @examples
 #' stats <- get_example_stats()
-#' view_card(plot_contributions_card(stats, file = NULL), "plots")
-#' view_card(plot_contributions_card(stats, file = NULL, theme = "light"), "plots")
+#' view_card(card = plot_contributions_card(stats = stats, file = NULL), where = "plots")
+#' card <- plot_contributions_card(stats = stats, file = NULL, theme = "light")
+#' view_card(card = card, where = "plots")
 #'
 #' \dontrun{
 #' # the card saved as an SVG or a PNG file
-#' plot_contributions_card(stats, "rghcard-contributions.svg")
-#' plot_contributions_card(stats, "rghcard-contributions.png")
+#' plot_contributions_card(stats = stats, file = "rghcard-contributions.svg")
+#' plot_contributions_card(stats = stats, file = "rghcard-contributions.png")
 #' }
 plot_contributions_card <- function(stats = "rghcard-data", file = "rghcard-contributions.png",
                                     theme = c("dark", "light"), panels = NULL, title = NULL,
@@ -138,13 +139,14 @@ plot_contributions_card <- function(stats = "rghcard-data", file = "rghcard-cont
 #' @export
 #' @examples
 #' stats <- get_example_stats()
-#' view_card(plot_activity_card(stats, file = NULL), "plots")
-#' view_card(plot_activity_card(stats, file = NULL, theme = "light"), "plots")
+#' view_card(card = plot_activity_card(stats = stats, file = NULL), where = "plots")
+#' card <- plot_activity_card(stats = stats, file = NULL, theme = "light")
+#' view_card(card = card, where = "plots")
 #'
 #' \dontrun{
 #' # the card saved as an SVG or a PNG file
-#' plot_activity_card(stats, "rghcard-activity.svg")
-#' plot_activity_card(stats, "rghcard-activity.png")
+#' plot_activity_card(stats = stats, file = "rghcard-activity.svg")
+#' plot_activity_card(stats = stats, file = "rghcard-activity.png")
 #' }
 plot_activity_card <- function(stats = "rghcard-data", file = "rghcard-activity.png",
                                theme = c("dark", "light"), panels = NULL, title = NULL,
@@ -184,13 +186,14 @@ plot_activity_card <- function(stats = "rghcard-data", file = "rghcard-activity.
 #' @export
 #' @examples
 #' stats <- get_example_stats()
-#' view_card(plot_visitors_card(stats, file = NULL), "plots")
-#' view_card(plot_visitors_card(stats, file = NULL, theme = "light"), "plots")
+#' view_card(card = plot_visitors_card(stats = stats, file = NULL), where = "plots")
+#' card <- plot_visitors_card(stats = stats, file = NULL, theme = "light")
+#' view_card(card = card, where = "plots")
 #'
 #' \dontrun{
 #' # the card saved as an SVG or a PNG file
-#' plot_visitors_card(stats, "rghcard-visitors.svg")
-#' plot_visitors_card(stats, "rghcard-visitors.png")
+#' plot_visitors_card(stats = stats, file = "rghcard-visitors.svg")
+#' plot_visitors_card(stats = stats, file = "rghcard-visitors.png")
 #' }
 plot_visitors_card <- function(stats = "rghcard-data", file = "rghcard-visitors.png",
                                theme = c("dark", "light"), panels = NULL, title = NULL,
@@ -230,15 +233,15 @@ plot_visitors_card <- function(stats = "rghcard-data", file = "rghcard-visitors.
 #' @export
 #' @examples
 #' stats <- get_example_stats()
-#' view_card(plot_actions_card(stats, file = NULL), "plots")
-#' card <- plot_actions_card(stats, file = NULL, theme = "light", days = 14,
+#' view_card(card = plot_actions_card(stats = stats, file = NULL), where = "plots")
+#' card <- plot_actions_card(stats = stats, file = NULL, theme = "light", days = 14,
 #'                           panels = c("actions", "top_failed", "run_time"))
-#' view_card(card, "plots")
+#' view_card(card = card, where = "plots")
 #'
 #' \dontrun{
 #' # the card saved as an SVG or a PNG file
-#' plot_actions_card(stats, "rghcard-actions.svg")
-#' plot_actions_card(stats, "rghcard-actions.png")
+#' plot_actions_card(stats = stats, file = "rghcard-actions.svg")
+#' plot_actions_card(stats = stats, file = "rghcard-actions.png")
 #' }
 plot_actions_card <- function(stats = "rghcard-data", file = "rghcard-actions.png",
                               theme = c("dark", "light"), days = 30, panels = NULL, title = NULL,
@@ -279,15 +282,15 @@ plot_actions_card <- function(stats = "rghcard-data", file = "rghcard-actions.pn
 #' @export
 #' @examples
 #' stats <- get_example_stats()
-#' view_card(plot_code_card(stats, file = NULL), "plots")
-#' card <- plot_code_card(stats, file = NULL, theme = "light",
+#' view_card(card = plot_code_card(stats = stats, file = NULL), where = "plots")
+#' card <- plot_code_card(stats = stats, file = NULL, theme = "light",
 #'                        panels = c("code_languages", "top_forked", "top_watched"))
-#' view_card(card, "plots")
+#' view_card(card = card, where = "plots")
 #'
 #' \dontrun{
 #' # the card saved as an SVG or a PNG file
-#' plot_code_card(stats, "rghcard-code.svg")
-#' plot_code_card(stats, "rghcard-code.png")
+#' plot_code_card(stats = stats, file = "rghcard-code.svg")
+#' plot_code_card(stats = stats, file = "rghcard-code.png")
 #' }
 plot_code_card <- function(stats = "rghcard-data", file = "rghcard-code.png",
                            theme = c("dark", "light"), panels = NULL, title = NULL, width = 900) {
@@ -306,13 +309,15 @@ plot_code_card <- function(stats = "rghcard-data", file = "rghcard-code.png",
 #' @return The file, invisibly, or the SVG code when `file` is `NULL`.
 #' @keywords internal
 #' @examples
-#' svg <- rghcard:::draw_card("stats", get_example_stats(), NULL, "dark", 30, NULL, NULL, 900)
-#' view_card(svg, "plots")
+#' svg <- rghcard:::draw_card(kind = "stats", stats = get_example_stats(), file = NULL,
+#'                            theme = "dark", days = 30, panels = NULL, title = NULL,
+#'                            width = 900)
+#' view_card(card = svg, where = "plots")
 #'
 #' \dontrun{
 #' # the card saved as a PNG file
-#' rghcard:::draw_card("stats", get_example_stats(), "rghcard-stats.png", "dark", 30, NULL, NULL,
-#'                     900)
+#' rghcard:::draw_card(kind = "stats", stats = get_example_stats(), file = "rghcard-stats.png",
+#'                     theme = "dark", days = 30, panels = NULL, title = NULL, width = 900)
 #' }
 draw_card <- function(kind, stats, file, theme, days, panels, title, width) {
   if (is.character(stats)) stats <- read_stats(stats)
@@ -372,7 +377,7 @@ card_font <- "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvet
 #'   `categorical`, five colors in a fixed order.
 #' @keywords internal
 #' @examples
-#' rghcard:::card_colors("dark")
+#' rghcard:::card_colors(theme = "dark")
 card_colors <- function(theme) {
   # blue, orange, aqua, yellow and magenta: neighbors stay apart for color vision deficiency
   switch(theme,
@@ -396,7 +401,8 @@ card_colors <- function(theme) {
 #' @return A color for each type, as `"#RRGGBB"`.
 #' @keywords internal
 #' @examples
-#' rghcard:::type_colors(c("Commits", "Issues", "Private"), rghcard:::card_colors("dark"))
+#' rghcard:::type_colors(types = c("Commits", "Issues", "Private"),
+#'                       col = rghcard:::card_colors(theme = "dark"))
 type_colors <- function(types, col) {
   slots <- c("Commits", "Pull requests", "Issues", "Reviews", "New repos")
   fill <- col$categorical[match(types, slots)]
@@ -416,8 +422,10 @@ type_colors <- function(types, col) {
 #' @return A color for each language, as `"#RRGGBB"`.
 #' @keywords internal
 #' @examples
-#' rghcard:::language_colors(c("R", "Python", "PowerShell", "Other"), rghcard:::card_colors("dark"))
-#' rghcard:::language_colors(c("JavaScript", "Shell"), rghcard:::card_colors("light"))
+#' rghcard:::language_colors(languages = c("R", "Python", "PowerShell", "Other"),
+#'                           col = rghcard:::card_colors(theme = "dark"))
+#' rghcard:::language_colors(languages = c("JavaScript", "Shell"),
+#'                           col = rghcard:::card_colors(theme = "light"))
 language_colors <- function(languages, col) {
   known <- utils::read.csv(system.file("extdata", "language-colors.csv", package = "rghcard"))
   color <- known$color[match(languages, known$language)]
@@ -439,9 +447,12 @@ language_colors <- function(languages, col) {
 #' @return The color, as `"#RRGGBB"`: `hex` itself when it stands out enough already.
 #' @keywords internal
 #' @examples
-#' rghcard:::visible_color("#012456", "#0d1117")   # PowerShell on GitHub's dark mode: lighter
-#' rghcard:::visible_color("#F1E05A", "#ffffff")   # JavaScript on its light mode: darker
-#' rghcard:::visible_color("#198CE7", "#0d1117")   # R: as it is
+#' # PowerShell on GitHub's dark mode: lighter
+#' rghcard:::visible_color(hex = "#012456", surface = "#0d1117")
+#' # JavaScript on its light mode: darker
+#' rghcard:::visible_color(hex = "#F1E05A", surface = "#ffffff")
+#' # R: as it is
+#' rghcard:::visible_color(hex = "#198CE7", surface = "#0d1117")
 visible_color <- function(hex, surface, ratio = 2) {
   if (contrast_ratio(hex, surface) >= ratio) return(hex)
   # linear RGB to OKLab, and back (Ottosson, 2020)
@@ -476,7 +487,7 @@ visible_color <- function(hex, surface, ratio = 2) {
 #' @return The ratio, a number from 1 to 21.
 #' @keywords internal
 #' @examples
-#' rghcard:::contrast_ratio("#198CE7", "#0d1117")   # R on GitHub's dark mode
+#' rghcard:::contrast_ratio(a = "#198CE7", b = "#0d1117")   # R on GitHub's dark mode
 contrast_ratio <- function(a, b) {
   y <- vapply(c(a, b), function(hex) sum(c(0.2126, 0.7152, 0.0722) * linear_rgb(hex)), 0)
   (max(y) + 0.05) / (min(y) + 0.05)
@@ -491,7 +502,7 @@ contrast_ratio <- function(a, b) {
 #' @return Three numbers from 0 to 1.
 #' @keywords internal
 #' @examples
-#' rghcard:::linear_rgb("#198CE7")
+#' rghcard:::linear_rgb(hex = "#198CE7")
 linear_rgb <- function(hex) {
   rgb <- strtoi(substring(hex, c(2, 4, 6), c(3, 5, 7)), 16L) / 255
   ifelse(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055)^2.4)
@@ -515,7 +526,7 @@ linear_rgb <- function(hex) {
 #'   collection), and the elements that [contribution_data()] returns.
 #' @keywords internal
 #' @examples
-#' d <- rghcard:::card_data(get_example_stats(), 30)
+#' d <- rghcard:::card_data(stats = get_example_stats(), days = 30)
 #' c(d$start, d$end)
 #' head(d$views)
 card_data <- function(stats, days) {
@@ -581,7 +592,7 @@ card_data <- function(stats, days) {
 #'   and `value`), `streaks` (from [streaks()]), `joined` and `commits`.
 #' @keywords internal
 #' @examples
-#' rghcard:::contribution_data(get_example_stats(), as.Date("2026-12-03"))$months
+#' rghcard:::contribution_data(stats = get_example_stats(), updated = as.Date("2026-12-03"))$months
 contribution_data <- function(stats, updated) {
   contrib <- stats$contributions
   contrib <- contrib[which(as.Date(contrib$date) <= updated), , drop = FALSE]
@@ -613,7 +624,7 @@ contribution_data <- function(stats, updated) {
 #' @examples
 #' contrib <- data.frame(date = c("2026-11-28", "2026-11-29", "2026-12-01", "2026-12-02"),
 #'                       count = c(3, 1, 2, 5))
-#' str(rghcard:::streaks(contrib, as.Date("2026-12-03")))
+#' str(rghcard:::streaks(contrib = contrib, today = as.Date("2026-12-03")))
 streaks <- function(contrib, today) {
   none <- list(start = as.Date(NA), end = as.Date(NA), length = 0)
   active <- sort(unique(as.Date(contrib$date[which(contrib$count > 0)])))
@@ -645,7 +656,7 @@ streaks <- function(contrib, today) {
 #'                    date = c("2026-12-01", "2026-12-01", "2026-12-02", "2026-12-02",
 #'                             "2026-12-03"))
 #' # 3 December has the traffic of one repository of two, and is left out
-#' rghcard:::traffic_range(rows)
+#' rghcard:::traffic_range(rows = rows)
 traffic_range <- function(rows) {
   days <- sort(unique(rows$date))
   coverage <- vapply(days, function(d) length(unique(rows$repo[rows$date == d])), 0)
@@ -665,8 +676,8 @@ traffic_range <- function(rows) {
 #' @return `"last day"`, or `"last n days"` with the number.
 #' @keywords internal
 #' @examples
-#' rghcard:::period_text(1)
-#' rghcard:::period_text(30)
+#' rghcard:::period_text(n = 1)
+#' rghcard:::period_text(n = 30)
 period_text <- function(n) if (n == 1) "last day" else paste("last", n, "days")
 ##########################################################################################
 # STATISTICS TILES
@@ -679,7 +690,7 @@ period_text <- function(n) if (n == 1) "last day" else paste("last", n, "days")
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::card_tiles(rghcard:::card_data(get_example_stats(), 30)))
+#' str(rghcard:::card_tiles(d = rghcard:::card_data(stats = get_example_stats(), days = 30)))
 card_tiles <- function(d) {
   period <- period_text(d$ndays)
   tiles <- list(
@@ -712,7 +723,8 @@ card_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::contribution_tiles(rghcard:::card_data(get_example_stats(), 30)))
+#' d <- rghcard:::card_data(stats = get_example_stats(), days = 30)
+#' str(rghcard:::contribution_tiles(d = d))
 contribution_tiles <- function(d) {
   s <- d$streaks
   year <- format(d$updated, "%Y")
@@ -750,7 +762,7 @@ contribution_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::activity_tiles(rghcard:::card_data(get_example_stats(), 30)))
+#' str(rghcard:::activity_tiles(d = rghcard:::card_data(stats = get_example_stats(), days = 30)))
 activity_tiles <- function(d) {
   since <- if (is.na(d$joined)) "all time" else paste("since", fmt_month(d$joined))
   total <- function(type) if (nrow(d$types)) sum(d$types[[type]], na.rm = TRUE) else NA
@@ -776,7 +788,7 @@ activity_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::visitors_tiles(rghcard:::card_data(get_example_stats(), 14)))
+#' str(rghcard:::visitors_tiles(d = rghcard:::card_data(stats = get_example_stats(), days = 14)))
 visitors_tiles <- function(d) {
   t <- d$totals
   total <- function(x) if (nrow(t)) sum(x, na.rm = TRUE) else NA
@@ -806,7 +818,7 @@ visitors_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::actions_tiles(rghcard:::card_data(get_example_stats(), 30)))
+#' str(rghcard:::actions_tiles(d = rghcard:::card_data(stats = get_example_stats(), days = 30)))
 actions_tiles <- function(d) {
   period <- period_text(d$ndays)
   runs <- d$actions
@@ -841,7 +853,7 @@ actions_tiles <- function(d) {
 #' @return A list of key figures, each a list of its name, its value and what it covers.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::code_tiles(rghcard:::card_data(get_example_stats(), 30)))
+#' str(rghcard:::code_tiles(d = rghcard:::card_data(stats = get_example_stats(), days = 30)))
 code_tiles <- function(d) {
   code <- d$languages[d$languages$bytes > 0, , drop = FALSE]
   repos <- length(unique(code$repo))
@@ -872,8 +884,9 @@ code_tiles <- function(d) {
 #' @keywords internal
 #' @examples
 #' views <- data.frame(date = c("2026-12-01", "2026-12-03", "2026-12-03"), count = c(5, 2, 4))
-#' rghcard:::daily(views, as.Date("2026-12-01"), as.Date("2026-12-04"), "count")
-#' rghcard:::daily(views, as.Date("2026-12-01"), as.Date("2026-12-04"))
+#' rghcard:::daily(df = views, start = as.Date("2026-12-01"), end = as.Date("2026-12-04"),
+#'                 value = "count")
+#' rghcard:::daily(df = views, start = as.Date("2026-12-01"), end = as.Date("2026-12-04"))
 daily <- function(df, start, end, value = NULL) {
   days <- seq(start, end, by = "day")
   v <- if (is.null(value)) rep(1, nrow(df)) else df[[value]]
@@ -895,8 +908,9 @@ daily <- function(df, start, end, value = NULL) {
 #' @return A data frame of `label` and `value`.
 #' @keywords internal
 #' @examples
-#' rghcard:::group_top(c("R", "Python", "R", NA, "Shell"), c(1, 1, 1, 1, 1), n = 2)
-#' rghcard:::group_top(c("R", "Python", "R", "Shell", "TeX"), c(1, 1, 1, 1, 1), n = 2, other = TRUE)
+#' rghcard:::group_top(group = c("R", "Python", "R", NA, "Shell"), value = c(1, 1, 1, 1, 1), n = 2)
+#' rghcard:::group_top(group = c("R", "Python", "R", "Shell", "TeX"), value = c(1, 1, 1, 1, 1),
+#'                     n = 2, other = TRUE)
 group_top <- function(group, value, n = 5, other = FALSE) {
   if (!length(group)) return(data.frame(label = character(), value = numeric()))
   total <- tapply(value, group, sum)
@@ -922,8 +936,9 @@ group_top <- function(group, value, n = 5, other = FALSE) {
 #'   such as bytes; and `colors = "types"` for the ring of the types of contributions.
 #' @keywords internal
 #' @examples
-#' str(rghcard:::panel_data("top_starred", rghcard:::card_data(get_example_stats(), 30)))
-#' str(rghcard:::panel_data("weekdays", rghcard:::card_data(get_example_stats(), 30)))
+#' d <- rghcard:::card_data(stats = get_example_stats(), days = 30)
+#' str(rghcard:::panel_data(kind = "top_starred", d = d))
+#' str(rghcard:::panel_data(kind = "weekdays", d = d))
 panel_data <- function(kind, d) {
   period <- period_text(d$ndays)
   months <- paste0(fmt_month(d$months$date[1]), " \u2013 ", fmt_month(d$months$date[12]))
@@ -1024,7 +1039,7 @@ panel_data <- function(kind, d) {
 #' @return A data frame of `label` and `value`.
 #' @keywords internal
 #' @examples
-#' rghcard:::type_data(get_example_stats()$contribution_types)
+#' rghcard:::type_data(types = get_example_stats()$contribution_types)
 type_data <- function(types) {
   columns <- c(Commits = "commits", "Pull requests" = "pull_requests", Issues = "issues",
                Reviews = "reviews", "New repos" = "repositories", Private = "private")
@@ -1042,7 +1057,7 @@ type_data <- function(types) {
 #' @return A data frame of `label`, the day as Mon to Sun, and `value`.
 #' @keywords internal
 #' @examples
-#' rghcard:::weekday_data(rghcard:::card_data(get_example_stats(), 30))
+#' rghcard:::weekday_data(d = rghcard:::card_data(stats = get_example_stats(), days = 30))
 weekday_data <- function(d) {
   first <- d$months$date[1]
   after <- seq(d$months$date[12], by = "1 month", length.out = 2)[2]
@@ -1063,7 +1078,7 @@ weekday_data <- function(d) {
 #' @return A data frame of `date`, the first day of each month, and `value`.
 #' @keywords internal
 #' @examples
-#' rghcard:::star_months(rghcard:::card_data(get_example_stats(), 30))
+#' rghcard:::star_months(d = rghcard:::card_data(stats = get_example_stats(), days = 30))
 star_months <- function(d) {
   days <- as.Date(d$stars$date)
   ends <- seq(d$months$date[1], by = "1 month", length.out = 13)[-1]
@@ -1081,7 +1096,8 @@ star_months <- function(d) {
 #' @return A character vector.
 #' @keywords internal
 #' @examples
-#' rghcard:::repo_label(data.frame(owner = c("ann", "r-lib"), repo = c("pkg", "gh")), "ann")
+#' commits <- data.frame(owner = c("ann", "r-lib"), repo = c("pkg", "gh"))
+#' rghcard:::repo_label(commits = commits, user = "ann")
 repo_label <- function(commits, user) {
   ifelse(tolower(commits$owner) == tolower(user), commits$repo,
          paste0(commits$owner, "/", commits$repo))
@@ -1097,7 +1113,7 @@ repo_label <- function(commits, user) {
 #' @return A character vector.
 #' @keywords internal
 #' @examples
-#' rghcard:::page_label(c("/ann/rwf", "/ann/rwf/blob/main/README.md"), "ann")
+#' rghcard:::page_label(path = c("/ann/rwf", "/ann/rwf/blob/main/README.md"), user = "ann")
 page_label <- function(path, user) {
   prefix <- paste0("/", tolower(user), "/")
   ifelse(startsWith(tolower(path), prefix), substring(path, nchar(prefix) + 1), sub("^/", "", path))
@@ -1116,9 +1132,10 @@ page_label <- function(path, user) {
 #' @return A character string.
 #' @keywords internal
 #' @examples
-#' rghcard:::tip_text("3 Dec 2026", 45, c("page view", "page views"))
-#' rghcard:::tip_text("rwf", 1, c("star", "stars"))
-#' rghcard:::tip_text("rwf", 1258291, c("of code", "of code"), rghcard:::fmt_bytes)
+#' rghcard:::tip_text(label = "3 Dec 2026", value = 45, unit = c("page view", "page views"))
+#' rghcard:::tip_text(label = "rwf", value = 1, unit = c("star", "stars"))
+#' rghcard:::tip_text(label = "rwf", value = 1258291, unit = c("of code", "of code"),
+#'                    fmt = rghcard:::fmt_bytes)
 tip_text <- function(label, value, unit, fmt = NULL) {
   if (!is.null(fmt)) return(paste0(label, ": ", fmt(value), " ", unit[2]))
   paste0(label, ": ", formatC(value, format = "d", big.mark = ","), " ",
@@ -1137,7 +1154,8 @@ tip_text <- function(label, value, unit, fmt = NULL) {
 #'   [card_tiles()]), `range` (the days, as text) and `note` (`NULL` for none).
 #' @keywords internal
 #' @examples
-#' spec <- rghcard:::card_spec("activity", rghcard:::card_data(get_example_stats(), 30))
+#' spec <- rghcard:::card_spec(kind = "activity",
+#'                             d = rghcard:::card_data(stats = get_example_stats(), days = 30))
 #' spec[c("heading", "panels", "range", "note")]
 card_spec <- function(kind, d) {
   since_joined <- if (is.na(d$joined)) "" else fmt_range(d$joined, d$updated)
@@ -1174,9 +1192,10 @@ card_spec <- function(kind, d) {
 #' @return The SVG code, a character string.
 #' @keywords internal
 #' @examples
-#' svg <- rghcard:::card_svg("contributions", get_example_stats(), "dark", 30, NULL, NULL, 900)
+#' svg <- rghcard:::card_svg(kind = "contributions", stats = get_example_stats(), theme = "dark",
+#'                           days = 30, panels = NULL, title = NULL, width = 900)
 #' cat(substr(svg, 1, 400))
-#' view_card(svg, "plots")
+#' view_card(card = svg, where = "plots")
 card_svg <- function(kind, stats, theme, days, panels, title, width) {
   col <- card_colors(theme)
   d <- card_data(stats, days)
@@ -1265,7 +1284,8 @@ card_svg <- function(kind, stats, theme, days, panels, title, width) {
 #' @return A `<text>` element, as a character string.
 #' @keywords internal
 #' @examples
-#' rghcard:::text_el(24, 46, "R & Python", 20, "#e6edf3", 600)
+#' rghcard:::text_el(x = 24, y = 46, label = "R & Python", size = 20, fill = "#e6edf3",
+#'                   weight = 600)
 text_el <- function(x, y, label, size, fill, weight = 400, anchor = "start") {
   sprintf('<text x="%.1f" y="%.1f" font-size="%s" font-weight="%d" fill="%s" text-anchor="%s">%s</text>',
           x, y, size, weight, fill, anchor, esc(label))
@@ -1289,18 +1309,22 @@ text_el <- function(x, y, label, size, fill, weight = 400, anchor = "start") {
 #' @keywords internal
 #' @examples
 #' data <- data.frame(date = as.Date("2026-12-01") + 0:6, value = c(3, 0, 5, 2, 8, 1, 4))
-#' svg <- rghcard:::columns_svg(data, 24, 260, rghcard:::card_colors("light"),
-#'                              c("page view", "page views"))
+#' svg <- rghcard:::columns_svg(data = data, x = 24, w = 260,
+#'                              col = rghcard:::card_colors(theme = "light"),
+#'                              unit = c("page view", "page views"))
 #' cat(substr(svg, 1, 300))
 #' # the chart in the Plots pane, in the part of a card that it takes
-#' view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
-#'                  'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
+#' chart <- paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+#'                 'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>")
+#' view_card(card = chart, where = "plots")
 #' days <- data.frame(label = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
 #'                    value = c(52, 61, 58, 49, 40, 12, 9))
-#' svg <- rghcard:::columns_svg(days, 24, 260, rghcard:::card_colors("light"),
-#'                              c("contribution", "contributions"), by = "label")
-#' view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
-#'                  'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
+#' svg <- rghcard:::columns_svg(data = days, x = 24, w = 260,
+#'                              col = rghcard:::card_colors(theme = "light"),
+#'                              unit = c("contribution", "contributions"), by = "label")
+#' chart <- paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+#'                 'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>")
+#' view_card(card = chart, where = "plots")
 columns_svg <- function(data, x, w, col, unit, by = "day") {
   top_y <- 232
   base_y <- 420
@@ -1364,11 +1388,14 @@ columns_svg <- function(data, x, w, col, unit, by = "day") {
 #' @keywords internal
 #' @examples
 #' data <- data.frame(label = c("rwf", "snp", "rghcard"), value = c(120, 45, 9))
-#' svg <- rghcard:::bars_svg(data, 24, 260, rghcard:::card_colors("light"), c("star", "stars"))
+#' svg <- rghcard:::bars_svg(data = data, x = 24, w = 260,
+#'                           col = rghcard:::card_colors(theme = "light"),
+#'                           unit = c("star", "stars"))
 #' cat(substr(svg, 1, 300))
 #' # the chart in the Plots pane, in the part of a card that it takes
-#' view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
-#'                  'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
+#' chart <- paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+#'                 'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>")
+#' view_card(card = chart, where = "plots")
 bars_svg <- function(data, x, w, col, unit, fmt = NULL) {
   if (!nrow(data)) return(text_el(x + w / 2, 330, "No data yet", 12, col$muted, anchor = "middle"))
   values <- if (is.null(fmt)) fmt_compact(data$value) else fmt(data$value)
@@ -1396,7 +1423,8 @@ bars_svg <- function(data, x, w, col, unit, fmt = NULL) {
 #' @return A `<path>` element, as a character string.
 #' @keywords internal
 #' @examples
-#' rghcard:::column_path(40, 300, 12, 120, "#338ced", "3 Dec 2026: 45 page views")
+#' rghcard:::column_path(x = 40, y = 300, w = 12, h = 120, fill = "#338ced",
+#'                       tip = "3 Dec 2026: 45 page views")
 column_path <- function(x, y, w, h, fill, tip) {
   r <- min(4, w / 2, h)
   sprintf('<path d="M%.2f,%.2f V%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f H%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f V%.2f Z" fill="%s"><title>%s</title></path>',
@@ -1415,7 +1443,7 @@ column_path <- function(x, y, w, h, fill, tip) {
 #' @return A `<path>` element, as a character string.
 #' @keywords internal
 #' @examples
-#' rghcard:::bar_path(24, 245, 180, 10, "#338ced", "rwf: 120 stars")
+#' rghcard:::bar_path(x = 24, y = 245, len = 180, h = 10, fill = "#338ced", tip = "rwf: 120 stars")
 bar_path <- function(x, y, len, h, fill, tip) {
   r <- min(4, h / 2, len)
   sprintf('<path d="M%.2f,%.2f H%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f V%.2f A%.2f,%.2f 0 0 1 %.2f,%.2f H%.2f Z" fill="%s"><title>%s</title></path>',
@@ -1441,11 +1469,14 @@ bar_path <- function(x, y, len, h, fill, tip) {
 #' @keywords internal
 #' @examples
 #' data <- data.frame(label = c("R", "Python", "TeX", "Other"), value = c(1781, 267, 155, 276))
-#' svg <- rghcard:::ring_svg(data, 24, 260, rghcard:::card_colors("light"), c("commit", "commits"))
+#' svg <- rghcard:::ring_svg(data = data, x = 24, w = 260,
+#'                           col = rghcard:::card_colors(theme = "light"),
+#'                           unit = c("commit", "commits"))
 #' cat(substr(svg, 1, 300))
 #' # the chart in the Plots pane, in the part of a card that it takes
-#' view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
-#'                  'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
+#' chart <- paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+#'                 'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>")
+#' view_card(card = chart, where = "plots")
 ring_svg <- function(data, x, w, col, unit, fill = NULL, fmt = NULL) {
   if (!nrow(data)) return(text_el(x + w / 2, 330, "No data yet", 12, col$muted, anchor = "middle"))
   total <- sum(data$value)
@@ -1506,7 +1537,8 @@ ring_svg <- function(data, x, w, col, unit, fill = NULL, fmt = NULL) {
 #' @return A `<path>` element, as a character string, or `""`.
 #' @keywords internal
 #' @examples
-#' rghcard:::ring_path(200, 318, 54, 37, 0, pi / 2, "#198CE7", "R: 1,781 commits (25%)")
+#' rghcard:::ring_path(cx = 200, cy = 318, r_out = 54, r_in = 37, from = 0, to = pi / 2,
+#'                     fill = "#198CE7", tip = "R: 1,781 commits (25%)")
 ring_path <- function(cx, cy, r_out, r_in, from, to, fill, tip) {
   # 1 pixel at radius r is an angle of asin(1 / r): more at the inner edge than at the outer
   a0 <- from + asin(1 / c(r_out, r_in))

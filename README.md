@@ -221,33 +221,35 @@ pak::local_install("path/to/rghcard")
 library(rghcard)
 
 # try it with made-up statistics, without a token
-plot_stats_card(get_example_stats(), "card.svg")
-view_card("card.svg")                                     # in the Viewer pane
-view_card("card.svg", "plots")                            # in the Plots pane
+plot_stats_card(stats = get_example_stats(), file = "card.svg")
+view_card(card = "card.svg")                              # in the Viewer pane
+view_card(card = "card.svg", where = "plots")             # in the Plots pane
 
 # your own statistics: the traffic needs a token of yours, which the gh package finds in the
 # GITHUB_PAT environment variable or the git credential store
 stats <- collect_stats()                                  # adds to the history in rghcard-data/
-plot_contributions_card(stats, "rghcard-contributions.svg")
-plot_stats_card(stats, "rghcard-stats.svg")
-plot_stats_card(stats, "rghcard-stats-light.svg", theme = "light")
+plot_contributions_card(stats = stats, file = "rghcard-contributions.svg")
+plot_stats_card(stats = stats, file = "rghcard-stats.svg")
+plot_stats_card(stats = stats, file = "rghcard-stats-light.svg", theme = "light")
 
 # the other cards
-plot_activity_card(stats, "rghcard-activity.svg")
-plot_visitors_card(stats, "rghcard-visitors.svg")
-plot_actions_card(stats, "rghcard-actions.svg")
-plot_code_card(stats, "rghcard-code.svg")
+plot_activity_card(stats = stats, file = "rghcard-activity.svg")
+plot_visitors_card(stats = stats, file = "rghcard-visitors.svg")
+plot_actions_card(stats = stats, file = "rghcard-actions.svg")
+plot_code_card(stats = stats, file = "rghcard-code.svg")
 
 # other charts, another period, a PNG
-plot_stats_card(stats, "card.png", days = 14, panels = c("views", "top_cloned", "languages"))
+plot_stats_card(stats = stats, file = "card.png", days = 14,
+                panels = c("views", "top_cloned", "languages"))
 
 # the public statistics and the contributions of another user
 octocat <- collect_stats(user = "octocat", dir = "octocat-data")
-plot_contributions_card(octocat, "octocat.svg")
-view_card(plot_stats_card(octocat, file = NULL))          # a card without a file
+plot_contributions_card(stats = octocat, file = "octocat.svg")
+# a card without a file
+view_card(card = plot_stats_card(stats = octocat, file = NULL))
 
 # the workflow, from R: writes .github/workflows/rghcard.yml into your profile repository
-use_rghcard_action("path/to/your/profile/repository")
+use_rghcard_action(path = "path/to/your/profile/repository")
 
 # the README code that shows two of the cards
 cat(generate_card_snippet(cards = c("contributions", "stats")))

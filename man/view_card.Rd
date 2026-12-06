@@ -31,17 +31,18 @@ goes to the current graphics device, such as a window, a file that \code{\link[g
 a figure of an R Markdown or Quarto document. There, a PNG card needs the png package.
 }
 \examples{
-card <- plot_stats_card(get_example_stats(), file = NULL)
-view_card(card, "plots")
-if (interactive()) view_card(card)
+card <- plot_stats_card(stats = get_example_stats(), file = NULL)
+view_card(card = card, where = "plots")
+if (interactive()) view_card(card = card)
 
 \dontrun{
 # the file that a card function saved, as it returns it
-file <- plot_code_card(get_example_stats(), "rghcard-code.svg", theme = "light")
-view_card(file)
-view_card(file, "plots")
+file <- plot_code_card(stats = get_example_stats(), file = "rghcard-code.svg", theme = "light")
+view_card(card = file)
+view_card(card = file, where = "plots")
 # a PNG card, which the Plots pane shows through the png package
-view_card(plot_stats_card(get_example_stats(), "rghcard-stats.png"), "plots")
+file <- plot_stats_card(stats = get_example_stats(), file = "rghcard-stats.png")
+view_card(card = file, where = "plots")
 }
 }
 \seealso{

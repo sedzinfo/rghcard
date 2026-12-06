@@ -17,6 +17,6 @@ Adds up the contributions of each day of the week, Monday first, in the 12 full
 months of the contributions card. The days are those of GitHub, in UTC.
 }
 \examples{
-rghcard:::weekday_data(rghcard:::card_data(get_example_stats(), 30))
+rghcard:::weekday_data(d = rghcard:::card_data(stats = get_example_stats(), days = 30))
 }
 \keyword{internal}

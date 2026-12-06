@@ -58,13 +58,14 @@ them.
 }
 \examples{
 stats <- get_example_stats()
-view_card(plot_visitors_card(stats, file = NULL), "plots")
-view_card(plot_visitors_card(stats, file = NULL, theme = "light"), "plots")
+view_card(card = plot_visitors_card(stats = stats, file = NULL), where = "plots")
+card <- plot_visitors_card(stats = stats, file = NULL, theme = "light")
+view_card(card = card, where = "plots")
 
 \dontrun{
 # the card saved as an SVG or a PNG file
-plot_visitors_card(stats, "rghcard-visitors.svg")
-plot_visitors_card(stats, "rghcard-visitors.png")
+plot_visitors_card(stats = stats, file = "rghcard-visitors.svg")
+plot_visitors_card(stats = stats, file = "rghcard-visitors.png")
 }
 }
 \seealso{

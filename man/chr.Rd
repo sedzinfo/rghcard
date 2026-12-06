@@ -28,8 +28,8 @@ that a record lacks, or that is \code{null}, is \code{NA} in \code{chr()} and \c
 \examples{
 repos <- list(list(name = "rwf", stargazers_count = 12, fork = FALSE),
               list(name = "snp", stargazers_count = 3))
-rghcard:::chr(repos, "name")
-rghcard:::num(repos, "stargazers_count")
-rghcard:::lgl(repos, "fork")
+rghcard:::chr(x = repos, name = "name")
+rghcard:::num(x = repos, name = "stargazers_count")
+rghcard:::lgl(x = repos, name = "fork")
 }
 \keyword{internal}

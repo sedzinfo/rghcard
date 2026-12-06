@@ -26,6 +26,7 @@ A \verb{<text>} element, as a character string.
 A \verb{<text>} element at \code{x} and \code{y}, with its text escaped by \code{\link[=esc]{esc()}}.
 }
 \examples{
-rghcard:::text_el(24, 46, "R & Python", 20, "#e6edf3", 600)
+rghcard:::text_el(x = 24, y = 46, label = "R & Python", size = 20, fill = "#e6edf3",
+                  weight = 600)
 }
 \keyword{internal}

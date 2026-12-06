@@ -20,6 +20,7 @@ types of the table. The stars of a history from before rghcard 0.5.0, a row for 
 counted per day, as \code{\link[=count_stars_per_day]{count_stars_per_day()}} does.
 }
 \examples{
-head(rghcard:::read_table(system.file("extdata", "example", package = "rghcard"), "views"))
+dir <- system.file("extdata", "example", package = "rghcard")
+head(rghcard:::read_table(dir = dir, name = "views"))
 }
 \keyword{internal}

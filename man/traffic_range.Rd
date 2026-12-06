@@ -24,6 +24,6 @@ rows <- data.frame(repo = c("rwf", "snp", "rwf", "snp", "snp"),
                    date = c("2026-12-01", "2026-12-01", "2026-12-02", "2026-12-02",
                             "2026-12-03"))
 # 3 December has the traffic of one repository of two, and is left out
-rghcard:::traffic_range(rows)
+rghcard:::traffic_range(rows = rows)
 }
 \keyword{internal}

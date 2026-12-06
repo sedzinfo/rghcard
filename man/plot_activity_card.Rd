@@ -57,13 +57,14 @@ same token as the contributions, so they are what the contributions card counts.
 }
 \examples{
 stats <- get_example_stats()
-view_card(plot_activity_card(stats, file = NULL), "plots")
-view_card(plot_activity_card(stats, file = NULL, theme = "light"), "plots")
+view_card(card = plot_activity_card(stats = stats, file = NULL), where = "plots")
+card <- plot_activity_card(stats = stats, file = NULL, theme = "light")
+view_card(card = card, where = "plots")
 
 \dontrun{
 # the card saved as an SVG or a PNG file
-plot_activity_card(stats, "rghcard-activity.svg")
-plot_activity_card(stats, "rghcard-activity.png")
+plot_activity_card(stats = stats, file = "rghcard-activity.svg")
+plot_activity_card(stats = stats, file = "rghcard-activity.png")
 }
 }
 \seealso{

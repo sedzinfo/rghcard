@@ -17,7 +17,7 @@ Binds the data frames of a list by rows. The \code{NULL}s of the list, such as a
 repository without releases, are left out.
 }
 \examples{
-rghcard:::bind(list(data.frame(repo = "rwf"), NULL, data.frame(repo = "snp")))
-rghcard:::bind(list(NULL))
+rghcard:::bind(x = list(data.frame(repo = "rwf"), NULL, data.frame(repo = "snp")))
+rghcard:::bind(x = list(NULL))
 }
 \keyword{internal}

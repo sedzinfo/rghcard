@@ -26,10 +26,13 @@ is too long, and the value at its tip.
 }
 \examples{
 data <- data.frame(label = c("rwf", "snp", "rghcard"), value = c(120, 45, 9))
-svg <- rghcard:::bars_svg(data, 24, 260, rghcard:::card_colors("light"), c("star", "stars"))
+svg <- rghcard:::bars_svg(data = data, x = 24, w = 260,
+                          col = rghcard:::card_colors(theme = "light"),
+                          unit = c("star", "stars"))
 cat(substr(svg, 1, 300))
 # the chart in the Plots pane, in the part of a card that it takes
-view_card(paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
-                 'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>"), "plots")
+chart <- paste0('<svg xmlns="http://www.w3.org/2000/svg" width="308" height="240" ',
+                'viewBox="0 210 308 240" font-family="sans-serif">', svg, "</svg>")
+view_card(card = chart, where = "plots")
 }
 \keyword{internal}

@@ -58,13 +58,14 @@ are those in public repositories, unless \code{\link[=collect_stats]{collect_sta
 }
 \examples{
 stats <- get_example_stats()
-view_card(plot_contributions_card(stats, file = NULL), "plots")
-view_card(plot_contributions_card(stats, file = NULL, theme = "light"), "plots")
+view_card(card = plot_contributions_card(stats = stats, file = NULL), where = "plots")
+card <- plot_contributions_card(stats = stats, file = NULL, theme = "light")
+view_card(card = card, where = "plots")
 
 \dontrun{
 # the card saved as an SVG or a PNG file
-plot_contributions_card(stats, "rghcard-contributions.svg")
-plot_contributions_card(stats, "rghcard-contributions.png")
+plot_contributions_card(stats = stats, file = "rghcard-contributions.svg")
+plot_contributions_card(stats = stats, file = "rghcard-contributions.png")
 }
 }
 \seealso{

@@ -17,6 +17,6 @@ The contrast ratio of two colors, as WCAG 2 measures it: from 1:1, for the same
 color, to 21:1, for black on white.
 }
 \examples{
-rghcard:::contrast_ratio("#198CE7", "#0d1117")   # R on GitHub's dark mode
+rghcard:::contrast_ratio(a = "#198CE7", b = "#0d1117")   # R on GitHub's dark mode
 }
 \keyword{internal}

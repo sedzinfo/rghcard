@@ -20,8 +20,8 @@ device, so that it stays sharp, and keeps its thin lines and small text when the
 it; a PNG card is shown as it is.
 }
 \examples{
-card <- grid::gTree(svg = plot_stats_card(get_example_stats(), file = NULL), picture = NULL,
-                    cl = "rghcard_card")
+card <- grid::gTree(svg = plot_stats_card(stats = get_example_stats(), file = NULL),
+                    picture = NULL, cl = "rghcard_card")
 grid::grid.newpage()
 grid::grid.draw(card)   # grid calls makeContent() as it draws the card
 }
